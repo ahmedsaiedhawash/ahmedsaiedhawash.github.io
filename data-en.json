@@ -70,34 +70,19 @@
         "title": "Professional Experience",
         "items": [
             {
-                "date": "Dec 2026 – Present",
+                "date": "Jul 2026 – Present",
                 "job_title": "Operations Technician – DRI Plant",
                 "company": "Al Ezz Dekheila Steel Co. (EZDK) — Ezz Steel",
                 "logo": "ezz-logo.webp",
                 "logo_alt": "Ezz Steel Logo",
                 "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "Supporting production operations in the Direct Reduced Iron (DRI) Plant.",
+                "description": "Completed operational and technical training in steel manufacturing, plant operations, and industrial safety, and currently support production operations in the Direct Reduced Iron (DRI) Plant.",
                 "list": [],
                 "tags": [
                     "DRI Plant Operations",
                     "Steel Manufacturing",
-                    "Production Operations"
-                ]
-            },
-            {
-                "date": "Jul 2026 – Dec 2026",
-                "job_title": "Operations Technician Trainee",
-                "company": "Al Ezz Dekheila Steel Co. (EZDK) — Ezz Steel",
-                "logo": "ezz-logo.webp",
-                "logo_alt": "Ezz Steel Logo",
-                "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "Operational and technical training on steel manufacturing processes, plant operations, and industrial safety.",
-                "list": [],
-                "tags": [
-                    "Steel Operations",
                     "Plant Operations",
-                    "Industrial Safety",
-                    "Technical Training"
+                    "Industrial Safety"
                 ]
             },
             {
