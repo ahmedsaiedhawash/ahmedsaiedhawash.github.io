@@ -1,13 +1,9 @@
-// =========================
-// SCRIPT.JS — Core Interactions
-// =========================
+// Core portfolio interactions.
 
 (function () {
     'use strict';
 
-    // =========================
-    // THEME TOGGLE (DARK MODE)
-    // =========================
+    // Theme preference and toggle.
     const themeToggle = document.getElementById('themeToggle');
     const htmlElement = document.documentElement;
 
@@ -18,7 +14,7 @@
             if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
                 htmlElement.setAttribute('data-theme', 'dark');
             }
-        } catch (e) { /* localStorage may be disabled */ }
+        } catch (e) { /* Ignore storage errors when persistence is unavailable. */ }
     })();
 
     if (themeToggle) {
@@ -34,9 +30,7 @@
         });
     }
 
-    // =========================
-    // LANGUAGE PREFERENCE
-    // =========================
+    // Persist the active locale.
     (function saveLangPreference() {
         try {
             const currentLang = (document.documentElement.lang || 'en').split('-')[0];
@@ -44,9 +38,7 @@
         } catch (e) { }
     })();
 
-    // =========================
-    // MOBILE NAVIGATION
-    // =========================
+    // Responsive navigation menu.
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
 
@@ -75,15 +67,11 @@
         });
     }
 
-    // =========================
-    // CURRENT YEAR
-    // =========================
+    // Footer year.
     const currentYear = document.getElementById('currentYear');
     if (currentYear) currentYear.textContent = new Date().getFullYear();
 
-    // =========================
-    // READING PROGRESS BAR
-    // =========================
+    // Scroll progress indicator.
     const progressBar = document.getElementById('progressBar');
     if (progressBar) {
         let ticking = false;
@@ -101,9 +89,7 @@
         }, { passive: true });
     }
 
-    // =========================
-    // ACTIVE NAVIGATION ON SCROLL
-    // =========================
+    // Scroll-aware navigation state.
     const sections = document.querySelectorAll('section[id]');
     const navigationLinks = document.querySelectorAll('.nav-links a');
 
@@ -133,9 +119,7 @@
         }, { passive: true });
     }
 
-    // =========================
-    // BACK TO TOP BUTTON
-    // =========================
+    // Back-to-top control.
     const backToTop = document.getElementById('backToTop');
     if (backToTop) {
         let bttTicking = false;
@@ -154,9 +138,7 @@
         });
     }
 
-    // =========================
-    // SCROLL REVEAL
-    // =========================
+    // Intersection-based reveal animations.
     const revealElements = document.querySelectorAll('.reveal');
     if (revealElements.length && 'IntersectionObserver' in window) {
         const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -173,9 +155,7 @@
         revealElements.forEach(el => el.classList.add('revealed'));
     }
 
-    // =========================
-    // CERTIFICATE LIGHTBOX
-    // =========================
+    // Certificate preview lightbox.
     const lightbox = document.getElementById('lightbox');
     const lightboxImage = document.getElementById('lightboxImage');
     const lightboxClose = document.getElementById('lightboxClose');
@@ -304,9 +284,7 @@
     bindPreviewEvents();
     applyCertificateOrientation();
 
-    // =========================
-    // FLOATING WHATSAPP
-    // =========================
+    // Floating WhatsApp control.
     const floatingWhatsapp = document.querySelector('.floating-whatsapp');
     if (floatingWhatsapp) {
         floatingWhatsapp.style.opacity = '0';
@@ -319,9 +297,7 @@
         }, 1200);
     }
 
-    // =========================
-    // CONTACT FORM (Web3Forms)
-    // =========================
+    // Contact form submission.
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         const formStatus = document.getElementById('formStatus');
@@ -331,13 +307,13 @@
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            // 1. Validate Form
+            // Validate required fields before submission.
             if (!contactForm.checkValidity()) {
                 contactForm.reportValidity();
                 return;
             }
 
-            // 2. Honeypot check
+            // Reject submissions flagged by the honeypot field.
             const honeypot = contactForm.querySelector('input[name="botcheck"]');
             if (honeypot && honeypot.checked) return;
 
@@ -398,9 +374,7 @@
         };
     }
 
-    // =========================
-    // ERROR TRACKING (via GA4)
-    // =========================
+    // Client-side error telemetry.
     window.addEventListener('error', (e) => {
         if (typeof gtag === 'function') {
             gtag('event', 'exception', {
@@ -410,9 +384,7 @@
         }
     });
 
-    // =========================
-    // SMOOTH SCROLL FOR ANCHOR LINKS
-    // =========================
+    // Smooth scrolling for in-page navigation.
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const href = this.getAttribute('href');
@@ -427,7 +399,5 @@
         });
     });
 
-    // ⚠️ ملاحظة: تم حذف كود الـ Service Worker من هنا بناءً على مراجعة Claude Code
-    // يرجى حذف ملف sw.js من المستودع نهائياً.
 
 })();

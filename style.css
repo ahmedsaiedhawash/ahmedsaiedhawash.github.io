@@ -1,6 +1,4 @@
-/* =========================
-   RESET
-========================= */
+/* Reset and base styles */
 
 * {
     margin: 0;
@@ -47,9 +45,7 @@ select {
 }
 
 
-/* =========================
-   VARIABLES — LIGHT THEME
-========================= */
+/* Light theme design tokens */
 
 :root {
     --bg: #ffffff;
@@ -58,7 +54,7 @@ select {
     --card-bg: #ffffff;
     --text: #172033;
     --muted: #5a6577;
-    /* تم تعتيمه قليلاً لتحسين التباين */
+    /* Slightly darkened to improve contrast. */
     --light: #f5f7fa;
     --border: #e5e9f0;
 
@@ -96,9 +92,7 @@ select {
 }
 
 
-/* =========================
-   VARIABLES — DARK THEME
-========================= */
+/* Dark theme design tokens */
 
 [data-theme="dark"] {
     --bg: #0a0f1a;
@@ -134,9 +128,7 @@ select {
 }
 
 
-/* =========================
-   ACCESSIBILITY
-========================= */
+/* Accessibility utilities */
 
 .skip-link {
     position: absolute;
@@ -162,9 +154,7 @@ select {
 }
 
 
-/* =========================
-   PROGRESS BAR
-========================= */
+/* Scroll progress indicator */
 
 .progress-bar {
     position: fixed;
@@ -178,9 +168,7 @@ select {
 }
 
 
-/* =========================
-   GLOBAL
-========================= */
+/* Global layout and typography */
 
 .container {
     width: min(1120px, calc(100% - 40px));
@@ -230,9 +218,7 @@ select {
 }
 
 
-/* =========================
-   SCROLL REVEAL
-========================= */
+/* Scroll-reveal transitions */
 
 .reveal {
     opacity: 0;
@@ -260,9 +246,7 @@ select {
 }
 
 
-/* =========================
-   NAVIGATION
-========================= */
+/* Primary navigation */
 
 .header {
     position: sticky;
@@ -351,9 +335,7 @@ select {
 }
 
 
-/* =========================
-   LANGUAGE TOGGLE
-========================= */
+/* Language switcher */
 
 .lang-toggle {
     padding: 6px 14px;
@@ -376,9 +358,7 @@ select {
 }
 
 
-/* =========================
-   THEME TOGGLE
-========================= */
+/* Theme switcher */
 
 .theme-toggle {
     width: 44px;
@@ -429,9 +409,7 @@ select {
 }
 
 
-/* =========================
-   HERO
-========================= */
+/* Hero section */
 
 .hero {
     min-height: calc(100vh - 70px);
@@ -635,9 +613,7 @@ select {
 }
 
 
-/* =========================
-   ABOUT
-========================= */
+/* Professional profile section */
 
 .about-grid {
     display: grid;
@@ -712,9 +688,7 @@ select {
 }
 
 
-/* =========================
-   TIMELINE
-========================= */
+/* Experience timeline */
 
 .timeline {
     position: relative;
@@ -815,9 +789,7 @@ select {
 }
 
 
-/* =========================
-   EXPERIENCE BACKGROUND
-========================= */
+/* Experience card backgrounds */
 
 .experience-bg .timeline-content {
     position: relative;
@@ -869,9 +841,7 @@ select {
 }
 
 
-/* =========================
-   CERTIFICATIONS
-========================= */
+/* Certification cards */
 
 .cards-grid {
     display: grid;
@@ -1007,9 +977,7 @@ select {
 }
 
 
-/* =========================
-   LIGHTBOX
-========================= */
+/* Certificate preview lightbox */
 
 .lightbox {
     position: fixed;
@@ -1114,9 +1082,7 @@ select {
 }
 
 
-/* =========================
-   EDUCATION
-========================= */
+/* Education section */
 
 .education-card {
     display: grid;
@@ -1177,9 +1143,7 @@ select {
 }
 
 
-/* =========================
-   SKILLS
-========================= */
+/* Technical skills section */
 
 .skills-grid {
     display: grid;
@@ -1228,9 +1192,7 @@ select {
 }
 
 
-/* =========================
-   CV
-========================= */
+/* CV section */
 
 .cv-section {
     display: flex;
@@ -1250,9 +1212,7 @@ select {
 }
 
 
-/* =========================
-   CONTACT — CARDS
-========================= */
+/* Contact cards */
 
 .contact-grid {
     display: grid;
@@ -1329,7 +1289,7 @@ select {
 }
 
 
-/* ===== Brand-specific colors ===== */
+/* Contact platform colors */
 
 .contact-facebook .contact-icon {
     background: #1877F2;
@@ -1425,9 +1385,7 @@ select {
 }
 
 
-/* =========================
-   CONTACT — FORM
-========================= */
+/* Contact form */
 
 .contact-form {
     background: var(--card-bg);
@@ -1524,9 +1482,7 @@ select {
 }
 
 
-/* =========================
-   WHATSAPP BANNER
-========================= */
+/* WhatsApp contact banner */
 
 .whatsapp-banner {
     display: flex;
@@ -1609,9 +1565,7 @@ select {
 }
 
 
-/* =========================
-   FLOATING WHATSAPP
-========================= */
+/* Floating WhatsApp control */
 
 .floating-whatsapp {
     position: fixed;
@@ -1689,9 +1643,7 @@ select {
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+/* Footer */
 
 .footer {
     background: #0b111c;
@@ -1707,9 +1659,7 @@ select {
 }
 
 
-/* =========================
-   BACK TO TOP
-========================= */
+/* Back-to-top control */
 
 .back-to-top {
     position: fixed;
@@ -1747,9 +1697,7 @@ select {
 }
 
 
-/* =========================
-   RESPONSIVE (GENERAL)
-========================= */
+/* Responsive layout */
 
 @media (max-width: 900px) {
 
@@ -1955,9 +1903,7 @@ select {
 }
 
 
-/* =========================
-   PRINT
-========================= */
+/* Print layout */
 
 @media print {
 
@@ -2004,9 +1950,7 @@ select {
 }
 
 
-/* =========================
-   RTL SPECIFIC STYLES
-========================= */
+/* Right-to-left layout overrides */
 
 html[dir="rtl"] body {
     font-family: "Cairo", "Inter", sans-serif;
@@ -2081,13 +2025,11 @@ html[dir="rtl"] .contact-form .btn {
 }
 
 
-/* =========================
-   MOBILE FIXES FOR CAREER SECTION
-========================= */
+/* Mobile experience layout */
 
 @media (max-width: 768px) {
 
-    /* إلغاء الخط الزمني والنقاط */
+    /* Hide the timeline axis and markers. */
     html[dir="rtl"] .timeline::before,
     .timeline::before {
         display: none !important;
@@ -2098,7 +2040,7 @@ html[dir="rtl"] .contact-form .btn {
         display: none !important;
     }
 
-    /* تحويل الخبرة إلى بطاقة كاملة العرض */
+    /* Use full-width experience cards. */
     html[dir="rtl"] .timeline-item,
     .timeline-item {
         padding-left: 0 !important;
@@ -2106,7 +2048,7 @@ html[dir="rtl"] .contact-form .btn {
         padding-bottom: 20px;
     }
 
-    /* الصورة كخلفية كاملة بدون تكرار */
+    /* Keep the background image contained and prevent repetition. */
     .experience-bg .timeline-content {
         padding: 18px;
         border-radius: 12px;
@@ -2122,20 +2064,20 @@ html[dir="rtl"] .contact-form .btn {
         filter: blur(1px) brightness(0.5) !important;
     }
 
-    /* ترتيب الهيدر */
+    /* Stack the experience header on narrow screens. */
     .timeline-header {
         flex-direction: column-reverse;
         align-items: flex-start;
         gap: 12px;
     }
 
-    /* حجم اللوجو */
+    /* Set a compact company logo size. */
     .company-logo {
         height: 45px;
         padding: 4px;
     }
 
-    /* أحجام النصوص */
+    /* Adjust experience typography for mobile. */
     .timeline-content h3 {
         font-size: 1.15rem;
         line-height: 1.3;

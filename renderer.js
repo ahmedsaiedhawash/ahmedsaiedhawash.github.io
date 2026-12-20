@@ -1,34 +1,12 @@
-// =========================
-// RENDERER.JS — Dynamic Content Loader (Split JSON Version)
-// =========================
-// يقرأ هذا السكربت ملف JSON منفصل حسب لغة الصفحة:
-//   - اللغة الإنجليزية (lang="en") → data-en.json
-//   - اللغة العربية (lang="ar")     → data-ar.json
-//
-// العناصر في HTML التي تُملأ تلقائياً:
-// - data-i18n="path.to.key"           → لملء النص (textContent)
-// - data-i18n-attr="attr1:key1|attr2:key2" → لملء سمات مثل href أو alt
-// - data-career-items                  → حاوية تُبنى ديناميكياً لعناصر الخبرات
-// - data-cert-items                    → حاوية تُبنى ديناميكياً لعناصر الشهادات
-// - data-skills-grid                   → حاوية تُبنى ديناميكياً لشبكة المهارات
-// - data-contact-items                 → حاوية تُبنى ديناميكياً لبطاقات التواصل
-// - data-about-paragraphs              → حاوية فقرات "نبذة عني"
-// - data-about-info                    → حاوية بطاقة المعلومات
-// - data-education                     → حاوية قسم التعليم
-// - data-hero-name                     → اسم البطل (يحتوي على <br><span>)
-// - data-footer-copyright              → نص حقوق النشر
-// - data-footer-tagline                → السطر التعريفي في الفوتر
-// - data-whatsapp-title / -desc / -btn / -link / -tooltip → عناصر بانر الواتساب
+// Localized portfolio content renderer.
 
 (function () {
     'use strict';
 
-    // =========================
-    // تحديد اللغة والملف المناسب
-    // =========================
+    // Resolve the active locale and content source.
     const LANG = (document.documentElement.lang || 'en').split('-')[0];
 
-    // خريطة اللغة → ملف JSON
+    // Map supported locales to their content files.
     const DATA_FILES = {
         en: 'data-en.json',
         ar: 'data-ar.json'
@@ -36,9 +14,7 @@
 
     const DATA_FILE = DATA_FILES[LANG] || DATA_FILES.en;
 
-    // =========================
-    // أيقونات التواصل (SVG)
-    // =========================
+    // SVG icon registry.
     const CONTACT_ICONS = {
         facebook: '<svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
         linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
@@ -47,9 +23,7 @@
         phone: '<svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>'
     };
 
-    // =========================
-    // دوال مساعدة
-    // =========================
+    // Utility functions.
     function getNestedValue(obj, path) {
         return path.split('.').reduce((acc, key) => {
             return (acc && acc[key] !== undefined) ? acc[key] : undefined;
@@ -63,9 +37,7 @@
         });
     }
 
-    // =========================
-    // الدالة الرئيسية
-    // =========================
+    // Rendering lifecycle.
     async function render() {
         let dict;
 
@@ -92,24 +64,22 @@
             populateContact(dict);
             populateFooter(dict);
 
-            // إعادة تهيئة المكونات التفاعلية
+            // Reinitialize interactive components.
             reinitLightbox();
             reinitReveal();
 
-            // السنة الحالية في الفوتر
+            // Update the footer year.
             const yearEl = document.getElementById('currentYear');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-            // إشعار باقي السكربتات
+            // Dispatch the content-rendered event.
             document.dispatchEvent(new CustomEvent('dataRendered', { detail: { lang: LANG, file: DATA_FILE } }));
         } catch (err) {
             console.error('[Renderer] Error rendering data:', err);
         }
     }
 
-    // =========================
     // Meta
-    // =========================
     function applyMeta(dict) {
         if (!dict.meta) return;
         if (dict.meta.title) document.title = dict.meta.title;
@@ -124,9 +94,7 @@
         if (keywords && dict.meta.keywords) keywords.setAttribute('content', dict.meta.keywords);
     }
 
-    // =========================
-    // data-i18n و data-i18n-attr
-    // =========================
+    // Static text and attribute bindings.
     function populateStatic(dict) {
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
@@ -147,9 +115,7 @@
         });
     }
 
-    // =========================
-    // Hero (الاسم مع <br><span>)
-    // =========================
+    // Hero section.
     function populateHero(dict) {
         const h = dict.hero;
         if (!h) return;
@@ -160,9 +126,7 @@
         }
     }
 
-    // =========================
-    // About
-    // =========================
+    // Professional profile section.
     function populateAbout(dict) {
         const a = dict.about;
         if (!a) return;
@@ -185,9 +149,7 @@
         }
     }
 
-    // =========================
-    // Career
-    // =========================
+    // Experience timeline.
     function populateCareer(dict) {
         const c = dict.career;
         if (!c) return;
@@ -225,9 +187,7 @@
         }).join('');
     }
 
-    // =========================
-    // Certifications (بدون زر "View Certificate")
-    // =========================
+    // Certification cards.
     function populateCertifications(dict) {
         const c = dict.certifications;
         if (!c) return;
@@ -255,9 +215,7 @@
         `).join('');
     }
 
-    // =========================
-    // Education
-    // =========================
+    // Education section.
     function populateEducation(dict) {
         const e = dict.education;
         if (!e) return;
@@ -278,9 +236,7 @@
         `;
     }
 
-    // =========================
-    // Skills
-    // =========================
+    // Technical skills.
     function populateSkills(dict) {
         const s = dict.skills;
         if (!s) return;
@@ -298,17 +254,15 @@
         `).join('');
     }
 
-    // =========================
-    // Contact
-    // =========================
+    // Contact links.
     function populateContact(dict) {
         const c = dict.contact;
         if (!c) return;
 
         const container = document.querySelector('[data-contact-items]');
         if (container && Array.isArray(c.items)) {
-            // Use one explicit order for both languages. This also filters retired
-            // social channels (Instagram and Twitter/X), including stale cached data.
+            // Enforce a consistent contact order and exclude deprecated channels.
+            
             const contactOrder = ["linkedin", "github", "email", "phone", "facebook"];
             const orderedItems = contactOrder
                 .map(platform => c.items.find(item => item.platform === platform))
@@ -349,9 +303,7 @@
         }
     }
 
-    // =========================
-    // Footer
-    // =========================
+    // Footer content.
     function populateFooter(dict) {
         const f = dict.footer;
         if (!f) return;
@@ -362,18 +314,14 @@
         if (tagline) tagline.textContent = f.tagline;
     }
 
-    // =========================
-    // إعادة تهيئة معرض الشهادات
-    // =========================
+    // Certificate lightbox integration.
     function reinitLightbox() {
         if (typeof window.reinitCertificateLightbox === 'function') {
             window.reinitCertificateLightbox();
         }
     }
 
-    // =========================
-    // إعادة تهيئة ظهور العناصر (Reveal)
-    // =========================
+    // Scroll-reveal observer integration.
     function reinitReveal() {
         const els = document.querySelectorAll('.reveal');
         if (!els.length) return;
@@ -397,15 +345,13 @@
         });
     }
 
-    // =========================
-    // الإقلاع
-    // =========================
+    // Initialize the renderer.
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', render);
     } else {
         render();
     }
 
-    // للاستخدام الخارجي (Debugging)
+    // Expose renderer diagnostics for development tools.
     window.__renderer = { render, getNestedValue, DATA_FILE, LANG };
 })();

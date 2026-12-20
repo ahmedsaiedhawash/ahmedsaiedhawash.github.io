@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* تنسيقات خاصة بصفحة 404 */
+        /* 404 page styles */
         .error-404-section {
             min-height: 75vh;
             display: grid;
@@ -199,7 +199,7 @@
 
 <body>
 
-    <!-- زر تبديل اللغة (ثابت أعلى الصفحة) -->
+    <!-- Language switcher -->
     <a href="#" id="langToggleBtn" class="lang-toggle error-lang-toggle" aria-label="Switch language">العربية</a>
 
     <header class="header">
@@ -230,7 +230,7 @@
                     </a>
                 </div>
 
-                <!-- روابط سريعة للأقسام الرئيسية -->
+                <!-- Primary section navigation -->
                 <div class="error-links">
                     <h3 id="quickLinksTitle">Explore The Website</h3>
 
@@ -306,20 +306,16 @@
     </footer>
 
     <script>
-        // =========================
-        // 404 PAGE — Bilingual Logic
-        // =========================
+        // Localized 404 page behavior.
 
         (function () {
             'use strict';
 
-            // السنة الحالية
+            // Update the footer year.
             const yearEl = document.getElementById('currentYear');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-            // =========================
-            // الترجمة الكاملة
-            // =========================
+            // Localized content dictionary.
             const translations = {
                 en: {
                     lang: 'en',
@@ -365,37 +361,33 @@
                 }
             };
 
-            // =========================
-            // تحديد اللغة الحالية
-            // =========================
+            // Resolve the active locale.
             function detectLang() {
                 try {
                     const saved = localStorage.getItem('preferred-lang');
                     if (saved === 'ar' || saved === 'en') return saved;
                 } catch (e) { }
 
-                // فحص لغة المتصفح
+                // Detect the browser locale when no preference is stored.
                 const browserLang = (navigator.language || 'en').split('-')[0];
                 return (browserLang === 'ar') ? 'ar' : 'en';
             }
 
             let currentLang = detectLang();
 
-            // =========================
-            // تطبيق الترجمة
-            // =========================
+            // Apply localized content.
             function applyTranslation(lang) {
                 const t = translations[lang];
                 if (!t) return;
 
-                // تحديث الـ html
+                // Set the document language and direction.
                 document.documentElement.lang = t.lang;
                 document.documentElement.dir = t.dir;
 
-                // تحديث العنوان
+                // Update page metadata.
                 document.title = t.pageTitle;
 
-                // تحديث محتوى الصفحة
+                // Update the error-page content.
                 const setText = (id, text) => {
                     const el = document.getElementById(id);
                     if (el) el.textContent = text;
@@ -409,7 +401,7 @@
                 setText('footerName', t.footerName);
                 setText('footerTagline', t.footerTagline);
 
-                // تحديث نصوص الروابط
+                // Update navigation labels and destinations.
                 const linkMap = {
                     linkAbout: t.links.about,
                     linkCareer: t.links.career,
@@ -427,22 +419,20 @@
                     }
                 });
 
-                // زر تبديل اللغة
+                // Configure the language switcher.
                 const toggleBtn = document.getElementById('langToggleBtn');
                 if (toggleBtn) {
                     toggleBtn.textContent = t.toggleLabel;
                     toggleBtn.setAttribute('aria-label', t.toggleLabel);
                 }
 
-                // حفظ التفضيل
+                // Persist the selected locale.
                 try {
                     localStorage.setItem('preferred-lang', lang);
                 } catch (e) { }
             }
 
-            // =========================
-            // تبديل اللغة
-            // =========================
+            // Handle locale changes.
             const toggleBtn = document.getElementById('langToggleBtn');
             if (toggleBtn) {
                 toggleBtn.addEventListener('click', (e) => {
@@ -452,9 +442,7 @@
                 });
             }
 
-            // =========================
-            // التطبيق الفوري
-            // =========================
+            // Initialize the localized view.
             applyTranslation(currentLang);
         })();
     </script>
