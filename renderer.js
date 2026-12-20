@@ -72,7 +72,7 @@
         let dict;
 
         try {
-            const res = await fetch(DATA_FILE);
+            const res = await fetch(`${DATA_FILE}?v=20261220-contact-order`, { cache: "no-store" });
             if (!res.ok) throw new Error(`Failed to load ${DATA_FILE}`);
             dict = await res.json();
         } catch (err) {
@@ -309,7 +309,14 @@
 
         const container = document.querySelector('[data-contact-items]');
         if (container && Array.isArray(c.items)) {
-            container.innerHTML = c.items.map(item => `
+            // Use one explicit order for both languages. This also filters retired
+            // social channels (Instagram and Twitter/X), including stale cached data.
+            const contactOrder = ["linkedin", "github", "email", "phone", "facebook"];
+            const orderedItems = contactOrder
+                .map(platform => c.items.find(item => item.platform === platform))
+                .filter(Boolean);
+
+            container.innerHTML = orderedItems.map(item => `
                 <a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer"
                    class="contact-card contact-${escapeHtml(item.platform)} reveal"
                    aria-label="${escapeHtml(item.title)}">
