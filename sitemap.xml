@@ -48,7 +48,7 @@
         <xhtml:link rel="alternate" hreflang="ar" href="https://ahmedsaiedhawash.github.io/ar.html" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmedsaiedhawash.github.io/" />
 
-        <!-- Primary Images -->
+        <!-- Primary page images -->
         <image:image>
             <image:loc>https://ahmedsaiedhawash.github.io/images/ahmed-saied-hawash_profile.webp</image:loc>
             <image:title>أحمد سعيد حواش — فني تشغيل</image:title>
@@ -62,7 +62,7 @@
             <image:title>أحمد سعيد حواش — بانر الموقع</image:title>
         </image:image>
 
-        <!-- Certificate Images -->
+        <!-- Certificate images -->
         <image:image>
             <image:loc>https://ahmedsaiedhawash.github.io/images/cert-bosiet.webp</image:loc>
             <image:title>شهادة BOSIET + HUET</image:title>
