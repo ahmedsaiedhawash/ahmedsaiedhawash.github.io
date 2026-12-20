@@ -2,8 +2,8 @@
     "meta": {
         "lang": "ar",
         "dir": "rtl",
-        "title": "أحمد سعيد حواش | فني تشغيل | Oil & Gas & Petrochemical",
-        "description": "أحمد سعيد حواش — فني تشغيل في Ezz Steel، بخبرة تزيد على 3 سنوات في عمليات إنتاج Oil & Gas البحرية، ومعالجة Petrochemical، وعمليات DCS/ICSS وإدارة Process Safety.",
+        "title": "أحمد سعيد حواش | فني تشغيل – مصنع الاختزال المباشر DRI | Ezz Steel",
+        "description": "أحمد سعيد حواش — فني تشغيل في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK)، بخبرة تزيد على 3 سنوات في عمليات Oil & Gas البحرية والبتروكيماويات وأنظمة DCS/ICSS وسلامة العمليات وتحسين الإنتاج.",
         "theme_color": "#0b63ce"
     },
     "nav": {
@@ -20,20 +20,19 @@
         "switch_lang_label": "Switch to English"
     },
     "hero": {
-        "eyebrow": "OFFSHORE OIL & GAS • PETROCHEMICAL • PROCESS SAFETY",
+        "eyebrow": "DRI & STEEL MANUFACTURING • OFFSHORE OIL & GAS • PETROCHEMICALS",
         "name_line1": "أحمد سعيد",
         "name_line2": "حواش",
-        "title": "فني تشغيل في Ezz Steel",
-        "description": "خبرة عملية تزيد على 3 سنوات في Oil & Gas البحري، ومعالجة Petrochemical، والعمليات الصناعية. متخصص في DCS/ICSS، ومراقبة العمليات، وتحسين الإنتاج، وإدارة Process Safety.",
+        "title": "فني تشغيل – مصنع الاختزال المباشر (DRI) في Ezz Steel",
+        "description": "متخصص في العمليات بخبرة تزيد على 3 سنوات في عمليات Oil & Gas البحرية والبتروكيماويات، مع تركيز على أنظمة DCS/ICSS وإدارة سلامة العمليات (PSM) وتحسين الإنتاج. أعمل حالياً على دعم عمليات الإنتاج في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK).",
         "btn_primary": "استكشف مسيرتي المهنية",
         "btn_secondary": "عرض السيرة الذاتية",
         "links": {
             "linkedin": "LinkedIn",
-            "github": "GitHub",
-            "twitter": "Twitter / X"
+            "github": "GitHub"
         },
         "card": {
-            "job_title": "فني تشغيل",
+            "job_title": "فني تشغيل – مصنع الاختزال المباشر (DRI)",
             "company": "Ezz Steel / EZDK",
             "status": "أعمل حالياً"
         }
@@ -41,15 +40,16 @@
     "about": {
         "label": "نبذة عني",
         "title": "الملف المهني",
-        "large_text": "خبرة عملية مباشرة في بيئات Oil & Gas، وPetrochemical، وتصنيع الصلب.",
+        "large_text": "خبرة عملية في عمليات Oil & Gas البحرية والبتروكيماويات وتصنيع الصلب.",
         "paragraphs": [
-            "تشمل خبرتي المنصات البحرية، والآبار Subsea، ووحدات المعالجة الكيميائية، والأنظمة المساعدة — مع تركيز على التشغيل الآمن، واستكشاف الأعطال، والتحسين المستمر.",
-            "أعمل حالياً على توسيع خبرتي الصناعية من خلال تدريب فني في Ezz Steel / EZDK، بناءً على أساس قوي في عمليات التشغيل وأنظمة السلامة."
+            "متخصص في العمليات بخبرة تزيد على 3 سنوات في عمليات Oil & Gas البحرية والبتروكيماويات، مع تركيز على أنظمة DCS/ICSS وإدارة سلامة العمليات (PSM) وتحسين الإنتاج.",
+            "أعمل حالياً كفني تشغيل في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK)، مستنداً إلى خبرة سابقة في تشغيل الإنتاج البحري والعمليات الميدانية للبتروكيماويات.",
+            "صممت ونفذت نظاماً آلياً لإعداد تقارير الإنتاج باستخدام Excel VBA ومتكاملاً مع بوت Telegram، مما وفر نحو 8 ساعات عمل أسبوعياً وساهم في تحسين دقة التقارير."
         ],
         "info": [
             {
                 "label": "المسمى الوظيفي الحالي",
-                "value": "فني تشغيل متدرب (Operations Technician Trainee)"
+                "value": "فني تشغيل – مصنع الاختزال المباشر (DRI)"
             },
             {
                 "label": "الشركة",
@@ -70,62 +70,77 @@
         "title": "الخبرة العملية",
         "items": [
             {
-                "date": "يوليو 2026 – حتى الآن",
+                "date": "ديسمبر 2026 – حتى الآن",
+                "job_title": "فني تشغيل – مصنع الاختزال المباشر (DRI)",
+                "company": "Al Ezz Dekheila Steel Co. (EZDK) — Ezz Steel",
+                "logo": "ezz-logo.webp",
+                "logo_alt": "Ezz Steel Logo",
+                "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
+                "description": "المساهمة في دعم عمليات الإنتاج بمصنع الاختزال المباشر (DRI).",
+                "list": [],
+                "tags": [
+                    "DRI Plant Operations",
+                    "Steel Manufacturing",
+                    "Production Operations"
+                ]
+            },
+            {
+                "date": "يوليو 2026 – ديسمبر 2026",
                 "job_title": "فني تشغيل متدرب (Operations Technician Trainee)",
                 "company": "Al Ezz Dekheila Steel Co. (EZDK) — Ezz Steel",
                 "logo": "ezz-logo.webp",
                 "logo_alt": "Ezz Steel Logo",
                 "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "تدريب فني على عمليات تصنيع الصلب، وتشغيل المصنع، ومعايير السلامة الصناعية.",
+                "description": "تدريب تشغيلي وفني على عمليات تصنيع الصلب وتشغيل المصنع ومتطلبات السلامة الصناعية.",
                 "list": [],
                 "tags": [
                     "Steel Operations",
                     "Plant Operations",
                     "Industrial Safety",
-                    "Process Training"
+                    "Technical Training"
                 ]
             },
             {
                 "date": "أكتوبر 2024 – يونيو 2026",
                 "job_title": "مشغل إنتاج بحري (Offshore Production Operator)",
-                "company": "Abu Qir Petroleum Company",
+                "company": "Abu Qir Petroleum",
                 "logo": "abuqir-logo.webp",
                 "logo_alt": "Abu Qir Petroleum Logo",
                 "bg": "Ahmed-Saied-Hawash_abuqir-bg.webp",
-                "description": "تشغيل ومراقبة أنظمة الإنتاج البحري (DCS/ICSS والميدان) عبر منصات متعددة وآبار Subsea في حقل أبو قير الشمالي.",
+                "description": "تشغيل ومراقبة أنظمة الإنتاج البحري (DCS/ICSS والميدان) عبر منشآت ومنصات متعددة وآبار Subsea في حقل أبو قير الشمالي.",
                 "list": [
-                    "إدارة إنتاج يصل إلى 140 MMSCFD غاز و 3,500 BBL/D زيت.",
-                    "بناء نظام تقارير بـ Excel VBA مع بوت Telegram — وفّر ~8 ساعات أسبوعياً.",
-                    "الإشراف على منصتين بحريتين غير مأهولتين من المنصة الرئيسية.",
-                    "مراقبة WHCP و HPU و Umbilical وأنظمة حقن الكيماويات.",
-                    "التعاون مع فرق الهندسة والصيانة في استكشاف الأعطال وتحسين الموثوقية."
+                    "متابعة معدلات إنتاج تصل إلى 140 MMSCFD من الغاز و3,500 BBL/D من الزيت.",
+                    "تصميم وتنفيذ نظام آلي لتقارير الإنتاج باستخدام Excel VBA ومتكامل مع بوت Telegram لتوزيع التقارير، مما وفر نحو 8 ساعات أسبوعياً وحسّن دقة التقارير.",
+                    "تنسيق عمليات منصتين بحريتين غير مأهولتين انطلاقاً من المنصة الرئيسية (Master Platform).",
+                    "متابعة ودعم أنظمة WHCP وحقن الكيماويات ومرافق الإنتاج المرتبطة بها.",
+                    "دعم أعمال استكشاف الأعطال والتعاون مع فرق الهندسة والصيانة لتحسين اعتمادية المعدات وأداء المنشأة."
                 ],
                 "tags": [
-                    "Oil & Gas",
-                    "DCS",
-                    "ICSS",
+                    "Offshore Oil & Gas",
+                    "DCS / ICSS",
                     "Subsea Systems",
-                    "Process Safety"
+                    "Process Safety",
+                    "Production Reporting"
                 ]
             },
             {
-                "date": "مارس 2023 – سبتمبر 2024",
-                "job_title": "فني إنتاج (Production Technician)",
+                "date": "مارس 2023 – أغسطس 2024",
+                "job_title": "مشغل ميداني (Field Operator)",
                 "company": "International Industrial Chemical Park (IICP)",
                 "logo": "iicp-logo.webp",
                 "logo_alt": "Chemical Park Logo",
                 "bg": "Ahmed-Saied-Hawash_iicp-bg.webp",
-                "description": "التحكم في تفاعلات كلورة Heavy Liquid Paraffin (HLP) لإنتاج Chlorinated Paraffins (CPs 45%:52%)، مع تحسين تركيز الكلور للوصول للمواصفات.",
+                "description": "التحكم في تفاعلات كلورة Heavy Liquid Paraffin (HLP) أثناء إنتاج Chlorinated Paraffins (CPs 45%–52%)، مع ضبط تركيز الكلور لتحقيق مواصفات المنتج.",
                 "list": [
-                    "تشغيل أنظمة الامتصاص ومعالجة الغاز العادم لإنتاج HCl 32% و NaOCl 18% كمنتجات ثانوية.",
-                    "تشغيل وصيانة المفاعلات، والمفاعلات المعززة بـ UV، والمبادلات الحرارية، والمضخات، والمنافيخ، ووحدات إزالة الغازات.",
-                    "التعامل الآمن مع الكلور و HCl و NaOCl والمواد الخطرة الأخرى."
+                    "تشغيل أنظمة الامتصاص ومعالجة الغاز العادم لإنتاج حمض الهيدروكلوريك (HCl 32%) وهيبوكلوريت الصوديوم (NaOCl 18%) كمنتجات ثانوية.",
+                    "تشغيل وصيانة المفاعلات والمفاعلات المعززة بالأشعة فوق البنفسجية (UV)، والمبادلات الحرارية، والمضخات، والمنافيخ، ووحدات إزالة الغازات.",
+                    "ضمان التداول الآمن للكلور وHCl وNaOCl والمواد الكيميائية الخطرة الأخرى وفقاً لإجراءات التشغيل والسلامة."
                 ],
                 "tags": [
                     "Chemical Operations",
-                    "Batch Process",
-                    "Reactor Operations",
-                    "Safety"
+                    "Chlorination",
+                    "HCl & NaOCl Production",
+                    "Process Safety"
                 ]
             }
         ]
@@ -225,7 +240,8 @@
                     "ICSS",
                     "SCADA",
                     "Fire & Gas Systems",
-                    "Emergency Shutdown (ESD / PSD / LSD)"
+                    "Emergency Shutdown (ESD / PSD / LSD)",
+                    "Advanced Process Control"
                 ]
             },
             {
@@ -265,6 +281,13 @@
                     "Data Consolidation & Trend Analysis",
                     "Shift Logs & Safety Reports"
                 ]
+            },
+            {
+                "title": "اللغات",
+                "items": [
+                    "Arabic — اللغة الأم / إجادة ثنائية اللغة",
+                    "English — إجادة مهنية"
+                ]
             }
         ]
     },
@@ -280,12 +303,6 @@
         "subtext": "يمكنك التواصل معي عبر أي من القنوات التالية.",
         "items": [
             {
-                "platform": "facebook",
-                "title": "Facebook",
-                "value": "Ahmed Saied Hawash",
-                "href": "https://www.facebook.com/AhmedSaiedHawash/"
-            },
-            {
                 "platform": "linkedin",
                 "title": "LinkedIn",
                 "value": "Professional profile",
@@ -298,18 +315,6 @@
                 "href": "https://github.com/ahmedsaiedhawash"
             },
             {
-                "platform": "instagram",
-                "title": "Instagram",
-                "value": "@ahmedsaiedhawash",
-                "href": "https://www.instagram.com/ahmedsaiedhawash/"
-            },
-            {
-                "platform": "twitter",
-                "title": "Twitter / X",
-                "value": "@ahmedsaiedhawash",
-                "href": "https://twitter.com/ahmedsaiedhawash"
-            },
-            {
                 "platform": "email",
                 "title": "Email",
                 "value": "ahmedsaiedhawash@gmail.com",
@@ -320,6 +325,12 @@
                 "title": "Phone",
                 "value": "+20 10 9157 0288",
                 "href": "tel:+201091570288"
+            },
+            {
+                "platform": "facebook",
+                "title": "Facebook",
+                "value": "Ahmed Saied Hawash",
+                "href": "https://www.facebook.com/AhmedSaiedHawash/"
             }
         ],
         "whatsapp": {
@@ -339,6 +350,6 @@
     },
     "footer": {
         "copyright": "أحمد سعيد حواش",
-        "tagline": "فني تشغيل • Ezz Steel"
+        "tagline": "فني تشغيل – مصنع الاختزال المباشر (DRI) • Ezz Steel"
     }
 }

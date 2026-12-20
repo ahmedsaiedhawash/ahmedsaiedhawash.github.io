@@ -2,8 +2,8 @@
     "meta": {
         "lang": "en",
         "dir": "ltr",
-        "title": "Ahmed Saied Hawash | Operations Technician | Oil & Gas & Petrochemical",
-        "description": "Ahmed Saied Hawash — Operations Technician at Ezz Steel, with 3+ years of experience in offshore Oil & Gas production, petrochemical processing, DCS/ICSS operations and process safety management.",
+        "title": "Ahmed Saied Hawash | Operations Technician – DRI Plant | Ezz Steel",
+        "description": "Ahmed Saied Hawash — Operations Technician in the DRI Plant at Ezz Steel (EZDK), with 3+ years of experience across offshore Oil & Gas and petrochemical operations, DCS/ICSS, process safety and production optimization.",
         "theme_color": "#0b63ce"
     },
     "nav": {
@@ -20,20 +20,19 @@
         "switch_lang_label": "Switch to Arabic"
     },
     "hero": {
-        "eyebrow": "OFFSHORE OIL & GAS • PETROCHEMICAL • PROCESS SAFETY",
+        "eyebrow": "DRI & STEEL MANUFACTURING • OFFSHORE OIL & GAS • PETROCHEMICALS",
         "name_line1": "Ahmed Saied",
         "name_line2": "Hawash",
-        "title": "Operations Technician at Ezz Steel",
-        "description": "Operations professional with 3+ years across offshore Oil & Gas production, petrochemical processing, and industrial operations. Specialized in DCS/ICSS operations, process monitoring, production optimization, and process safety management.",
+        "title": "Operations Technician – DRI Plant at Ezz Steel",
+        "description": "Operations professional with 3+ years in offshore Oil & Gas and petrochemical operations, specializing in DCS/ICSS, Process Safety Management (PSM), and production optimization. Currently supporting production operations in the Direct Reduced Iron (DRI) Plant at Ezz Steel (EZDK).",
         "btn_primary": "Explore My Career",
         "btn_secondary": "View CV",
         "links": {
             "linkedin": "LinkedIn",
-            "github": "GitHub",
-            "twitter": "Twitter / X"
+            "github": "GitHub"
         },
         "card": {
-            "job_title": "Operations Technician",
+            "job_title": "Operations Technician – DRI Plant",
             "company": "Ezz Steel / EZDK",
             "status": "Currently working"
         }
@@ -41,15 +40,16 @@
     "about": {
         "label": "ABOUT ME",
         "title": "Professional Profile",
-        "large_text": "Hands-on operations experience across Oil & Gas, petrochemical, and steel manufacturing environments.",
+        "large_text": "Hands-on experience across offshore Oil & Gas, petrochemical operations, and steel manufacturing.",
         "paragraphs": [
-            "My background spans offshore platforms, subsea wells, chemical processing units, and utility systems — with a focus on safe operations, troubleshooting, and continuous improvement.",
-            "Currently expanding industrial expertise through technical training at Ezz Steel / EZDK, building on a strong foundation in process operations and safety systems."
+            "Operations professional with 3+ years in offshore Oil & Gas and petrochemical operations, specializing in DCS/ICSS, Process Safety Management (PSM), and production optimization.",
+            "Currently working as an Operations Technician in the Direct Reduced Iron (DRI) Plant at Ezz Steel (EZDK), building on previous offshore production and petrochemical field experience.",
+            "Designed and introduced an Excel VBA-based production reporting system integrated with a Telegram bot, saving approximately 8 hours per week while improving reporting accuracy."
         ],
         "info": [
             {
                 "label": "Current Role",
-                "value": "Operations Technician Trainee"
+                "value": "Operations Technician – DRI Plant"
             },
             {
                 "label": "Company",
@@ -70,62 +70,77 @@
         "title": "Professional Experience",
         "items": [
             {
-                "date": "Jul 2026 – Present",
+                "date": "Dec 2026 – Present",
+                "job_title": "Operations Technician – DRI Plant",
+                "company": "Al Ezz Dekheila Steel Co. (EZDK) — Ezz Steel",
+                "logo": "ezz-logo.webp",
+                "logo_alt": "Ezz Steel Logo",
+                "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
+                "description": "Supporting production operations in the Direct Reduced Iron (DRI) Plant.",
+                "list": [],
+                "tags": [
+                    "DRI Plant Operations",
+                    "Steel Manufacturing",
+                    "Production Operations"
+                ]
+            },
+            {
+                "date": "Jul 2026 – Dec 2026",
                 "job_title": "Operations Technician Trainee",
                 "company": "Al Ezz Dekheila Steel Co. (EZDK) — Ezz Steel",
                 "logo": "ezz-logo.webp",
                 "logo_alt": "Ezz Steel Logo",
                 "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "Technical training in steel manufacturing, plant operations, and industrial safety standards.",
+                "description": "Operational and technical training on steel manufacturing processes, plant operations, and industrial safety.",
                 "list": [],
                 "tags": [
                     "Steel Operations",
                     "Plant Operations",
                     "Industrial Safety",
-                    "Process Training"
+                    "Technical Training"
                 ]
             },
             {
                 "date": "Oct 2024 – Jun 2026",
                 "job_title": "Offshore Production Operator",
-                "company": "Abu Qir Petroleum Company",
+                "company": "Abu Qir Petroleum",
                 "logo": "abuqir-logo.webp",
                 "logo_alt": "Abu Qir Petroleum Logo",
                 "bg": "Ahmed-Saied-Hawash_abuqir-bg.webp",
                 "description": "Operated and monitored offshore production systems (DCS/ICSS and field) across multi-platform facilities and subsea wells in the North Abu Qir Field.",
                 "list": [
-                    "Managed production rates up to 140 MMSCFD gas and 3,500 BBL/D oil.",
-                    "Built an Excel VBA reporting system with Telegram bot — saved ~8 hours/week.",
-                    "Supervised two unmanned offshore platforms from the Master Platform.",
-                    "Monitored WHCP, HPU, umbilical, and chemical injection systems.",
-                    "Collaborated with engineering and maintenance on troubleshooting and reliability."
+                    "Monitored offshore production rates of up to 140 MMSCFD of gas and 3,500 BBL/D of oil.",
+                    "Designed and introduced an Excel VBA-based production reporting system integrated with a Telegram distribution bot, saving approximately 8 hours per week and improving reporting accuracy.",
+                    "Coordinated operations of two unmanned offshore platforms from the Master Platform.",
+                    "Monitored and supported WHCP, chemical injection systems, and associated production facilities.",
+                    "Supported troubleshooting activities and collaborated with engineering and maintenance teams to improve equipment reliability and plant performance."
                 ],
                 "tags": [
-                    "Oil & Gas",
-                    "DCS",
-                    "ICSS",
+                    "Offshore Oil & Gas",
+                    "DCS / ICSS",
                     "Subsea Systems",
-                    "Process Safety"
+                    "Process Safety",
+                    "Production Reporting"
                 ]
             },
             {
-                "date": "Mar 2023 – Sep 2024",
-                "job_title": "Production Technician",
+                "date": "Mar 2023 – Aug 2024",
+                "job_title": "Field Operator",
                 "company": "International Industrial Chemical Park (IICP)",
                 "logo": "iicp-logo.webp",
                 "logo_alt": "Chemical Park Logo",
                 "bg": "Ahmed-Saied-Hawash_iicp-bg.webp",
-                "description": "Controlled chlorination reactions of Heavy Liquid Paraffin (HLP) for Chlorinated Paraffins (CPs 45%:52%) production, optimizing chlorine concentration to meet specifications.",
+                "description": "Controlled chlorination reactions of Heavy Liquid Paraffin (HLP) in Chlorinated Paraffins (CPs 45%–52%) production, optimizing chlorine concentration to meet product specifications.",
                 "list": [
-                    "Operated absorption and off-gas systems for HCl 32% and NaOCl 18% by-products.",
+                    "Operated absorption and off-gas treatment systems for the production of Hydrochloric Acid (HCl 32%) and Sodium Hypochlorite (NaOCl 18%) by-products.",
                     "Operated and maintained reactors, UV-assisted reactors, heat exchangers, pumps, blowers, and degassers.",
-                    "Ensured safe handling of chlorine, HCl, NaOCl, and other hazardous chemicals."
+                    "Ensured safe handling of chlorine, HCl, NaOCl, and other hazardous chemicals in accordance with operational and safety procedures."
                 ],
                 "tags": [
                     "Chemical Operations",
-                    "Batch Process",
-                    "Reactor Operations",
-                    "Safety"
+                    "Chlorination",
+                    "HCl & NaOCl Production",
+                    "Process Safety"
                 ]
             }
         ]
@@ -265,6 +280,13 @@
                     "Data Consolidation & Trend Analysis",
                     "Shift Logs & Safety Reports"
                 ]
+            },
+            {
+                "title": "Languages",
+                "items": [
+                    "Arabic — Native or Bilingual",
+                    "English — Professional Working"
+                ]
             }
         ]
     },
@@ -280,12 +302,6 @@
         "subtext": "Feel free to reach out through any of these channels.",
         "items": [
             {
-                "platform": "facebook",
-                "title": "Facebook",
-                "value": "Ahmed Saied Hawash",
-                "href": "https://www.facebook.com/AhmedSaiedHawash/"
-            },
-            {
                 "platform": "linkedin",
                 "title": "LinkedIn",
                 "value": "Professional profile",
@@ -298,18 +314,6 @@
                 "href": "https://github.com/ahmedsaiedhawash"
             },
             {
-                "platform": "instagram",
-                "title": "Instagram",
-                "value": "@ahmedsaiedhawash",
-                "href": "https://www.instagram.com/ahmedsaiedhawash/"
-            },
-            {
-                "platform": "twitter",
-                "title": "Twitter / X",
-                "value": "@ahmedsaiedhawash",
-                "href": "https://twitter.com/ahmedsaiedhawash"
-            },
-            {
                 "platform": "email",
                 "title": "Email",
                 "value": "ahmedsaiedhawash@gmail.com",
@@ -320,6 +324,12 @@
                 "title": "Phone",
                 "value": "+20 10 9157 0288",
                 "href": "tel:+201091570288"
+            },
+            {
+                "platform": "facebook",
+                "title": "Facebook",
+                "value": "Ahmed Saied Hawash",
+                "href": "https://www.facebook.com/AhmedSaiedHawash/"
             }
         ],
         "whatsapp": {
@@ -339,6 +349,6 @@
     },
     "footer": {
         "copyright": "Ahmed Saied Hawash",
-        "tagline": "Operations Technician • Ezz Steel"
+        "tagline": "Operations Technician – DRI Plant • Ezz Steel"
     }
 }
