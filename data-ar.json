@@ -2,8 +2,8 @@
     "meta": {
         "lang": "ar",
         "dir": "rtl",
-        "title": "أحمد سعيد حواش | فني تشغيل – مصنع الاختزال المباشر DRI | Ezz Steel",
-        "description": "أحمد سعيد حواش — فني تشغيل في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK)، بخبرة تزيد على 3 سنوات في عمليات Oil & Gas البحرية والبتروكيماويات وأنظمة DCS/ICSS وسلامة العمليات وتحسين الإنتاج.",
+        "title": "أحمد سعيد حواش | فني تشغيل – مصنع الاختزال المباشر (DRI) | Ezz Steel",
+        "description": "أحمد سعيد حواش — فني تشغيل في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK)، بخبرة تزيد على 3 سنوات في عمليات Oil & Gas البحرية والبتروكيماويات، وتشغيل أنظمة DCS/ICSS، وProcess Safety، وأتمتة التقارير باستخدام Excel VBA.",
         "theme_color": "#0b63ce"
     },
     "nav": {
@@ -20,11 +20,11 @@
         "switch_lang_label": "Switch to English"
     },
     "hero": {
-        "eyebrow": "DRI & STEEL MANUFACTURING • OFFSHORE OIL & GAS • PETROCHEMICALS",
+        "eyebrow": "تصنيع الصلب • مصنع الاختزال المباشر (DRI) • Offshore Oil & Gas • Petrochemicals",
         "name_line1": "أحمد سعيد",
         "name_line2": "حواش",
         "title": "فني تشغيل – مصنع الاختزال المباشر (DRI) في Ezz Steel",
-        "description": "متخصص في العمليات بخبرة تزيد على 3 سنوات في عمليات Oil & Gas البحرية والبتروكيماويات، مع تركيز على أنظمة DCS/ICSS وإدارة سلامة العمليات (PSM) وتحسين الإنتاج. أعمل حالياً على دعم عمليات الإنتاج في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK).",
+        "description": "خبرة تشغيلية تزيد على 3 سنوات في قطاعات Oil & Gas البحرية والبتروكيماويات. تشمل خبرتي تشغيل ومراقبة العمليات باستخدام DCS/ICSS، وتطبيق متطلبات Process Safety Management (PSM)، ومتابعة الإنتاج. أعمل حالياً كفني تشغيل في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK).",
         "btn_primary": "استكشف مسيرتي المهنية",
         "btn_secondary": "عرض السيرة الذاتية",
         "links": {
@@ -40,11 +40,11 @@
     "about": {
         "label": "نبذة عني",
         "title": "الملف المهني",
-        "large_text": "خبرة عملية في عمليات Oil & Gas البحرية والبتروكيماويات وتصنيع الصلب.",
+        "large_text": "خبرة عملية في تشغيل ومراقبة العمليات ضمن قطاعات Oil & Gas البحرية والبتروكيماويات وتصنيع الصلب.",
         "paragraphs": [
-            "متخصص في العمليات بخبرة تزيد على 3 سنوات في عمليات Oil & Gas البحرية والبتروكيماويات، مع تركيز على أنظمة DCS/ICSS وإدارة سلامة العمليات (PSM) وتحسين الإنتاج.",
-            "أعمل حالياً كفني تشغيل في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK)، مستنداً إلى خبرة سابقة في تشغيل الإنتاج البحري والعمليات الميدانية للبتروكيماويات.",
-            "صممت ونفذت نظاماً آلياً لإعداد تقارير الإنتاج باستخدام Excel VBA ومتكاملاً مع بوت Telegram، مما وفر نحو 8 ساعات عمل أسبوعياً وساهم في تحسين دقة التقارير."
+            "امتدت خبرتي إلى المنصات البحرية، وآبار Subsea، ووحدات المعالجة الكيميائية. وتركز عملي على متابعة ظروف التشغيل، ومراقبة العمليات، والالتزام بإجراءات السلامة.",
+            "أعمل حالياً كفني تشغيل في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK)، بعد إتمام التدريب التشغيلي والفني على عمليات تصنيع الصلب وتشغيل المصنع ومتطلبات السلامة الصناعية.",
+            "صممت ونفذت نظاماً لإعداد تقارير الإنتاج باستخدام Excel VBA، وربطته ببوت Telegram لتوزيع التقارير. ساهم النظام في توفير نحو 8 ساعات عمل أسبوعياً وتحسين دقة التقارير."
         ],
         "info": [
             {
@@ -57,7 +57,7 @@
             },
             {
                 "label": "القطاع",
-                "value": "Steel / Oil & Gas / Petrochemical"
+                "value": "تصنيع الصلب / Oil & Gas / Petrochemicals"
             },
             {
                 "label": "الموقع",
@@ -76,7 +76,7 @@
                 "logo": "ezz-logo.webp",
                 "logo_alt": "Ezz Steel Logo",
                 "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "أتممت التدريب التشغيلي والفني على عمليات تصنيع الصلب وتشغيل المصنع ومتطلبات السلامة الصناعية، وأعمل حالياً على دعم عمليات الإنتاج في مصنع الاختزال المباشر (DRI).",
+                "description": "أتممت التدريب التشغيلي والفني في مجال تصنيع الصلب وتشغيل المصنع ومتطلبات السلامة الصناعية، وأعمل حالياً على دعم عمليات الإنتاج في مصنع الاختزال المباشر (DRI).",
                 "list": [],
                 "tags": [
                     "DRI Plant Operations",
@@ -92,13 +92,13 @@
                 "logo": "abuqir-logo.webp",
                 "logo_alt": "Abu Qir Petroleum Logo",
                 "bg": "Ahmed-Saied-Hawash_abuqir-bg.webp",
-                "description": "تشغيل ومراقبة أنظمة الإنتاج البحري (DCS/ICSS والميدان) عبر منشآت ومنصات متعددة وآبار Subsea في حقل أبو قير الشمالي.",
+                "description": "تشغيل ومراقبة أنظمة الإنتاج البحري عبر منشآت متعددة وآبار Subsea في حقل أبو قير الشمالي، باستخدام أنظمة DCS/ICSS والمتابعة الميدانية.",
                 "list": [
                     "متابعة معدلات إنتاج تصل إلى 140 MMSCFD من الغاز و3,500 BBL/D من الزيت.",
-                    "تصميم وتنفيذ نظام آلي لتقارير الإنتاج باستخدام Excel VBA ومتكامل مع بوت Telegram لتوزيع التقارير، مما وفر نحو 8 ساعات أسبوعياً وحسّن دقة التقارير.",
-                    "تنسيق عمليات منصتين بحريتين غير مأهولتين انطلاقاً من المنصة الرئيسية (Master Platform).",
-                    "متابعة ودعم أنظمة WHCP وحقن الكيماويات ومرافق الإنتاج المرتبطة بها.",
-                    "دعم أعمال استكشاف الأعطال والتعاون مع فرق الهندسة والصيانة لتحسين اعتمادية المعدات وأداء المنشأة."
+                    "تطوير وتنفيذ نظام آلي لإعداد تقارير الإنتاج باستخدام Excel VBA، وربطه ببوت Telegram لتوزيع التقارير؛ ما ساهم في توفير نحو 8 ساعات عمل أسبوعياً وتحسين دقة التقارير.",
+                    "تنسيق العمليات التشغيلية لمنصتين بحريتين غير مأهولتين انطلاقاً من المنصة الرئيسية (Master Platform).",
+                    "متابعة أنظمة WHCP وHPU وUmbilicals وChemical Injection، إلى جانب مرافق الإنتاج المرتبطة بها.",
+                    "دعم أعمال Troubleshooting بالتنسيق مع فرق الهندسة والصيانة، بهدف تحسين اعتمادية المعدات والأداء التشغيلي."
                 ],
                 "tags": [
                     "Offshore Oil & Gas",
@@ -117,9 +117,9 @@
                 "bg": "Ahmed-Saied-Hawash_iicp-bg.webp",
                 "description": "التحكم في تفاعلات كلورة Heavy Liquid Paraffin (HLP) أثناء إنتاج Chlorinated Paraffins (CPs 45%–52%)، مع ضبط تركيز الكلور لتحقيق مواصفات المنتج.",
                 "list": [
-                    "تشغيل أنظمة الامتصاص ومعالجة الغاز العادم لإنتاج حمض الهيدروكلوريك (HCl 32%) وهيبوكلوريت الصوديوم (NaOCl 18%) كمنتجات ثانوية.",
-                    "تشغيل وصيانة المفاعلات والمفاعلات المعززة بالأشعة فوق البنفسجية (UV)، والمبادلات الحرارية، والمضخات، والمنافيخ، ووحدات إزالة الغازات.",
-                    "ضمان التداول الآمن للكلور وHCl وNaOCl والمواد الكيميائية الخطرة الأخرى وفقاً لإجراءات التشغيل والسلامة."
+                    "تشغيل أنظمة Absorption وOff-gas Treatment لإنتاج Hydrochloric Acid (HCl 32%) وSodium Hypochlorite (NaOCl 18%) كمنتجات ثانوية.",
+                    "تشغيل وصيانة معدات العمليات، بما في ذلك المفاعلات والمفاعلات المعززة بالأشعة فوق البنفسجية (UV)، والمبادلات الحرارية والمضخات والمنافيخ ووحدات إزالة الغازات (Degassers).",
+                    "التعامل الآمن مع الكلور وHCl وNaOCl والمواد الكيميائية الخطرة الأخرى وفقاً لإجراءات التشغيل والسلامة."
                 ],
                 "tags": [
                     "Chemical Operations",
@@ -149,7 +149,7 @@
                 "logo_alt": "شعار IASP / NASP",
                 "title": "OSHA 30-Hour General Industry",
                 "issuer": "IASP — International Association of Safety Professionals",
-                "date": "تاريخ الإصدار: أبريل 2025 • Code: 648951",
+                "date": "تاريخ الإصدار: أبريل 2025 • رقم الشهادة: 648951",
                 "image": "cert-osha.webp",
                 "image_alt": "OSHA 30-Hour Certificate Preview"
             },
@@ -158,7 +158,7 @@
                 "logo_alt": "شعار ESSP",
                 "title": "OSHA General Industry",
                 "issuer": "Egyptian Syndicate of Scientific Professions",
-                "date": "تاريخ الإصدار: أبريل 2025 • Code: C4651417",
+                "date": "تاريخ الإصدار: أبريل 2025 • رقم الشهادة: C4651417",
                 "image": "cert-osha-essp.webp",
                 "image_alt": "OSHA General Industry Certificate Preview"
             },
@@ -167,7 +167,7 @@
                 "logo_alt": "شعار Abu Qir Petroleum",
                 "title": "Life Saving Rules",
                 "issuer": "Abu Qir Petroleum Company",
-                "date": "تاريخ الإصدار: سبتمبر 2025 • Code: 7317",
+                "date": "تاريخ الإصدار: سبتمبر 2025 • رقم الشهادة: 7317",
                 "image": "cert-life-saving.webp",
                 "image_alt": "Life Saving Rules Certificate Preview"
             },
@@ -176,7 +176,7 @@
                 "logo_alt": "شعار ESSP",
                 "title": "Petroleum Industry Fundamentals (44 Hours)",
                 "issuer": "Egyptian Syndicate of Scientific Professions",
-                "date": "تاريخ الإصدار: يوليو 2024 • Code: C15S346",
+                "date": "تاريخ الإصدار: يوليو 2024 • رقم الشهادة: C15S346",
                 "image": "cert-petroleum.webp",
                 "image_alt": "Petroleum Industry Fundamentals Certificate Preview"
             },
@@ -185,7 +185,7 @@
                 "logo_alt": "شعار Gammal Tech",
                 "title": "Cybersecurity 101",
                 "issuer": "Gammal Tech Academy",
-                "date": "تاريخ الإصدار: فبراير 2026 • Code: GT-2026-000080",
+                "date": "تاريخ الإصدار: فبراير 2026 • رقم الشهادة: GT-2026-000080",
                 "image": "cert-cybersecurity.webp",
                 "image_alt": "Cybersecurity 101 Certificate Preview"
             }
@@ -196,12 +196,12 @@
         "title": "المؤهل العلمي والتدريب",
         "year": "2020",
         "degree": "دبلوم فني متقدم",
-        "field": "Petrochemical Technology (تكنولوجيا البتروكيماويات)",
+        "field": "تكنولوجيا البتروكيماويات (Petrochemical Technology)",
         "school": "El-Wardian Advanced Technical Industrial School",
         "stats": [
-            "التقدير: Excellent",
+            "التقدير: ممتاز (Excellent)",
             "المجموع: 88.1%",
-            "المركز الثامن بين طلاب Petrochemical"
+            "الترتيب: المركز الثامن بين طلاب تخصص Petrochemical Technology"
         ]
     },
     "skills": {
@@ -209,57 +209,58 @@
         "title": "المهارات التقنية",
         "groups": [
             {
-                "title": "العمليات",
+                "title": "العمليات (Operations)",
                 "items": [
+                    "DRI Plant Operations Support",
                     "Field Operations",
                     "Control Room Operations",
                     "Process Monitoring",
                     "Production Optimization",
-                    "Troubleshooting & RCA"
+                    "Troubleshooting Support"
                 ]
             },
             {
-                "title": "أنظمة التحكم",
+                "title": "أنظمة التحكم (Control Systems)",
                 "items": [
                     "Emerson DeltaV DCS",
-                    "ICSS",
+                    "ICSS (Integrated Control & Safety System)",
                     "SCADA",
                     "Fire & Gas Systems",
-                    "Emergency Shutdown (ESD / PSD / LSD)",
-                    "Advanced Process Control"
+                    "Emergency Shutdown Systems (ESD / PSD / LSD)",
+                    "Advanced Process Control (APC)"
                 ]
             },
             {
-                "title": "Process Safety",
+                "title": "سلامة العمليات (Process Safety)",
                 "items": [
                     "Permit to Work (PTW)",
-                    "LOTO",
+                    "Lockout/Tagout (LOTO)",
                     "Process Safety Management (PSM)",
-                    "H₂S Monitoring & Emergency Response",
-                    "Cause & Effect Analysis"
+                    "H₂S Monitoring",
+                    "Cause & Effect Matrix Interpretation"
                 ]
             },
             {
-                "title": "المستندات الهندسية",
+                "title": "المستندات الفنية (Technical Documents)",
                 "items": [
                     "P&ID Interpretation",
                     "PFD Interpretation",
-                    "Operating Procedures (SOPs)",
+                    "Standard Operating Procedures (SOPs)",
                     "Technical Documentation"
                 ]
             },
             {
-                "title": "المعدات والأنظمة",
+                "title": "المعدات والأنظمة (Equipment & Systems)",
                 "items": [
                     "WHCP, HPU & Umbilical Monitoring",
                     "Chemical Injection Systems",
                     "Rotating & Static Equipment",
                     "Subsea Systems & Wellhead Operations",
-                    "Preventive & Corrective Maintenance"
+                    "Process Equipment Operation & Maintenance"
                 ]
             },
             {
-                "title": "المهارات الرقمية والتقارير",
+                "title": "الأتمتة والتقارير (Automation & Reporting)",
                 "items": [
                     "Excel VBA Automation",
                     "Production Reporting",
@@ -268,10 +269,10 @@
                 ]
             },
             {
-                "title": "اللغات",
+                "title": "اللغات (Languages)",
                 "items": [
-                    "Arabic — اللغة الأم / إجادة ثنائية اللغة",
-                    "English — إجادة مهنية"
+                    "العربية — اللغة الأم (Native)",
+                    "English — Professional Working Proficiency"
                 ]
             }
         ]
@@ -279,7 +280,7 @@
     "cv": {
         "label": "السيرة الذاتية",
         "title": "السيرة الذاتية المهنية",
-        "description": "يمكنك عرض سيرتي الذاتية الحالية أو تنزيلها للاطلاع على خبراتي العملية ومؤهلاتي التعليمية وشهاداتي ومهاراتي التقنية.",
+        "description": "يمكنك عرض سيرتي الذاتية أو تنزيلها للاطلاع على خبراتي العملية ومؤهلاتي التعليمية وشهاداتي ومهاراتي التقنية.",
         "button": "عرض السيرة الذاتية"
     },
     "contact": {
@@ -290,13 +291,13 @@
             {
                 "platform": "linkedin",
                 "title": "LinkedIn",
-                "value": "Professional profile",
+                "value": "الملف المهني",
                 "href": "https://www.linkedin.com/in/ahmedsaiedhawash/"
             },
             {
                 "platform": "github",
                 "title": "GitHub",
-                "value": "Code & projects",
+                "value": "الأكواد والمشروعات",
                 "href": "https://github.com/ahmedsaiedhawash"
             },
             {
@@ -320,7 +321,7 @@
         ],
         "whatsapp": {
             "title": "تواصل عبر WhatsApp",
-            "description": "أسرع طريقة للوصول إليّ — عادةً أرد خلال دقائق.",
+            "description": "للتواصل المباشر، يمكنك مراسلتي عبر WhatsApp.",
             "button": "فتح المحادثة",
             "href": "https://wa.me/201091570288?text=مرحباً%20أحمد،%20وجدت%20موقعك%20وأود%20التواصل%20معك.",
             "tooltip": "تواصل معي"

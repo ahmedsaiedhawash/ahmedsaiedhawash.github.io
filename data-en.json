@@ -3,7 +3,7 @@
         "lang": "en",
         "dir": "ltr",
         "title": "Ahmed Saied Hawash | Operations Technician – DRI Plant | Ezz Steel",
-        "description": "Ahmed Saied Hawash — Operations Technician in the DRI Plant at Ezz Steel (EZDK), with 3+ years of experience across offshore Oil & Gas and petrochemical operations, DCS/ICSS, process safety and production optimization.",
+        "description": "Ahmed Saied Hawash — Operations Technician in the DRI Plant at Ezz Steel (EZDK), with 3+ years of experience in offshore Oil & Gas and petrochemical operations, DCS/ICSS, Process Safety Management and production reporting automation.",
         "theme_color": "#0b63ce"
     },
     "nav": {
@@ -24,7 +24,7 @@
         "name_line1": "Ahmed Saied",
         "name_line2": "Hawash",
         "title": "Operations Technician – DRI Plant at Ezz Steel",
-        "description": "Operations professional with 3+ years in offshore Oil & Gas and petrochemical operations, specializing in DCS/ICSS, Process Safety Management (PSM), and production optimization. Currently supporting production operations in the Direct Reduced Iron (DRI) Plant at Ezz Steel (EZDK).",
+        "description": "Operations professional with 3+ years of experience in offshore Oil & Gas and petrochemical operations. Experienced in DCS/ICSS, Process Safety Management (PSM), production monitoring and reporting automation. Currently supporting production operations in the Direct Reduced Iron (DRI) Plant at Ezz Steel (EZDK).",
         "btn_primary": "Explore My Career",
         "btn_secondary": "View CV",
         "links": {
@@ -40,11 +40,11 @@
     "about": {
         "label": "ABOUT ME",
         "title": "Professional Profile",
-        "large_text": "Hands-on experience across offshore Oil & Gas, petrochemical operations, and steel manufacturing.",
+        "large_text": "Hands-on experience in offshore Oil & Gas, petrochemical operations and steel manufacturing.",
         "paragraphs": [
-            "Operations professional with 3+ years in offshore Oil & Gas and petrochemical operations, specializing in DCS/ICSS, Process Safety Management (PSM), and production optimization.",
-            "Currently working as an Operations Technician in the Direct Reduced Iron (DRI) Plant at Ezz Steel (EZDK), building on previous offshore production and petrochemical field experience.",
-            "Designed and introduced an Excel VBA-based production reporting system integrated with a Telegram bot, saving approximately 8 hours per week while improving reporting accuracy."
+            "Experience across offshore platforms, subsea wells and chemical processing units, with a focus on process monitoring, safe operations and operational troubleshooting.",
+            "Currently working as an Operations Technician in the Direct Reduced Iron (DRI) Plant at Ezz Steel (EZDK), following operational and technical training in steel manufacturing, plant operations and industrial safety.",
+            "Designed and introduced an Excel VBA-based production reporting system integrated with a Telegram distribution bot, reducing manual reporting workload by approximately 8 hours per week and improving reporting accuracy."
         ],
         "info": [
             {
@@ -57,7 +57,7 @@
             },
             {
                 "label": "Industry",
-                "value": "Steel / Oil & Gas / Petrochemical"
+                "value": "Steel Manufacturing / Oil & Gas / Petrochemicals"
             },
             {
                 "label": "Location",
@@ -76,7 +76,7 @@
                 "logo": "ezz-logo.webp",
                 "logo_alt": "Ezz Steel Logo",
                 "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "Completed operational and technical training in steel manufacturing, plant operations, and industrial safety, and currently support production operations in the Direct Reduced Iron (DRI) Plant.",
+                "description": "Completed operational and technical training in steel manufacturing, plant operations and industrial safety; currently supporting production operations in the Direct Reduced Iron (DRI) Plant.",
                 "list": [],
                 "tags": [
                     "DRI Plant Operations",
@@ -92,13 +92,13 @@
                 "logo": "abuqir-logo.webp",
                 "logo_alt": "Abu Qir Petroleum Logo",
                 "bg": "Ahmed-Saied-Hawash_abuqir-bg.webp",
-                "description": "Operated and monitored offshore production systems (DCS/ICSS and field) across multi-platform facilities and subsea wells in the North Abu Qir Field.",
+                "description": "Operated and monitored offshore production systems across multiple facilities and subsea wells in the North Abu Qir Field, using DCS/ICSS and field-based monitoring.",
                 "list": [
-                    "Monitored offshore production rates of up to 140 MMSCFD of gas and 3,500 BBL/D of oil.",
-                    "Designed and introduced an Excel VBA-based production reporting system integrated with a Telegram distribution bot, saving approximately 8 hours per week and improving reporting accuracy.",
-                    "Coordinated operations of two unmanned offshore platforms from the Master Platform.",
-                    "Monitored and supported WHCP, chemical injection systems, and associated production facilities.",
-                    "Supported troubleshooting activities and collaborated with engineering and maintenance teams to improve equipment reliability and plant performance."
+                    "Monitored production rates of up to 140 MMSCFD of gas and 3,500 BBL/D of oil.",
+                    "Developed and introduced an Excel VBA-based production reporting system with a Telegram distribution bot, saving approximately 8 hours of manual work per week and improving reporting accuracy.",
+                    "Coordinated operations across two unmanned offshore platforms from the Master Platform.",
+                    "Monitored WHCP, HPU, umbilical and chemical injection systems, along with associated production facilities.",
+                    "Supported troubleshooting in coordination with engineering and maintenance teams to improve equipment reliability and operational performance."
                 ],
                 "tags": [
                     "Offshore Oil & Gas",
@@ -115,11 +115,11 @@
                 "logo": "iicp-logo.webp",
                 "logo_alt": "Chemical Park Logo",
                 "bg": "Ahmed-Saied-Hawash_iicp-bg.webp",
-                "description": "Controlled chlorination reactions of Heavy Liquid Paraffin (HLP) in Chlorinated Paraffins (CPs 45%–52%) production, optimizing chlorine concentration to meet product specifications.",
+                "description": "Controlled chlorination reactions of Heavy Liquid Paraffin (HLP) in Chlorinated Paraffins (CPs 45%–52%) production, adjusting chlorine concentration to meet product specifications.",
                 "list": [
-                    "Operated absorption and off-gas treatment systems for the production of Hydrochloric Acid (HCl 32%) and Sodium Hypochlorite (NaOCl 18%) by-products.",
-                    "Operated and maintained reactors, UV-assisted reactors, heat exchangers, pumps, blowers, and degassers.",
-                    "Ensured safe handling of chlorine, HCl, NaOCl, and other hazardous chemicals in accordance with operational and safety procedures."
+                    "Operated absorption and off-gas treatment systems for the production of Hydrochloric Acid (HCl 32%) and Sodium Hypochlorite (NaOCl 18%) as by-products.",
+                    "Operated and maintained process equipment, including reactors, UV-assisted reactors, heat exchangers, pumps, blowers and degassers.",
+                    "Handled chlorine, HCl, NaOCl and other hazardous chemicals in accordance with operating and safety procedures."
                 ],
                 "tags": [
                     "Chemical Operations",
@@ -199,9 +199,9 @@
         "field": "Petrochemical Technology",
         "school": "El-Wardian Advanced Technical Industrial School",
         "stats": [
-            "Excellent",
-            "88.1% Aggregate",
-            "8th among Petrochemical Students"
+            "Grade: Excellent",
+            "Overall score: 88.1%",
+            "Ranked 8th among Petrochemical Technology students"
         ]
     },
     "skills": {
@@ -211,31 +211,33 @@
             {
                 "title": "Operations",
                 "items": [
+                    "DRI Plant Operations Support",
                     "Field Operations",
                     "Control Room Operations",
                     "Process Monitoring",
                     "Production Optimization",
-                    "Troubleshooting & RCA"
+                    "Troubleshooting Support"
                 ]
             },
             {
                 "title": "Control Systems",
                 "items": [
                     "Emerson DeltaV DCS",
-                    "ICSS",
+                    "ICSS (Integrated Control & Safety System)",
                     "SCADA",
                     "Fire & Gas Systems",
-                    "Emergency Shutdown (ESD / PSD / LSD)"
+                    "Emergency Shutdown Systems (ESD / PSD / LSD)",
+                    "Advanced Process Control (APC)"
                 ]
             },
             {
                 "title": "Process Safety",
                 "items": [
                     "Permit to Work (PTW)",
-                    "LOTO",
+                    "Lockout/Tagout (LOTO)",
                     "Process Safety Management (PSM)",
-                    "H₂S Monitoring & Emergency Response",
-                    "Cause & Effect Analysis"
+                    "H₂S Monitoring",
+                    "Cause & Effect Matrix Interpretation"
                 ]
             },
             {
@@ -243,7 +245,7 @@
                 "items": [
                     "P&ID Interpretation",
                     "PFD Interpretation",
-                    "Operating Procedures (SOPs)",
+                    "Standard Operating Procedures (SOPs)",
                     "Technical Documentation"
                 ]
             },
@@ -254,11 +256,11 @@
                     "Chemical Injection Systems",
                     "Rotating & Static Equipment",
                     "Subsea Systems & Wellhead Operations",
-                    "Preventive & Corrective Maintenance"
+                    "Process Equipment Operation & Maintenance"
                 ]
             },
             {
-                "title": "Digital & Reporting",
+                "title": "Automation & Reporting",
                 "items": [
                     "Excel VBA Automation",
                     "Production Reporting",
@@ -270,7 +272,7 @@
                 "title": "Languages",
                 "items": [
                     "Arabic — Native or Bilingual",
-                    "English — Professional Working"
+                    "English — Professional Working Proficiency"
                 ]
             }
         ]
