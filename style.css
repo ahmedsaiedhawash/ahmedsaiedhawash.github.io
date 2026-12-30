@@ -833,10 +833,11 @@ select {
 .company-logo {
     height: 55px;
     width: auto;
-    background: #ffffff;
-    padding: 5px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background: transparent;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
     flex-shrink: 0;
 }
 
@@ -2074,7 +2075,7 @@ html[dir="rtl"] .contact-form .btn {
     /* Set a compact company logo size. */
     .company-logo {
         height: 45px;
-        padding: 4px;
+        padding: 0;
     }
 
     /* Adjust experience typography for mobile. */
