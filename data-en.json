@@ -3,7 +3,7 @@
         "lang": "en",
         "dir": "ltr",
         "title": "Ahmed Saied Hawash | DRI Operations Technician at Ezzsteel",
-        "description": "DRI Operations Technician at Ezzsteel | DCS Control Room Operations | MIDREX Technology | Excel VBA Automation | Offshore Oil & Gas Experience.",
+        "description": "DRI Operations Technician at Ezzsteel | ABB 800xA DCS | MIDREX | Offshore Production | Emerson DeltaV | Technip Subsea Control Systems | Excel VBA.",
         "theme_color": "#0b63ce"
     },
     "nav": {
@@ -20,11 +20,11 @@
         "switch_lang_label": "Switch to Arabic"
     },
     "hero": {
-        "eyebrow": "DRI & STEEL MANUFACTURING • OFFSHORE OIL & GAS • PETROCHEMICALS",
+        "eyebrow": "DRI & STEEL • OFFSHORE OIL & GAS • PETROCHEMICALS",
         "name_line1": "Ahmed Saied",
         "name_line2": "Hawash",
         "title": "DRI Operations Technician at Ezzsteel",
-        "description": "DRI Operations Technician at Ezzsteel, working in DRI plant operations and control room activities using ABB DCS, with practical exposure to MIDREX technology. Previous experience includes offshore Oil & Gas production operations, Emerson DeltaV DCS/ICSS, Technip subsea production systems and petrochemical operations.",
+        "description": "DRI plant operations and ABB DCS control room monitoring with MIDREX technology. Previous experience in offshore production, Emerson DeltaV DCS/ICSS, Technip Subsea Control Systems, and petrochemical operations.",
         "btn_primary": "Explore My Career",
         "btn_secondary": "View CV",
         "links": {
@@ -32,7 +32,7 @@
             "github": "GitHub"
         },
         "card": {
-            "job_title": "Operations Technician – DRI Plant",
+            "job_title": "DRI Operations Technician",
             "company": "Ezzsteel",
             "status": "Currently working"
         }
@@ -40,24 +40,24 @@
     "about": {
         "label": "ABOUT ME",
         "title": "Professional Profile",
-        "large_text": "Operations experience across DRI and steel manufacturing, offshore Oil & Gas, and petrochemical operations.",
+        "large_text": "DRI, offshore production, and petrochemical operations.",
         "paragraphs": [
-            "Currently working as an Operations Technician – DRI Plant at Ezzsteel, supporting DRI production operations and control room activities using ABB DCS, while developing practical experience with MIDREX technology.",
-            "Previously worked as an Offshore Production Operator at Abu Qir Petroleum, operating and monitoring offshore production systems across wells, platforms and subsea facilities. Experience included Emerson DeltaV DCS/ICSS and Technip subsea production systems. Earlier experience includes field operations in the petrochemical industry.",
-            "Developed an Excel VBA-based production reporting system integrated with a Telegram bot, reducing manual reporting workload by approximately 8 hours per week and improving reporting accuracy."
+            "DRI Operations Technician at Ezzsteel, supporting plant operations and control room monitoring using ABB System 800xA (DCS) and MIDREX technology.",
+            "Previously an Offshore Production Operator at Abu Qir Petroleum, with experience across wells, platforms, and subsea production systems using Emerson DeltaV DCS/ICSS and Technip Subsea Control Systems. Earlier experience in petrochemical field operations.",
+            "Developed an Excel VBA production reporting system integrated with a Telegram bot, reducing manual reporting by approximately 8 hours per week."
         ],
         "info": [
             {
                 "label": "Current Role",
-                "value": "Operations Technician – DRI Plant"
+                "value": "DRI Operations Technician"
             },
             {
                 "label": "Company",
                 "value": "Ezzsteel"
             },
             {
-                "label": "Industry",
-                "value": "Steel Manufacturing / Oil & Gas / Petrochemicals"
+                "label": "Industries",
+                "value": "Iron & Steel | Oil & Gas | Petrochemicals"
             },
             {
                 "label": "Location",
@@ -71,17 +71,17 @@
         "items": [
             {
                 "date": "Dec 2026 – Present",
-                "job_title": "Operations Technician – DRI Plant",
+                "job_title": "DRI Operations Technician",
                 "company": "Ezzsteel",
                 "logo": "ezz-logo.webp",
                 "logo_alt": "Ezzsteel Logo",
                 "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "Supporting production operations in the Direct Reduced Iron (DRI) Plant, including control room activities using ABB DCS and operational work with MIDREX technology.",
+                "description": "Supports DRI plant operations and monitors process conditions through ABB System 800xA DCS in the control room, working with MIDREX technology.",
                 "list": [],
                 "tags": [
                     "DRI Plant Operations",
-                    "DCS Control Room Operations",
-                    "ABB DCS",
+                    "ABB System 800xA – DCS",
+                    "Control Room Operations",
                     "MIDREX Technology"
                 ]
             },
@@ -92,7 +92,7 @@
                 "logo": "ezz-logo.webp",
                 "logo_alt": "Ezzsteel Logo",
                 "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "Completed operational and technical training in steel manufacturing processes, plant operations and industrial safety.",
+                "description": "Completed technical and operational training in steel manufacturing, plant operations, and industrial safety.",
                 "list": [],
                 "tags": [
                     "Steel Manufacturing",
@@ -107,20 +107,21 @@
                 "logo": "abuqir-logo.webp",
                 "logo_alt": "Abu Qir Petroleum Logo",
                 "bg": "Ahmed-Saied-Hawash_abuqir-bg.webp",
-                "description": "Worked in offshore production operations across wells, platforms and subsea facilities in the North Abu Qir Field, using Emerson DeltaV DCS/ICSS and monitoring Technip subsea production systems.",
+                "description": "Offshore production operations across wells, platforms, and subsea wells in the North Abu Qir Field, using Emerson DeltaV DCS/ICSS and Technip Subsea Control Systems.",
                 "list": [
-                    "Monitored production rates of up to 140 MMSCFD of gas and 3,500 BBL/D of oil.",
-                    "Developed and introduced an Excel VBA-based production reporting system with a Telegram distribution bot, saving approximately 8 hours of manual work per week and improving reporting accuracy.",
-                    "Coordinated operations across two unmanned offshore platforms from the Master Platform.",
-                    "Monitored WHCP, HPU, umbilical and chemical injection systems, along with associated production facilities.",
-                    "Supported troubleshooting in coordination with engineering and maintenance teams to improve equipment reliability and operational performance."
+                    "Operated and monitored offshore production systems through DCS/ICSS and field activities across multi-platform facilities and subsea wells in the North Abu Qir Field.",
+                    "Worked with the Technip Subsea Control System (SCS), including the topside Master Control Station (MCS) and subsea control modules (SCMs), to monitor and control subsea well and production equipment.",
+                    "Monitored production systems handling rates of up to 140 MMSCFD of gas and 3,500 BBL/D of oil.",
+                    "Coordinated operational activities for two unmanned platforms from the Master Platform; monitored WHCP, HPU, umbilicals, chemical injection systems, and associated facilities.",
+                    "Developed an Excel VBA production reporting system integrated with a Telegram bot, reducing manual reporting by approximately 8 hours per week.",
+                    "Supported troubleshooting with engineering and maintenance teams to improve equipment reliability and operational performance."
                 ],
                 "tags": [
-                    "Offshore Oil & Gas",
-                    "DCS / ICSS",
-                    "Subsea Systems",
-                    "Process Safety",
-                    "Production Reporting"
+                    "Offshore Production Operations",
+                    "Emerson DeltaV – DCS / ICSS",
+                    "Technip – Subsea Control System (SCS)",
+                    "MCS & SCMs",
+                    "WHCP, HPU & Umbilicals"
                 ]
             },
             {
@@ -128,19 +129,20 @@
                 "job_title": "Field Operator",
                 "company": "International Industrial Chemical Park (IICP)",
                 "logo": "iicp-logo.webp",
-                "logo_alt": "Chemical Park Logo",
+                "logo_alt": "IICP Logo",
                 "bg": "Ahmed-Saied-Hawash_iicp-bg.webp",
-                "description": "Controlled chlorination reactions of Heavy Liquid Paraffin (HLP) in Chlorinated Paraffins (CPs 45%–52%) production, adjusting chlorine concentration to meet product specifications.",
+                "description": "Operated HLP chlorination processes for Chlorinated Paraffins (CPs 45%–52%) production.",
                 "list": [
-                    "Operated absorption and off-gas treatment systems for the production of Hydrochloric Acid (HCl 32%) and Sodium Hypochlorite (NaOCl 18%) as by-products.",
-                    "Operated and maintained process equipment, including reactors, UV-assisted reactors, heat exchangers, pumps, blowers and degassers.",
-                    "Handled chlorine, HCl, NaOCl and other hazardous chemicals in accordance with operating and safety procedures."
+                    "Operated chlorination processes for Heavy Liquid Paraffin (HLP), adjusting chlorine concentration to meet product specifications.",
+                    "Operated absorption and off-gas treatment systems producing Hydrochloric Acid (HCl 32%) and Sodium Hypochlorite (NaOCl 18%) as by-products.",
+                    "Operated and maintained reactors, UV-assisted reactors, heat exchangers, pumps, blowers, and degassers.",
+                    "Handled chlorine, HCl, NaOCl, and other hazardous chemicals in accordance with operating and safety procedures."
                 ],
                 "tags": [
-                    "Chemical Operations",
-                    "Chlorination",
+                    "HLP Chlorination",
+                    "Chlorinated Paraffins",
                     "HCl & NaOCl Production",
-                    "Process Safety"
+                    "Process Equipment"
                 ]
             }
         ]
@@ -153,7 +155,7 @@
             {
                 "logo": "opito-logo.webp",
                 "logo_alt": "OPITO Approved Logo",
-                "title": "BOSIET + HUET",
+                "title": "BOSIET – OPITO 5700",
                 "issuer": "OPITO Approved — Arab Academy for Science, Technology & Maritime Transport",
                 "date": "Issued Oct 2025 • Expires Oct 2029",
                 "image": "cert-bosiet.webp",
@@ -162,7 +164,7 @@
             {
                 "logo": "nasp-logo.webp",
                 "logo_alt": "IASP / NASP Logo",
-                "title": "OSHA 30-Hour General Industry",
+                "title": "OSHA 30-Hour General Industry Compliance Course",
                 "issuer": "IASP — International Association of Safety Professionals",
                 "date": "Issued Apr 2025 • Code: 648951",
                 "image": "cert-osha.webp",
@@ -224,40 +226,40 @@
         "title": "Technical Skills",
         "groups": [
             {
-                "title": "Operations",
-                "items": [
-                    "DRI Plant Operations",
-                    "Offshore Production Operations",
-                    "Field Operations",
-                    "DCS Control Room Operations",
-                    "Process Monitoring",
-                    "Production Operations",
-                    "Troubleshooting Support"
-                ]
-            },
-            {
                 "title": "DRI – Iron & Steel Operations",
                 "items": [
-                    "ABB DCS – Control Room Operations",
+                    "ABB System 800xA – DCS",
+                    "DCS Control Room Operations",
                     "MIDREX Technology"
                 ]
             },
             {
                 "title": "Offshore – Oil & Gas Operations",
                 "items": [
-                    "Wells & Platforms Operations",
                     "Emerson DeltaV – DCS / ICSS",
-                    "Technip – Subsea Production Systems"
+                    "Technip – Subsea Control System (SCS)",
+                    "Master Control Station (MCS) & Subsea Control Modules (SCMs)",
+                    "Wells & Platforms Operations",
+                    "WHCP, HPU & Umbilical Systems",
+                    "Chemical Injection Systems"
+                ]
+            },
+            {
+                "title": "Petrochemical Operations",
+                "items": [
+                    "HLP Chlorination",
+                    "Chlorinated Paraffins (CPs) Production",
+                    "HCl & NaOCl Production",
+                    "Process Equipment Operation & Maintenance"
                 ]
             },
             {
                 "title": "Process Safety",
                 "items": [
+                    "Process Safety Management (PSM)",
                     "Permit to Work (PTW)",
                     "Lockout/Tagout (LOTO)",
-                    "Process Safety Management (PSM)",
-                    "H₂S Monitoring",
-                    "Cause & Effect Matrix Interpretation"
+                    "H₂S Monitoring"
                 ]
             },
             {
@@ -265,18 +267,7 @@
                 "items": [
                     "P&ID Interpretation",
                     "PFD Interpretation",
-                    "Standard Operating Procedures (SOPs)",
-                    "Technical Documentation"
-                ]
-            },
-            {
-                "title": "Equipment & Systems",
-                "items": [
-                    "WHCP, HPU & Umbilical Monitoring",
-                    "Chemical Injection Systems",
-                    "Rotating & Static Equipment",
-                    "Subsea Systems & Wellhead Operations",
-                    "Process Equipment Operation & Maintenance"
+                    "Standard Operating Procedures (SOPs)"
                 ]
             },
             {
@@ -284,8 +275,7 @@
                 "items": [
                     "Excel VBA Automation",
                     "Production Reporting",
-                    "Data Consolidation & Trend Analysis",
-                    "Shift Logs & Safety Reports"
+                    "Telegram Reporting Integration"
                 ]
             },
             {
