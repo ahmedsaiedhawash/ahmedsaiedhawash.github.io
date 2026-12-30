@@ -3,7 +3,7 @@
         "lang": "en",
         "dir": "ltr",
         "title": "Ahmed Saied Hawash | Operations Technician – DRI Plant | Ezz Steel",
-        "description": "Ahmed Saied Hawash — Operations Technician in the DRI Plant at Ezz Steel (EZDK), with 3+ years of experience in offshore Oil & Gas and petrochemical operations, DCS/ICSS, Process Safety Management and production reporting automation.",
+        "description": "Ahmed Saied Hawash — Operations Technician at Ezzsteel, currently working in DRI operations using ABB DCS, with a background in offshore Oil & Gas and petrochemical operations.",
         "theme_color": "#0b63ce"
     },
     "nav": {
@@ -24,7 +24,7 @@
         "name_line1": "Ahmed Saied",
         "name_line2": "Hawash",
         "title": "Operations Technician – DRI Plant at Ezz Steel",
-        "description": "Operations professional with 3+ years of experience in offshore Oil & Gas and petrochemical operations. Experienced in DCS/ICSS, Process Safety Management (PSM), production monitoring and reporting automation. Currently supporting production operations in the Direct Reduced Iron (DRI) Plant at Ezz Steel (EZDK).",
+        "description": "Operations Technician at Ezzsteel, currently working in DRI operations using ABB DCS and MIDREX technology. Previous experience includes offshore Oil & Gas operations, Emerson DeltaV DCS/ICSS, Technip subsea systems and petrochemical operations.",
         "btn_primary": "Explore My Career",
         "btn_secondary": "View CV",
         "links": {
@@ -33,18 +33,18 @@
         },
         "card": {
             "job_title": "Operations Technician – DRI Plant",
-            "company": "Ezz Steel / EZDK",
+            "company": "Ezzsteel",
             "status": "Currently working"
         }
     },
     "about": {
         "label": "ABOUT ME",
         "title": "Professional Profile",
-        "large_text": "Hands-on experience in offshore Oil & Gas, petrochemical operations and steel manufacturing.",
+        "large_text": "Operations experience across DRI, offshore Oil & Gas and petrochemical facilities.",
         "paragraphs": [
-            "Experience across offshore platforms, subsea wells and chemical processing units, with a focus on process monitoring, safe operations and operational troubleshooting.",
-            "Currently working as an Operations Technician in the Direct Reduced Iron (DRI) Plant at Ezz Steel (EZDK), following operational and technical training in steel manufacturing, plant operations and industrial safety.",
-            "Designed and introduced an Excel VBA-based production reporting system integrated with a Telegram distribution bot, reducing manual reporting workload by approximately 8 hours per week and improving reporting accuracy."
+            "Currently working as an Operations Technician in the DRI plant at Ezzsteel, with a focus on control room operations using ABB DCS and developing practical experience with MIDREX technology.",
+            "Previously worked in offshore Oil & Gas operations at Abu Qir Petroleum, covering wells and platforms, Emerson DeltaV DCS/ICSS, and Technip subsea production systems. Earlier experience also includes petrochemical operations.",
+            "Developed an Excel VBA-based production reporting system integrated with a Telegram bot, saving approximately 8 hours of manual work per week and improving reporting accuracy."
         ],
         "info": [
             {
@@ -53,7 +53,7 @@
             },
             {
                 "label": "Company",
-                "value": "Ezz Steel / EZDK"
+                "value": "Ezzsteel"
             },
             {
                 "label": "Industry",
@@ -72,17 +72,17 @@
             {
                 "date": "Jul 2026 – Present",
                 "job_title": "Operations Technician – DRI Plant",
-                "company": "Al Ezz Dekheila Steel Co. (EZDK) — Ezz Steel",
+                "company": "Ezzsteel",
                 "logo": "ezz-logo.webp",
                 "logo_alt": "Ezz Steel Logo",
                 "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "Completed operational and technical training in steel manufacturing, plant operations and industrial safety; currently supporting production operations in the Direct Reduced Iron (DRI) Plant.",
+                "description": "Working in DRI plant operations, using ABB DCS in the control room and building practical experience with MIDREX direct reduction technology.",
                 "list": [],
                 "tags": [
                     "DRI Plant Operations",
-                    "Steel Manufacturing",
-                    "Plant Operations",
-                    "Industrial Safety"
+                    "ABB DCS",
+                    "MIDREX Technology",
+                    "Steel Manufacturing"
                 ]
             },
             {
@@ -92,7 +92,7 @@
                 "logo": "abuqir-logo.webp",
                 "logo_alt": "Abu Qir Petroleum Logo",
                 "bg": "Ahmed-Saied-Hawash_abuqir-bg.webp",
-                "description": "Operated and monitored offshore production systems across multiple facilities and subsea wells in the North Abu Qir Field, using DCS/ICSS and field-based monitoring.",
+                "description": "Worked in offshore production operations across wells, platforms and subsea facilities in the North Abu Qir Field, using Emerson DeltaV DCS/ICSS and monitoring Technip subsea production systems.",
                 "list": [
                     "Monitored production rates of up to 140 MMSCFD of gas and 3,500 BBL/D of oil.",
                     "Developed and introduced an Excel VBA-based production reporting system with a Telegram distribution bot, saving approximately 8 hours of manual work per week and improving reporting accuracy.",
@@ -211,7 +211,7 @@
             {
                 "title": "Operations",
                 "items": [
-                    "DRI Plant Operations Support",
+                    "DRI Plant Operations",
                     "Field Operations",
                     "Control Room Operations",
                     "Process Monitoring",
@@ -220,14 +220,18 @@
                 ]
             },
             {
-                "title": "Control Systems",
+                "title": "DRI – Iron & Steel Operations",
                 "items": [
-                    "Emerson DeltaV DCS",
-                    "ICSS (Integrated Control & Safety System)",
-                    "SCADA",
-                    "Fire & Gas Systems",
-                    "Emergency Shutdown Systems (ESD / PSD / LSD)",
-                    "Advanced Process Control (APC)"
+                    "ABB DCS – Control Room Operations",
+                    "MIDREX Direct Reduction Technology"
+                ]
+            },
+            {
+                "title": "Offshore – Oil & Gas Operations",
+                "items": [
+                    "Wells & Platforms Operations",
+                    "Emerson DeltaV – DCS / ICSS",
+                    "Technip – Subsea Production Systems"
                 ]
             },
             {
@@ -336,6 +340,6 @@
     },
     "footer": {
         "copyright": "Ahmed Saied Hawash",
-        "tagline": "Operations Technician – DRI Plant • Ezz Steel"
+        "tagline": "Operations Technician – DRI Plant • Ezzsteel"
     }
 }
