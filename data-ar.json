@@ -3,7 +3,7 @@
         "lang": "ar",
         "dir": "rtl",
         "title": "أحمد سعيد حواش | فني تشغيل – مصنع الاختزال المباشر (DRI) | Ezz Steel",
-        "description": "أحمد سعيد حواش — فني تشغيل في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK)، بخبرة تزيد على 3 سنوات في عمليات Oil & Gas البحرية والبتروكيماويات، وتشغيل أنظمة DCS/ICSS، وProcess Safety، وأتمتة التقارير باستخدام Excel VBA.",
+        "description": "أحمد سعيد حواش — فني تشغيل في شركة حديد عز (Ezzsteel)، يعمل حالياً في عمليات مصنع الاختزال المباشر DRI باستخدام نظام ABB DCS، ولديه خبرة سابقة في عمليات Oil & Gas البحرية والبتروكيماويات.",
         "theme_color": "#0b63ce"
     },
     "nav": {
@@ -24,7 +24,7 @@
         "name_line1": "أحمد سعيد",
         "name_line2": "حواش",
         "title": "فني تشغيل – مصنع الاختزال المباشر (DRI) في Ezz Steel",
-        "description": "خبرة تشغيلية تزيد على 3 سنوات في قطاعات Oil & Gas البحرية والبتروكيماويات. تشمل خبرتي تشغيل ومراقبة العمليات باستخدام DCS/ICSS، وتطبيق متطلبات Process Safety Management (PSM)، ومتابعة الإنتاج. أعمل حالياً كفني تشغيل في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK).",
+        "description": "فني تشغيل في شركة حديد عز (Ezzsteel)، أعمل حالياً في عمليات مصنع الاختزال المباشر DRI باستخدام نظام ABB DCS وتقنية MIDREX. تشمل خبرتي السابقة تشغيل منشآت Oil & Gas البحرية، وأنظمة Emerson DeltaV DCS/ICSS، وأنظمة Subsea من Technip، إلى جانب عمليات البتروكيماويات.",
         "btn_primary": "استكشف مسيرتي المهنية",
         "btn_secondary": "عرض السيرة الذاتية",
         "links": {
@@ -33,18 +33,18 @@
         },
         "card": {
             "job_title": "فني تشغيل – مصنع الاختزال المباشر (DRI)",
-            "company": "Ezz Steel / EZDK",
+            "company": "حديد عز (Ezzsteel)",
             "status": "أعمل حالياً"
         }
     },
     "about": {
         "label": "نبذة عني",
         "title": "الملف المهني",
-        "large_text": "خبرة عملية في تشغيل ومراقبة العمليات ضمن قطاعات Oil & Gas البحرية والبتروكيماويات وتصنيع الصلب.",
+        "large_text": "خبرة في تشغيل العمليات بقطاعات الاختزال المباشر DRI، وOil & Gas البحرية، والبتروكيماويات.",
         "paragraphs": [
-            "امتدت خبرتي إلى المنصات البحرية، وآبار Subsea، ووحدات المعالجة الكيميائية. وتركز عملي على متابعة ظروف التشغيل، ومراقبة العمليات، والالتزام بإجراءات السلامة.",
-            "أعمل حالياً كفني تشغيل في مصنع الاختزال المباشر (DRI) بشركة Ezz Steel (EZDK)، بعد إتمام التدريب التشغيلي والفني على عمليات تصنيع الصلب وتشغيل المصنع ومتطلبات السلامة الصناعية.",
-            "صممت ونفذت نظاماً لإعداد تقارير الإنتاج باستخدام Excel VBA، وربطته ببوت Telegram لتوزيع التقارير. ساهم النظام في توفير نحو 8 ساعات عمل أسبوعياً وتحسين دقة التقارير."
+            "أعمل حالياً فني تشغيل في مصنع الاختزال المباشر DRI بشركة حديد عز (Ezzsteel)، وأشارك في عمليات غرفة التحكم باستخدام نظام ABB DCS، مع اكتساب الخبرة العملية في تقنية MIDREX.",
+            "سبق لي العمل في عمليات Oil & Gas البحرية بشركة أبو قير للبترول، وشملت خبرتي الآبار والمنصات البحرية، ونظام Emerson DeltaV DCS/ICSS، وأنظمة الإنتاج تحت سطح البحر Subsea من Technip. كما لدي خبرة سابقة في تشغيل وحدات البتروكيماويات.",
+            "صممت نظاماً لإعداد تقارير الإنتاج باستخدام Excel VBA وربطته ببوت Telegram، مما وفر نحو 8 ساعات من العمل اليدوي أسبوعياً وساهم في تحسين دقة التقارير."
         ],
         "info": [
             {
@@ -53,7 +53,7 @@
             },
             {
                 "label": "الشركة",
-                "value": "Ezz Steel / EZDK"
+                "value": "حديد عز (Ezzsteel)"
             },
             {
                 "label": "القطاع",
@@ -72,17 +72,17 @@
             {
                 "date": "يوليو 2026 – حتى الآن",
                 "job_title": "فني تشغيل – مصنع الاختزال المباشر (DRI)",
-                "company": "Al Ezz Dekheila Steel Co. (EZDK) — Ezz Steel",
+                "company": "حديد عز (Ezzsteel)",
                 "logo": "ezz-logo.webp",
                 "logo_alt": "Ezz Steel Logo",
                 "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "أتممت التدريب التشغيلي والفني في مجال تصنيع الصلب وتشغيل المصنع ومتطلبات السلامة الصناعية، وأعمل حالياً على دعم عمليات الإنتاج في مصنع الاختزال المباشر (DRI).",
+                "description": "أعمل في عمليات مصنع الاختزال المباشر DRI، باستخدام نظام ABB DCS في غرفة التحكم، وأكتسب خبرة عملية في تقنية MIDREX.",
                 "list": [],
                 "tags": [
                     "DRI Plant Operations",
-                    "Steel Manufacturing",
-                    "Plant Operations",
-                    "Industrial Safety"
+                    "ABB DCS",
+                    "MIDREX Technology",
+                    "Steel Manufacturing"
                 ]
             },
             {
@@ -92,7 +92,7 @@
                 "logo": "abuqir-logo.webp",
                 "logo_alt": "Abu Qir Petroleum Logo",
                 "bg": "Ahmed-Saied-Hawash_abuqir-bg.webp",
-                "description": "تشغيل ومراقبة أنظمة الإنتاج البحري عبر منشآت متعددة وآبار Subsea في حقل أبو قير الشمالي، باستخدام أنظمة DCS/ICSS والمتابعة الميدانية.",
+                "description": "العمل في تشغيل الإنتاج البحري عبر الآبار والمنصات ومنشآت Subsea في حقل أبو قير الشمالي، باستخدام نظام Emerson DeltaV DCS/ICSS ومتابعة أنظمة الإنتاج تحت سطح البحر من Technip.",
                 "list": [
                     "متابعة معدلات إنتاج تصل إلى 140 MMSCFD من الغاز و3,500 BBL/D من الزيت.",
                     "تطوير وتنفيذ نظام آلي لإعداد تقارير الإنتاج باستخدام Excel VBA، وربطه ببوت Telegram لتوزيع التقارير؛ ما ساهم في توفير نحو 8 ساعات عمل أسبوعياً وتحسين دقة التقارير.",
@@ -211,7 +211,7 @@
             {
                 "title": "العمليات (Operations)",
                 "items": [
-                    "DRI Plant Operations Support",
+                    "DRI Plant Operations",
                     "Field Operations",
                     "Control Room Operations",
                     "Process Monitoring",
@@ -220,14 +220,18 @@
                 ]
             },
             {
-                "title": "أنظمة التحكم (Control Systems)",
+                "title": "DRI – عمليات الحديد والصلب",
                 "items": [
-                    "Emerson DeltaV DCS",
-                    "ICSS (Integrated Control & Safety System)",
-                    "SCADA",
-                    "Fire & Gas Systems",
-                    "Emergency Shutdown Systems (ESD / PSD / LSD)",
-                    "Advanced Process Control (APC)"
+                    "ABB DCS – عمليات غرفة التحكم",
+                    "MIDREX Direct Reduction Technology"
+                ]
+            },
+            {
+                "title": "Offshore – عمليات النفط والغاز البحرية",
+                "items": [
+                    "Wells & Platforms Operations – الآبار والمنصات",
+                    "Emerson DeltaV – DCS / ICSS",
+                    "Technip – Subsea Production Systems"
                 ]
             },
             {
@@ -336,6 +340,6 @@
     },
     "footer": {
         "copyright": "أحمد سعيد حواش",
-        "tagline": "فني تشغيل – مصنع الاختزال المباشر (DRI) • Ezz Steel"
+        "tagline": "فني تشغيل – مصنع الاختزال المباشر (DRI) • حديد عز Ezzsteel"
     }
 }
