@@ -70,35 +70,14 @@
         "title": "Professional Experience",
         "items": [
             {
-                "date": "Dec 2026 – Present",
+                "date": "Jul 2026 – Present",
                 "job_title": "DRI Operations Technician",
                 "company": "Ezzsteel",
                 "logo": "ezz-logo.webp",
                 "logo_alt": "Ezzsteel Logo",
                 "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "Supports DRI plant operations and monitors process conditions through ABB System 800xA DCS in the control room, working with MIDREX technology.",
-                "list": [],
-                "tags": [
-                    "DRI Plant Operations",
-                    "ABB System 800xA – DCS",
-                    "Control Room Operations",
-                    "MIDREX Technology"
-                ]
-            },
-            {
-                "date": "Jul 2026 – Dec 2026",
-                "job_title": "Operations Technician Trainee",
-                "company": "Ezzsteel",
-                "logo": "ezz-logo.webp",
-                "logo_alt": "Ezzsteel Logo",
-                "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "Completed technical and operational training in steel manufacturing, plant operations, and industrial safety.",
-                "list": [],
-                "tags": [
-                    "Steel Manufacturing",
-                    "Plant Operations",
-                    "Industrial Safety"
-                ]
+                "description": "Joined Ezzsteel as an Operations Technician Trainee (Jul–Dec 2026). Currently supporting DRI plant operations and monitoring process conditions through ABB 800xA DCS, with practical experience in MIDREX technology.",
+                "list": []
             },
             {
                 "date": "Oct 2024 – Jun 2026",
@@ -107,21 +86,12 @@
                 "logo": "abuqir-logo.webp",
                 "logo_alt": "Abu Qir Petroleum Logo",
                 "bg": "Ahmed-Saied-Hawash_abuqir-bg.webp",
-                "description": "Offshore production operations across wells, platforms, and subsea wells in the North Abu Qir Field, using Emerson DeltaV DCS/ICSS and Technip Subsea Control Systems.",
+                "description": "Operated and monitored offshore production systems across platforms and subsea wells in the North Abu Qir Field.",
                 "list": [
-                    "Operated and monitored offshore production systems through DCS/ICSS and field activities across multi-platform facilities and subsea wells in the North Abu Qir Field.",
-                    "Worked with the Technip Subsea Control System (SCS), including the topside Master Control Station (MCS) and subsea control modules (SCMs), to monitor and control subsea well and production equipment.",
-                    "Monitored production systems handling rates of up to 140 MMSCFD of gas and 3,500 BBL/D of oil.",
-                    "Coordinated operational activities for two unmanned platforms from the Master Platform; monitored WHCP, HPU, umbilicals, chemical injection systems, and associated facilities.",
-                    "Developed an Excel VBA production reporting system integrated with a Telegram bot, reducing manual reporting by approximately 8 hours per week.",
-                    "Supported troubleshooting with engineering and maintenance teams to improve equipment reliability and operational performance."
-                ],
-                "tags": [
-                    "Offshore Production Operations",
-                    "Emerson DeltaV – DCS / ICSS",
-                    "Technip – Subsea Control System (SCS)",
-                    "MCS & SCMs",
-                    "WHCP, HPU & Umbilicals"
+                    "Used Emerson DeltaV DCS/ICSS and worked with Technip Subsea Control Systems (SCS), including the topside MCS and subsea SCMs.",
+                    "Monitored production systems handling up to 140 MMSCFD of gas and 3,500 BBL/D of oil, and coordinated activities for two unmanned platforms from the Master Platform.",
+                    "Monitored WHCP, HPU, umbilicals, and chemical injection systems; supported operational troubleshooting with engineering and maintenance teams.",
+                    "Developed an Excel VBA production reporting system integrated with a Telegram bot, reducing manual work by approximately 8 hours per week."
                 ]
             },
             {
@@ -133,16 +103,9 @@
                 "bg": "Ahmed-Saied-Hawash_iicp-bg.webp",
                 "description": "Operated HLP chlorination processes for Chlorinated Paraffins (CPs 45%–52%) production.",
                 "list": [
-                    "Operated chlorination processes for Heavy Liquid Paraffin (HLP), adjusting chlorine concentration to meet product specifications.",
-                    "Operated absorption and off-gas treatment systems producing Hydrochloric Acid (HCl 32%) and Sodium Hypochlorite (NaOCl 18%) as by-products.",
+                    "Adjusted chlorine concentration to meet product specifications and operated absorption and off-gas treatment systems producing HCl (32%) and NaOCl (18%).",
                     "Operated and maintained reactors, UV-assisted reactors, heat exchangers, pumps, blowers, and degassers.",
                     "Handled chlorine, HCl, NaOCl, and other hazardous chemicals in accordance with operating and safety procedures."
-                ],
-                "tags": [
-                    "HLP Chlorination",
-                    "Chlorinated Paraffins",
-                    "HCl & NaOCl Production",
-                    "Process Equipment"
                 ]
             }
         ]
