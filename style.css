@@ -2224,3 +2224,25 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
  :root,[data-theme="dark"]{color-scheme:light;--bg:#fff;--text:#111;--muted:#444;--card-bg:#fff;--border:#ddd}
  body,.section,#about,#skills,#certifications,#contact,#career,#education,#cv{background:#fff!important;color:#111!important}
 }
+
+/* Clear matte-gold card outlines */
+#skills .skill-group,
+#education .education-card,
+#certifications .cert-card,
+#about .info-card,
+#contact .contact-card,
+#contact .contact-form {
+    border: 1px solid rgba(200, 164, 93, 0.48) !important;
+    box-shadow: inset 0 0 0 1px rgba(200, 164, 93, 0.055), 0 14px 36px rgba(0, 0, 0, 0.18);
+}
+#certifications .cert-preview {
+    border: 1px solid rgba(200, 164, 93, 0.42);
+    border-radius: 12px;
+}
+#skills .skill-group:hover,
+#education .education-card:hover,
+#certifications .cert-card:hover,
+#about .info-card:hover,
+#contact .contact-card:hover {
+    border-color: rgba(224, 196, 134, 0.78) !important;
+}
