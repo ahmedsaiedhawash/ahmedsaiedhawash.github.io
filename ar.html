@@ -14,7 +14,7 @@
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
 
-    <meta name="theme-color" content="#0b63ce">
+    <meta name="theme-color" content="#0A2342">
 
     <!-- Fallback styles for browsers without JavaScript -->
     <noscript>
@@ -65,7 +65,7 @@
     <link rel="preconnect" href="https://www.googletagmanager.com">
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
@@ -181,26 +181,15 @@
             <div class="header-actions">
                 <a href="index.html" class="lang-toggle" aria-label="Switch to English"
                     data-i18n="nav.switch_lang">English</a>
-                <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع المظلم" title="تبديل المظهر">
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"
-                        aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-                    </svg>
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"
-                        aria-hidden="true">
-                        <path
-                            d="M12 7a5 5 0 100 10 5 5 0 000-10zm0-5v2m0 16v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M2 12h2m16 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-                    </svg>
-                </button>
                 <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
             </div>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home" data-i18n="nav.home">الرئيسية</a></li>
                 <li><a href="#about" data-i18n="nav.about">نبذة عني</a></li>
                 <li><a href="#career" data-i18n="nav.career">المسيرة المهنية</a></li>
-                <li><a href="#certifications" data-i18n="nav.certifications">الشهادات المهنية</a></li>
-                <li><a href="#education" data-i18n="nav.education">التعليم</a></li>
                 <li><a href="#skills" data-i18n="nav.skills">المهارات التقنية</a></li>
+                <li><a href="#education" data-i18n="nav.education">التعليم</a></li>
+                <li><a href="#certifications" data-i18n="nav.certifications">الشهادات المهنية</a></li>
                 <li><a href="#cv" data-i18n="nav.cv">السيرة الذاتية</a></li>
                 <li><a href="#contact" data-i18n="nav.contact">تواصل معي</a></li>
             </ul>
@@ -209,7 +198,7 @@
 
     <main>
         <!-- Hero section -->
-        <section class="hero" id="home">
+        <section class="hero hero-engineering" id="home">
             <div class="container hero-content">
                 <div class="hero-text">
                     <p class="eyebrow reveal" data-i18n="hero.eyebrow">تصنيع الصلب • مصنع الاختزال المباشر (DRI) • Offshore Oil & Gas • Petrochemicals</p>
@@ -282,16 +271,14 @@
             </div>
         </section>
 
-        <!-- Certifications section -->
-        <section class="section" id="certifications">
+        <!-- Technical skills section -->
+        <section class="section" id="skills">
             <div class="container">
                 <div class="section-heading reveal">
-                    <p class="section-label" data-i18n="certifications.label">الشهادات المهنية</p>
-                    <h2 data-i18n="certifications.title">الشهادات والاعتمادات المهنية</h2>
-                    <p class="section-subtext" data-i18n="certifications.subtext">اضغط على أي شهادة لعرضها بحجم أكبر.
-                    </p>
+                    <p class="section-label" data-i18n="skills.label">المهارات</p>
+                    <h2 data-i18n="skills.title">المهارات التقنية</h2>
                 </div>
-                <div class="cards-grid" id="certGrid" data-cert-items></div>
+                <div class="skills-grid" data-skills-grid></div>
             </div>
         </section>
 
@@ -306,14 +293,16 @@
             </div>
         </section>
 
-        <!-- Technical skills section -->
-        <section class="section" id="skills">
+        <!-- Certifications section -->
+        <section class="section" id="certifications">
             <div class="container">
                 <div class="section-heading reveal">
-                    <p class="section-label" data-i18n="skills.label">المهارات</p>
-                    <h2 data-i18n="skills.title">المهارات التقنية</h2>
+                    <p class="section-label" data-i18n="certifications.label">الشهادات المهنية</p>
+                    <h2 data-i18n="certifications.title">الشهادات والاعتمادات المهنية</h2>
+                    <p class="section-subtext" data-i18n="certifications.subtext">اضغط على أي شهادة لعرضها بحجم أكبر.
+                    </p>
                 </div>
-                <div class="skills-grid" data-skills-grid></div>
+                <div class="cards-grid" id="certGrid" data-cert-items></div>
             </div>
         </section>
 

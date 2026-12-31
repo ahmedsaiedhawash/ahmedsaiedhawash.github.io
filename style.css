@@ -2117,3 +2117,110 @@ html[dir="rtl"] .contact-form .btn {
         padding-bottom: 70px;
     }
 }
+
+/* Modern Navy & Gold portfolio system */
+:root,[data-theme="dark"]{
+ color-scheme:dark;--bg:#0A2342;--bg-elevated:#142D4B;--header-bg:rgba(10,35,66,.94);--card-bg:#142D4B;
+ --text:#F4F6FA;--muted:#B8C4D4;--light:#102A49;--border:rgba(200,164,93,.22);
+ --primary:#C8A45D;--primary-dark:#B18B45;--primary-light:rgba(200,164,93,.13);--dark:#0D1D33;--dark-2:#102744;--white:#fff;
+ --shadow-sm:0 5px 18px rgba(0,0,0,.16);--shadow-md:0 16px 38px rgba(0,0,0,.22);--shadow-lg:0 24px 60px rgba(0,0,0,.28);--shadow-xl:0 32px 80px rgba(0,0,0,.34);
+ --hero-bg:linear-gradient(115deg,#091D36 0%,#0A2342 54%,#102B4A 100%);
+}
+html{scroll-padding-top:92px}body{font-family:"Manrope","IBM Plex Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;overflow-x:clip}
+html[lang="ar"] body,html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Manrope",Arial,sans-serif}
+.container{width:min(1160px,calc(100% - 48px))}.section{padding:clamp(72px,8vw,112px) 0;background:#0D1D33}
+#about,#skills,#certifications,#contact{background:#0A2342}#career,#education,#cv{background:#102744}
+.section-light,.section-dark{color:var(--text)}.section-heading{max-width:760px;margin-bottom:clamp(32px,5vw,54px)}
+.section-label,.section-dark .section-label{color:var(--primary);letter-spacing:.16em;font-size:.72rem}
+.section-heading h2{color:#F7F8FB;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.035em;line-height:1.2}
+.section-subtext{color:var(--muted)}:focus-visible{outline-color:var(--primary);outline-offset:4px}
+.progress-bar{background:linear-gradient(90deg,#C8A45D,#F0D99F)}
+.header{position:sticky;top:0;z-index:1000;background:rgba(10,35,66,.28);border-bottom:1px solid transparent;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background .3s,border-color .3s,box-shadow .3s,backdrop-filter .3s}
+.header.is-scrolled{background:rgba(10,35,66,.94);border-bottom-color:rgba(200,164,93,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 30px rgba(0,0,0,.16)}
+.navbar{height:76px;position:relative;gap:20px}.logo{background:linear-gradient(145deg,#D9B875,#B58E49);color:#0A2342;border-radius:12px;box-shadow:0 8px 22px rgba(200,164,93,.2);flex:0 0 44px}
+.nav-links{gap:clamp(10px,1.45vw,20px)}.nav-links a{color:#D3DCE8;font-size:.78rem;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:#E3C987}.nav-links a.active::after{background:var(--primary);height:2px}
+.header-actions{gap:12px}.lang-toggle{color:#F4F6FA;background:rgba(255,255,255,.06);border:1px solid rgba(200,164,93,.42);border-radius:999px;box-shadow:none}
+.lang-toggle:hover{color:#E3C987;background:rgba(200,164,93,.1)}.menu-toggle{color:#F4F6FA;border:1px solid rgba(200,164,93,.35);border-radius:10px;width:42px;height:42px;font-size:1.35rem}
+.hero{min-height:min(790px,calc(100svh - 76px));background:var(--hero-bg);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,22,40,.94),rgba(7,22,40,.82) 48%,rgba(7,22,40,.42)),linear-gradient(0deg,rgba(10,35,66,.55),rgba(10,35,66,.55)),url("images/Ahmed-Saied-Hawash_ezz-bg.webp") center 48%/cover no-repeat;opacity:.76}
+.hero::after{content:"";position:absolute;z-index:-1;width:min(48vw,620px);aspect-ratio:1;right:-13%;top:8%;border:1px solid rgba(200,164,93,.16);border-radius:50%;box-shadow:0 0 0 34px rgba(200,164,93,.025),0 0 0 72px rgba(200,164,93,.02);pointer-events:none}
+.hero-content{grid-template-columns:minmax(0,1.2fr) minmax(280px,.72fr);gap:clamp(42px,7vw,100px);padding:clamp(78px,9vw,124px) 0}
+.eyebrow{color:#E2C783;font-size:.72rem;letter-spacing:.13em;line-height:1.7}
+.hero h1{color:#fff;font-size:clamp(3.2rem,7vw,6.1rem);line-height:.98;letter-spacing:-.055em;margin-bottom:22px}
+.hero h1 span{color:#D2B16D}.hero h2{color:#F2F4F8;font-size:clamp(1.18rem,2.2vw,1.65rem);line-height:1.45;margin-bottom:18px}
+.hero-description{color:#CBD5E2;max-width:660px;font-size:1rem}.hero-card{padding:16px;max-width:390px;justify-self:end;width:100%;background:rgba(13,35,61,.72);border:1px solid rgba(214,183,117,.4);border-radius:24px;box-shadow:0 28px 70px rgba(0,0,0,.34);backdrop-filter:blur(12px)}
+.profile-image-wrap{aspect-ratio:.92;border-radius:16px;border:1px solid rgba(200,164,93,.28);background:#102744}.profile-image{object-position:center 30%}
+.hero-card-info{padding:18px 8px 8px}.hero-card-info h3{color:#F5F6F8;font-size:1.04rem}.hero-card-info p,.status{color:#B8C4D4}
+.hero-buttons{gap:12px;margin-top:30px}.btn{border-radius:999px;min-height:50px;padding:0 25px}
+.btn-primary{color:#0A2342;background:linear-gradient(135deg,#D9BB7C,#C8A45D);box-shadow:0 10px 24px rgba(200,164,93,.17)}
+.btn-primary:hover{background:#E0C486;color:#081B31}.btn-secondary{color:#F5F6F8;background:rgba(255,255,255,.06);border:1px solid rgba(200,164,93,.42)}
+.btn-secondary:hover{color:#E7CB8F;border-color:#C8A45D;background:rgba(200,164,93,.08)}.hero-links{color:#C3CDDA}.hero-links a:hover{color:#E3C987}
+.about-grid{gap:clamp(32px,5vw,68px);align-items:center}.about-text .large-text{color:#F2F4F8;font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.55}.about-text p:not(.large-text){color:#BAC6D5}
+.about-photo{width:100%;max-height:360px;object-fit:cover;border-radius:18px;border:1px solid rgba(200,164,93,.24)}
+.info-card,.education-card,.cert-card,.skill-group,.contact-card,.contact-form{background:linear-gradient(145deg,rgba(22,48,78,.98),rgba(16,39,68,.98));border:1px solid rgba(200,164,93,.2);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.16);color:#F0F3F7}
+.info-card{padding:22px;margin-top:18px}.info-card p,.info-card span{color:#C0CBD9}
+.timeline{max-width:1000px;margin:0 auto}.timeline::before{background:rgba(200,164,93,.42);width:2px;left:7px}
+.timeline-item{padding-left:46px;padding-bottom:34px}.timeline-dot{background:#C8A45D;border:4px solid #102744;box-shadow:0 0 0 1px #C8A45D,0 0 18px rgba(200,164,93,.25)}
+.timeline-content h3{color:#fff;font-size:clamp(1.15rem,2vw,1.45rem)}.timeline-content h4{color:#E0C889}.timeline-date{color:#E0C889;letter-spacing:.03em}
+.experience-bg .timeline-content{min-height:220px;padding:clamp(22px,3vw,34px);background:rgba(8,25,45,.46);border:1px solid rgba(200,164,93,.26);box-shadow:0 18px 42px rgba(0,0,0,.18)}
+.experience-bg .timeline-content::before{filter:blur(2px) brightness(.22) saturate(.75)}.experience-list{color:#D1D9E3}.experience-list li::marker{color:#C8A45D}
+.tags span{color:#E4D5B3;background:rgba(200,164,93,.1);border:1px solid rgba(200,164,93,.16);border-radius:999px}
+.company-logo{max-width:112px;max-height:54px;object-fit:contain}.cards-grid,.skills-grid{gap:22px}
+.cert-card,.skill-group{padding:clamp(20px,2.5vw,28px)}.cert-card:hover,.skill-group:hover,.contact-card:hover{border-color:rgba(200,164,93,.56);box-shadow:0 20px 44px rgba(0,0,0,.25)}
+.cert-card h3,.skill-group h3,.education-card h3{color:#F4F6FA}.cert-card p,.skill-group p,.education-card p{color:#BBC7D6}
+.education-card{align-items:center}.education-year{color:#D6B66F}.education-card h4{color:#C2CCDA}
+.education-stats span,.skill-list span{color:#D6DFE9;background:rgba(255,255,255,.06);border:1px solid rgba(200,164,93,.12);border-radius:999px}
+.education-stats span:hover,.skill-list span:hover{color:#F1D99F;background:rgba(200,164,93,.12)}
+.cv-section{padding:38px;border:1px solid rgba(200,164,93,.22);border-radius:22px;background:linear-gradient(120deg,#102744,#173656)}.cv-section p{color:#C2CDDA}
+.contact-card{min-width:0}.contact-card p{overflow-wrap:anywhere;color:#C2CDDA}.contact-form{padding:clamp(22px,3vw,34px)}
+.contact-form label{color:#E6D19E}.contact-form input,.contact-form textarea{background:rgba(5,18,34,.55);border:1px solid rgba(200,164,93,.22);color:#F5F6F8;border-radius:10px}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#8798AD}
+.whatsapp-banner{background:linear-gradient(120deg,rgba(20,55,80,.98),rgba(13,39,65,.98));border:1px solid rgba(200,164,93,.28);border-radius:20px}
+.footer{background:#07182C;border-top:1px solid rgba(200,164,93,.2)}.footer-content{color:#AEBBCB}
+.back-to-top{color:#0A2342;background:#C8A45D;box-shadow:0 10px 26px rgba(0,0,0,.24)}.floating-whatsapp{box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.reveal{transform:translateY(22px);transition:opacity .72s cubic-bezier(.2,.75,.25,1),transform .72s cubic-bezier(.2,.75,.25,1)}
+@media(max-width:960px){
+ .navbar{height:70px}.menu-toggle{display:grid;place-items:center}
+ .nav-links{position:absolute;top:calc(100% + 8px);left:0;right:0;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:12px;background:rgba(10,35,66,.98);border:1px solid rgba(200,164,93,.25);border-radius:16px;box-shadow:0 22px 50px rgba(0,0,0,.32);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .22s,transform .22s,visibility .22s;max-height:min(72vh,520px);overflow-y:auto}
+ .nav-links.active{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}.nav-links li{width:100%}.nav-links a{display:block;width:100%;padding:10px 12px;border-radius:9px;font-size:.9rem}
+ .nav-links a:hover,.nav-links a.active{background:rgba(200,164,93,.1)}.nav-links a.active::after{display:none}
+ .hero{min-height:auto}.hero-content{grid-template-columns:minmax(0,1.1fr) minmax(250px,.8fr);gap:36px}.hero-card{max-width:330px}
+}
+@media(max-width:700px){
+ .container{width:min(calc(100% - 36px),560px)}.section{padding:68px 0}
+ .hero-content{grid-template-columns:1fr;gap:34px;padding:62px 0 70px}.hero-text{order:1}.hero-card{order:2;justify-self:center;max-width:min(100%,340px);padding:12px}
+ .hero h1{font-size:clamp(2.8rem,13vw,4.4rem);letter-spacing:-.045em}.hero-description{font-size:.94rem}
+ .hero::before{background:linear-gradient(180deg,rgba(7,22,40,.9),rgba(7,22,40,.78)),url("images/Ahmed-Saied-Hawash_ezz-bg.webp") center/cover no-repeat}
+ .hero::after{width:82vw;right:-35%;top:35%}.hero-buttons{flex-direction:column;align-items:stretch}.hero-buttons .btn{width:100%}.hero-links{justify-content:center}
+ .about-grid{grid-template-columns:1fr;gap:28px}.about-side{min-width:0}.about-photo{max-height:280px}
+ .timeline{padding-inline:0}.timeline::before{display:block!important;left:7px!important;right:auto!important;top:5px;bottom:4px}
+ .timeline-item{padding-left:32px!important;padding-right:0!important;padding-bottom:22px}.timeline-dot{display:block!important;left:0!important;right:auto!important;width:14px;height:14px}
+ .experience-bg .timeline-content{padding:20px 17px;min-height:0}.timeline-header{flex-direction:row;align-items:center;gap:12px}.timeline-header>div{min-width:0}
+ .timeline-content h3{font-size:1.08rem;line-height:1.4}.timeline-content h4{font-size:.9rem}.company-logo{max-width:78px;max-height:42px}
+ .cards-grid,.skills-grid,.contact-grid{grid-template-columns:1fr}.education-card{grid-template-columns:1fr;gap:12px;padding:24px}
+ .cv-section{padding:26px 20px}.cv-section .btn{width:100%}.footer-content{gap:10px;text-align:center}
+}
+@media(max-width:420px){
+ .container{width:calc(100% - 30px)}.navbar{gap:10px}.header-actions{gap:8px}
+ .lang-toggle{padding:6px 11px;font-size:.78rem}.hero h1{font-size:clamp(2.55rem,12.5vw,3.5rem)}
+ .timeline-header{align-items:flex-start}.company-logo{max-width:66px}.contact-card{padding:16px}
+}
+html[dir="rtl"] .timeline::before{left:auto;right:7px}
+html[dir="rtl"] .timeline-item{padding-left:0;padding-right:46px}
+html[dir="rtl"] .timeline-dot{left:auto;right:0}
+html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
+@media(max-width:700px){
+ html[dir="rtl"] .timeline::before{left:auto!important;right:7px!important}
+ html[dir="rtl"] .timeline-item{padding-left:0!important;padding-right:32px!important}
+ html[dir="rtl"] .timeline-dot{left:auto!important;right:0!important}
+ html[dir="rtl"] .experience-list{margin-right:18px;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1!important;transform:none!important}
+}
+@media print{
+ :root,[data-theme="dark"]{color-scheme:light;--bg:#fff;--text:#111;--muted:#444;--card-bg:#fff;--border:#ddd}
+ body,.section,#about,#skills,#certifications,#contact,#career,#education,#cv{background:#fff!important;color:#111!important}
+}
