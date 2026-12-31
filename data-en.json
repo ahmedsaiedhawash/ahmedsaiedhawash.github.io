@@ -42,9 +42,8 @@
         "title": "Professional Profile",
         "large_text": "DRI, offshore production, and petrochemical operations.",
         "paragraphs": [
-            "DRI Operations Technician at Ezzsteel, supporting plant operations and control room monitoring using ABB System 800xA (DCS) and MIDREX technology.",
-            "Previously an Offshore Production Operator at Abu Qir Petroleum, with experience across wells, platforms, and subsea production systems using Emerson DeltaV DCS/ICSS and Technip Subsea Control Systems. Earlier experience in petrochemical field operations.",
-            "Developed an Excel VBA production reporting system integrated with a Telegram bot, reducing manual reporting by approximately 8 hours per week."
+            "DRI Operations Technician at Ezzsteel, working with MIDREX technology and ABB System 800xA DCS.",
+            "Previous offshore production experience at Abu Qir Petroleum, including DeltaV DCS/ICSS, TechnipFMC subsea controls and Excel VBA reporting automation."
         ],
         "info": [
             {
@@ -76,7 +75,7 @@
                 "logo": "ezz-logo.webp",
                 "logo_alt": "Ezzsteel Logo",
                 "bg": "Ahmed-Saied-Hawash_ezz-bg.webp",
-                "description": "Joined Ezzsteel as an Operations Technician Trainee (Jul–Dec 2026). Currently supporting DRI plant operations and monitoring process conditions through ABB 800xA DCS, with practical experience in MIDREX technology.",
+                "description": "Supporting DRI plant operations and monitoring process conditions using ABB System 800xA DCS and MIDREX technology.",
                 "list": []
             },
             {
@@ -86,27 +85,20 @@
                 "logo": "abuqir-logo.webp",
                 "logo_alt": "Abu Qir Petroleum Logo",
                 "bg": "Ahmed-Saied-Hawash_abuqir-bg.webp",
-                "description": "Operated and monitored offshore production systems across platforms and subsea wells in the North Abu Qir Field.",
+                "description": "Operated offshore production from the Master Platform using Emerson DeltaV DCS/ICSS and TechnipFMC Subsea Control System, including remote operation of 2 unmanned platforms and monitoring of 4 subsea wells. Combined production: 140 MMSCFD of gas and 3,500 BBL/D of oil.",
                 "list": [
-                    "Used Emerson DeltaV DCS/ICSS and worked with Technip Subsea Control Systems (SCS), including the topside MCS and subsea SCMs.",
-                    "Monitored production systems handling up to 140 MMSCFD of gas and 3,500 BBL/D of oil, and coordinated activities for two unmanned platforms from the Master Platform.",
-                    "Monitored WHCP, HPU, umbilicals, and chemical injection systems; supported operational troubleshooting with engineering and maintenance teams.",
-                    "Developed an Excel VBA production reporting system integrated with a Telegram bot, reducing manual work by approximately 8 hours per week."
+                    "Developed Excel VBA reporting automation integrated with a Telegram bot, reducing manual work by approximately 8 hours per week."
                 ]
             },
             {
-                "date": "Mar 2023 – Aug 2024",
+                "date": "Mar 2023 – Sep 2024",
                 "job_title": "Field Operator",
                 "company": "International Industrial Chemical Park (IICP)",
                 "logo": "iicp-logo.webp",
                 "logo_alt": "IICP Logo",
                 "bg": "Ahmed-Saied-Hawash_iicp-bg.webp",
-                "description": "Operated HLP chlorination processes for Chlorinated Paraffins (CPs 45%–52%) production.",
-                "list": [
-                    "Adjusted chlorine concentration to meet product specifications and operated absorption and off-gas treatment systems producing HCl (32%) and NaOCl (18%).",
-                    "Operated and maintained reactors, UV-assisted reactors, heat exchangers, pumps, blowers, and degassers.",
-                    "Handled chlorine, HCl, NaOCl, and other hazardous chemicals in accordance with operating and safety procedures."
-                ]
+                "description": "Operated HLP chlorination for CP production (52%), alongside HCl (32%) and NaOCl (18%) absorption and off-gas treatment systems.",
+                "list": []
             }
         ]
     },
