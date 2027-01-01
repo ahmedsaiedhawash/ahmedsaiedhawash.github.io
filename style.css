@@ -2756,6 +2756,8 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
     height: 79.9%;
     right: 5%;
     top: 3%;
+    transform: scaleY(.85);
+    transform-origin: center center;
     overflow: visible;
     opacity: 0;
     pointer-events: none;
