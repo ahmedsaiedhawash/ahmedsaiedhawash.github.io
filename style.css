@@ -3338,13 +3338,13 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 .shaft-furnace-2d .shaft-pellet.p8 { animation-delay: -14.5s; }
 
 @keyframes shaftPelletFall {
-    0% { transform: translateY(-120px); opacity: 0; fill: #a65b45; }
-    7% { opacity: .98; fill: #a65b45; }
-    28% { fill: #657783; }
-    47% { fill: #a17d65; }
-    70% { fill: #c8a45d; }
+    0% { transform: translateY(-12px); opacity: 0; fill: #a65b45; }
+    7% { transform: translateY(0); opacity: .98; fill: #a65b45; }
+    24% { fill: #657783; }
+    40% { fill: #a17d65; }
+    54% { fill: #c8a45d; }
     88% { opacity: .92; fill: #c8a45d; }
-    100% { transform: translateY(880px); opacity: 0; fill: #c8a45d; }
+    100% { transform: translateY(780px); opacity: 0; fill: #c8a45d; }
 }
 .shaft-furnace-2d .shaft-gas-flow circle {
     fill: #ef9a52;
