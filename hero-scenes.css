@@ -225,6 +225,8 @@
 .hero-scene-fallback .hero-scene-wash {
     background: linear-gradient(90deg, rgba(7, 22, 40, 0.94), rgba(7, 22, 40, 0.76) 58%, rgba(7, 22, 40, 0.58));
 }
+.hero-no-js-furnace{position:absolute;z-index:2;right:6%;top:4%;width:min(45vw,520px);height:86%;opacity:.88;pointer-events:none}
+@media(max-width:700px){.hero-no-js-furnace{right:7%;top:-10%;width:min(86vw,420px);height:96%}}
 @media (max-width: 960px) {
     .hero-scene-stage {
         opacity: 0.78;
