@@ -34,6 +34,8 @@
             </linearGradient>
             <clipPath id="shaftInterior">
                 <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z"/>
+                <path d="M190 10 H310 V34 L276 62 H224 L190 34 Z"/>
+                <path d="M230 938 H270 V1000 H230 Z"/>
             </clipPath>
             <filter id="shaftBlur"><feGaussianBlur stdDeviation="12"/></filter>
             <marker id="shaftArrowOre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -60,15 +62,15 @@
                 <rect class="shaft-zone-cooling" x="135" y="626" width="230" height="312"/>
                 <path d="M145 236 H355 M145 518 H355 M145 626 H355" class="shaft-zone-divider"/>
             </g>
-            <g class="shaft-material-flow" clip-path="url(#shaftMaterialPath)" aria-label="Uniform iron oxide pellets descend from the feed bin through the shaft and leave as metallic DRI">
-                <g class="shaft-material-pellet material-p1"><circle class="pellet-body" cx="232" cy="22" r="8.5"/><circle class="pellet-highlight" cx="229" cy="19" r="2.1"/><circle class="pellet-grain" cx="236" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p2"><circle class="pellet-body" cx="246" cy="22" r="8.5"/><circle class="pellet-highlight" cx="243" cy="19" r="2.1"/><circle class="pellet-grain" cx="250" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p3"><circle class="pellet-body" cx="260" cy="22" r="8.5"/><circle class="pellet-highlight" cx="257" cy="19" r="2.1"/><circle class="pellet-grain" cx="264" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p4"><circle class="pellet-body" cx="239" cy="22" r="8.5"/><circle class="pellet-highlight" cx="236" cy="19" r="2.1"/><circle class="pellet-grain" cx="243" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p5"><circle class="pellet-body" cx="253" cy="22" r="8.5"/><circle class="pellet-highlight" cx="250" cy="19" r="2.1"/><circle class="pellet-grain" cx="257" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p6"><circle class="pellet-body" cx="267" cy="22" r="8.5"/><circle class="pellet-highlight" cx="264" cy="19" r="2.1"/><circle class="pellet-grain" cx="271" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p7"><circle class="pellet-body" cx="225" cy="22" r="8.5"/><circle class="pellet-highlight" cx="222" cy="19" r="2.1"/><circle class="pellet-grain" cx="229" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p8"><circle class="pellet-body" cx="274" cy="22" r="8.5"/><circle class="pellet-highlight" cx="271" cy="19" r="2.1"/><circle class="pellet-grain" cx="278" cy="25" r="1.5"/></g>
+            <g class="shaft-material-flow" clip-path="url(#shaftInterior)" aria-label="Uniform iron oxide pellets descend from the feed bin through the shaft and leave as metallic DRI">
+                <g class="shaft-material-pellet material-p1"><circle class="pellet-body" cx="238" cy="22" r="8.5"/><circle class="pellet-highlight" cx="235" cy="19" r="2.1"/><circle class="pellet-grain" cx="242" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p2"><circle class="pellet-body" cx="250" cy="22" r="8.5"/><circle class="pellet-highlight" cx="247" cy="19" r="2.1"/><circle class="pellet-grain" cx="254" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p3"><circle class="pellet-body" cx="262" cy="22" r="8.5"/><circle class="pellet-highlight" cx="259" cy="19" r="2.1"/><circle class="pellet-grain" cx="266" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p4"><circle class="pellet-body" cx="244" cy="22" r="8.5"/><circle class="pellet-highlight" cx="241" cy="19" r="2.1"/><circle class="pellet-grain" cx="248" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p5"><circle class="pellet-body" cx="256" cy="22" r="8.5"/><circle class="pellet-highlight" cx="253" cy="19" r="2.1"/><circle class="pellet-grain" cx="260" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p6"><circle class="pellet-body" cx="238" cy="22" r="8.5"/><circle class="pellet-highlight" cx="235" cy="19" r="2.1"/><circle class="pellet-grain" cx="242" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p7"><circle class="pellet-body" cx="250" cy="22" r="8.5"/><circle class="pellet-highlight" cx="247" cy="19" r="2.1"/><circle class="pellet-grain" cx="254" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p8"><circle class="pellet-body" cx="262" cy="22" r="8.5"/><circle class="pellet-highlight" cx="259" cy="19" r="2.1"/><circle class="pellet-grain" cx="266" cy="25" r="1.5"/></g>
             </g>
             <g class="shaft-gas-distributor" aria-label="Bustle gas enters a ring distributor and rises through multiple upward-facing nozzles in the reduction zone">
                 <path class="distributor-main" d="M166 370 H334"/>
