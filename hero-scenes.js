@@ -18,7 +18,7 @@
     shaftGraphic.setAttribute('viewBox', '0 0 500 1000');
     shaftGraphic.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     shaftGraphic.setAttribute('role', 'img');
-    shaftGraphic.setAttribute('aria-label', 'Animated front-view shaft furnace showing descending iron ore pellets and rising reducing gas');
+    shaftGraphic.setAttribute('aria-label', 'MIDREX shaft furnace process visualization showing iron ore feed, reducing gas and top gas flow, cooling gas inlet and outlet, and DRI discharge');
     shaftGraphic.innerHTML = `
         <defs>
             <linearGradient id="shaftHeat" x1="0" y1="0" x2="0" y2="1">
@@ -36,6 +36,18 @@
                 <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z"/>
             </clipPath>
             <filter id="shaftBlur"><feGaussianBlur stdDeviation="12"/></filter>
+            <marker id="shaftArrowOre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#c8a45d"/>
+            </marker>
+            <marker id="shaftArrowHot" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#ef9a52"/>
+            </marker>
+            <marker id="shaftArrowTop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#9de8ed"/>
+            </marker>
+            <marker id="shaftArrowCool" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#49bfd2"/>
+            </marker>
         </defs>
         <path class="shaft-halo" d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="#c8a45d" opacity=".12" filter="url(#shaftBlur)"/>
         <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="url(#shaftHeat)" stroke="#7f9db4" stroke-opacity=".72" stroke-width="2.4"/>
@@ -61,8 +73,71 @@
             </g>
         </g>
         <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="none" stroke="#9bb5c8" stroke-opacity=".8" stroke-width="2.2"/>
+        <g class="shaft-feed-equipment">
+            <path d="M190 10 H310 V34 L276 77 H224 L190 34 Z" fill="#142b43" fill-opacity=".96" stroke="#c8a45d" stroke-width="2.6"/>
+            <path d="M198 18 H302 M207 31 H293" fill="none" stroke="#8fa9bd" stroke-opacity=".46" stroke-width="1.2"/>
+            <path d="M221 57 L234 72 H266 L279 57" fill="#c8a45d" fill-opacity=".14" stroke="#c8a45d" stroke-opacity=".62" stroke-width="1.2"/>
+            <text class="shaft-bin-label" x="250" y="45" text-anchor="middle">FEED BIN</text>
+            <path class="shaft-flow-line shaft-flow-ore" d="M120 33 H190" marker-end="url(#shaftArrowOre)"/>
+            <g class="shaft-feed-pellets">
+                <circle r="4.5" cx="218" cy="18"><animateMotion dur="3.8s" repeatCount="indefinite" path="M0 0 L7 15 L20 40 L30 64"/></circle>
+                <circle r="4" cx="257" cy="14"><animateMotion dur="3.4s" begin="-1.2s" repeatCount="indefinite" path="M0 0 L-1 18 L-4 42 L-7 68"/></circle>
+                <circle r="4.2" cx="283" cy="20"><animateMotion dur="4.1s" begin="-2.1s" repeatCount="indefinite" path="M0 0 L-9 16 L-20 38 L-34 61"/></circle>
+            </g>
+        </g>
+        <g class="shaft-process-flows">
+            <g class="shaft-flow-label">
+                <rect x="8" y="314" width="126" height="44" rx="6"/>
+                <text x="18" y="333">REDUCING GAS</text>
+                <text x="18" y="349" class="shaft-label-secondary">BUSTLE INLET</text>
+            </g>
+            <path class="shaft-flow-line shaft-flow-hot" d="M134 370 H166" marker-end="url(#shaftArrowHot)"/>
+            <circle class="shaft-flow-particle shaft-hot-particle" r="4">
+                <animateMotion dur="2.4s" repeatCount="indefinite" path="M134 370 H166"/>
+            </circle>
+
+            <g class="shaft-flow-label">
+                <rect x="378" y="82" width="114" height="44" rx="6"/>
+                <text x="388" y="101">TOP GAS</text>
+                <text x="388" y="117" class="shaft-label-secondary">OUTLET</text>
+            </g>
+            <path class="shaft-flow-line shaft-flow-top" d="M334 176 H362 V142 H378" marker-end="url(#shaftArrowTop)"/>
+            <circle class="shaft-flow-particle shaft-top-particle" r="4">
+                <animateMotion dur="3s" repeatCount="indefinite" path="M334 176 H362 V142 H378"/>
+            </circle>
+
+            <g class="shaft-flow-label">
+                <rect x="8" y="590" width="126" height="44" rx="6"/>
+                <text x="18" y="609">COOLING GAS</text>
+                <text x="18" y="625" class="shaft-label-secondary">OUTLET</text>
+            </g>
+            <path class="shaft-flow-line shaft-flow-cool" d="M146 680 H130 V650 H126" marker-end="url(#shaftArrowCool)"/>
+            <circle class="shaft-flow-particle shaft-cool-particle" r="3.8">
+                <animateMotion dur="2.8s" repeatCount="indefinite" path="M146 680 H130 V650 H126"/>
+            </circle>
+
+            <g class="shaft-flow-label">
+                <rect x="376" y="770" width="116" height="44" rx="6"/>
+                <text x="386" y="789">COOLING GAS</text>
+                <text x="386" y="805" class="shaft-label-secondary">INLET</text>
+            </g>
+            <path class="shaft-flow-line shaft-flow-cool" d="M492 840 H354" marker-end="url(#shaftArrowCool)"/>
+            <circle class="shaft-flow-particle shaft-cool-particle" r="3.8">
+                <animateMotion dur="2.9s" repeatCount="indefinite" path="M492 840 H354"/>
+            </circle>
+
+            <g class="shaft-flow-label shaft-dri-label">
+                <rect x="292" y="937" width="200" height="46" rx="6"/>
+                <text x="310" y="956">DRI</text>
+                <text x="310" y="973" class="shaft-label-secondary">DISCHARGE</text>
+            </g>
+            <path class="shaft-flow-line shaft-flow-ore" d="M250 970 V991" marker-end="url(#shaftArrowOre)"/>
+            <circle class="shaft-flow-particle shaft-dri-particle" r="3.8">
+                <animateMotion dur="2.2s" repeatCount="indefinite" path="M250 970 V991"/>
+            </circle>
+        </g>
         <path d="M166 62 V520 Q166 550 146 596 M334 62 V520 Q334 550 354 596" fill="none" stroke="#c8a45d" stroke-opacity=".55" stroke-width="1"/>
-        <path d="M365 600 H448 M365 600 l14 -9 M365 600 l14 9" fill="none" stroke="#42c7d7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
         <path d="M230 938 V970 H270 V938" fill="none" stroke="#7f9db4" stroke-opacity=".5" stroke-width="2"/>
         <g fill="#54d5e4" opacity=".8">
             <circle class="shaft-gas-dot g1" cx="180" cy="850" r="3"/><circle class="shaft-gas-dot g2" cx="310" cy="780" r="2.5"/>

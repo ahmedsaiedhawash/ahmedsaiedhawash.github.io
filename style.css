@@ -3186,3 +3186,73 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
         letter-spacing: -0.045em;
     }
 }
+
+
+/* MIDREX shaft-furnace process streams and equipment labels. */
+.shaft-furnace-2d .shaft-feed-equipment,
+.shaft-furnace-2d .shaft-process-flows {
+    pointer-events: none;
+}
+.shaft-furnace-2d .shaft-bin-label {
+    fill: #e8d3a7;
+    font-family: Manrope, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.shaft-furnace-2d .shaft-flow-label rect {
+    fill: #071b30;
+    fill-opacity: .92;
+    stroke: #c8a45d;
+    stroke-opacity: .58;
+    stroke-width: 1.2;
+}
+.shaft-furnace-2d .shaft-flow-label text {
+    fill: #edf3f7;
+    font-family: Manrope, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    paint-order: stroke;
+    stroke: #071b30;
+    stroke-width: 1px;
+}
+.shaft-furnace-2d .shaft-flow-label .shaft-label-secondary {
+    fill: #c7d5df;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.05px;
+}
+.shaft-furnace-2d .shaft-flow-line {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 7 7;
+    animation: shaftProcessFlowDash 1.8s linear infinite;
+}
+.shaft-furnace-2d .shaft-flow-ore { stroke: #c8a45d; }
+.shaft-furnace-2d .shaft-flow-hot { stroke: #ef9a52; }
+.shaft-furnace-2d .shaft-flow-top { stroke: #9de8ed; }
+.shaft-furnace-2d .shaft-flow-cool { stroke: #49bfd2; }
+.shaft-furnace-2d .shaft-feed-pellets circle {
+    fill: #d8c29a;
+    stroke: #f0d8a4;
+    stroke-width: 1.2;
+    filter: drop-shadow(0 0 4px rgba(200, 164, 93, .55));
+}
+.shaft-furnace-2d .shaft-flow-particle {
+    fill: #eaf7fa;
+    filter: drop-shadow(0 0 5px currentColor);
+}
+.shaft-furnace-2d .shaft-hot-particle { fill: #ffd0a0; }
+.shaft-furnace-2d .shaft-top-particle { fill: #c7fbff; }
+.shaft-furnace-2d .shaft-cool-particle { fill: #8ce8f2; }
+.shaft-furnace-2d .shaft-dri-particle { fill: #e3bd74; }
+@keyframes shaftProcessFlowDash {
+    to { stroke-dashoffset: -28; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .shaft-furnace-2d .shaft-flow-line { animation: none; }
+    .shaft-furnace-2d animateMotion { display: none; }
+}
