@@ -138,15 +138,6 @@
                 .join('');
         }
 
-        const infoContainer = document.querySelector('[data-about-info]');
-        if (infoContainer && Array.isArray(a.info)) {
-            infoContainer.innerHTML = a.info.map(item => `
-                <div class="info-item">
-                    <span>${escapeHtml(item.label)}</span>
-                    <strong>${escapeHtml(item.value)}</strong>
-                </div>
-            `).join('');
-        }
     }
 
     // Experience timeline.
