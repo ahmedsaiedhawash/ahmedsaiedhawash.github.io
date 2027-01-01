@@ -1006,3 +1006,12 @@
         top: -25%;
     }
 }
+
+
+/* Remove the mobile top gap previously reserved for the now-hidden scene selector. */
+@media (max-width: 700px) {
+    .hero.hero-engineering .hero-content {
+        padding-top: 88px;
+        padding-bottom: 42px;
+    }
+}
