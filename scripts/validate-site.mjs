@@ -105,7 +105,7 @@ for (const [name, html, lang] of pages) {
   for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
     const value = match[1];
     if (!value || value.startsWith("#") || value.includes("${") ||
-        /^(https?:|mailto:|tel:|//|data:|javascript:)/i.test(value)) continue;
+        /^(https?:|mailto:|tel:|\\/\\/|data:|javascript:)/i.test(value)) continue;
     const raw = value.split("#")[0].split("?")[0];
     const local = raw.startsWith("/") ? raw.slice(1) : raw;
     const target = local === "" ? "index.html" : local;
@@ -124,7 +124,7 @@ for (const [name, html] of [["index.html",files.index],["ar.html",files.ar]]) {
   assert.match(html, /data-skills-grid[^>]*>[\s\S]*?<article/, `${name} lacks static skills fallback`);
   assert.match(html, /data-project-items[^>]*>[\s\S]*?<article/, `${name} lacks static project fallback`);
   assert.match(html, /class="no-js"/, `${name} does not start in no-js fallback state`);
-  assert.match(html, /method="POST" action="https:\/\/api\.web3forms\.com\/submit"/, `${name} contact form lacks native POST fallback`);
+  assert.match(html, /action="https:\/\/api\.web3forms\.com\/submit"[^>]*method="POST"/, `${name} contact form lacks native POST fallback`);
   assert.match(html, /aria-modal="true"/, `${name} certificate preview is not marked modal`);
   assert.ok(!html.includes("three.min.js"), `${name} eagerly loads Three.js`);
   assert.ok(html.includes("style-portfolio.css") && html.includes("hero-scenes.css"), `${name} is missing split stylesheet layers`);
