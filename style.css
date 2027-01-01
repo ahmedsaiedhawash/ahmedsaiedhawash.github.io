@@ -3615,6 +3615,7 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
     stroke: rgba(255, 218, 194, .65);
     stroke-width: .55;
     animation: midrexPelletSurface 22s linear infinite;
+    animation-delay: inherit;
 }
 @keyframes midrexPelletTravel {
     0% { transform: translateY(0); opacity: 0; }
