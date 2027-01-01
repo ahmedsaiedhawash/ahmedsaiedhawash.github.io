@@ -281,16 +281,19 @@
             const next = pendingSceneKey;
             pendingSceneKey = null;
             if (THREE && next) selectScene(next, false);
-            else {
+            else if (!THREE && next) {
                 hero.classList.add('hero-scene-fallback');
                 selectScene('ezzsteel', true);
             }
         };
         script.onerror = function () {
             threeScriptLoading = false;
+            const next = pendingSceneKey;
             pendingSceneKey = null;
-            hero.classList.add('hero-scene-fallback');
-            selectScene('ezzsteel', true);
+            if (next) {
+                hero.classList.add('hero-scene-fallback');
+                selectScene('ezzsteel', true);
+            }
         };
         document.head.appendChild(script);
     }
@@ -303,6 +306,7 @@
 
         // Ezzsteel uses the native SVG furnace drawing, so no WebGL work is needed.
         if (key === 'ezzsteel') {
+            pendingSceneKey = null;
             stopLoop();
             Object.keys(models).forEach(function (name) { models[name].visible = false; });
             activeModel = null;
