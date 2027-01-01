@@ -122,7 +122,7 @@
 
         const nameEl = document.querySelector('[data-hero-name]');
         if (nameEl && h.name_line1 && h.name_line2) {
-            nameEl.innerHTML = `${escapeHtml(h.name_line1)}<br><span>${escapeHtml(h.name_line2)}</span>`;
+            nameEl.innerHTML = `${escapeHtml(h.name_line1)} <span>${escapeHtml(h.name_line2)}</span>`;
         }
     }
 
