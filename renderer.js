@@ -69,6 +69,9 @@
             reinitLightbox();
             reinitReveal();
 
+            // The static HTML fallback remains active until the locale data renders successfully.
+            document.documentElement.classList.remove('no-js');
+
             // Update the footer year.
             const yearEl = document.getElementById('currentYear');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
