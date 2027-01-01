@@ -245,7 +245,7 @@
             pellet.position.set(0.95 + Math.cos(angle) * 0.37, -1.05 + (i * 0.27) % 2.35, Math.sin(angle) * 0.37);
             pellet.userData.noBlueprint = true;
             root.add(pellet);
-            pellets.push({ mesh: pellet, phase: i / pellets.length });
+            pellets.push({ mesh: pellet, phase: i / 13 });
         }
         root.userData.update = function (time) {
             flows.forEach(function (update) { update(time); });
