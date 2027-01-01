@@ -2190,7 +2190,7 @@ html[lang="ar"] body,html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Ma
 @media(max-width:700px){
  .container{width:min(calc(100% - 36px),560px)}.section{padding:68px 0}
  .hero-content{grid-template-columns:1fr;gap:34px;padding:62px 0 70px}.hero-text{order:1}.hero-card{order:2;justify-self:center;max-width:min(100%,340px);padding:12px}
- .hero h1{font-size:clamp(2.8rem,13vw,4.4rem);letter-spacing:-.045em}.hero-description{font-size:.94rem}
+ .hero h1{font-size:clamp(1.75rem,7.4vw,2.35rem);letter-spacing:-.045em;white-space:nowrap;line-height:1.12;margin-bottom:20px}.hero h1 span{display:inline}.hero-description{font-size:.94rem}
  .hero::before{background:linear-gradient(180deg,rgba(7,22,40,.9),rgba(7,22,40,.78)),url("images/Ahmed-Saied-Hawash_ezz-bg.webp") center/cover no-repeat}
  .hero::after{width:82vw;right:-35%;top:35%}.hero-buttons{flex-direction:column;align-items:stretch}.hero-buttons .btn{width:100%}.hero-links{justify-content:center}
  .about-grid{grid-template-columns:1fr;gap:28px}.about-side{min-width:0}.about-photo{max-height:280px}
@@ -2203,7 +2203,7 @@ html[lang="ar"] body,html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Ma
 }
 @media(max-width:420px){
  .container{width:calc(100% - 30px)}.navbar{gap:10px}.header-actions{gap:8px}
- .lang-toggle{padding:6px 11px;font-size:.78rem}.hero h1{font-size:clamp(2.55rem,12.5vw,3.5rem)}
+ .lang-toggle{padding:6px 11px;font-size:.78rem}.hero h1{font-size:clamp(1.55rem,7.1vw,1.9rem);letter-spacing:-.05em}
  .timeline-header{align-items:flex-start}.company-logo{max-width:66px}.contact-card{padding:16px}
 }
 html[dir="rtl"] .timeline::before{left:auto;right:7px}
@@ -2803,7 +2803,7 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
         width: min(86vw, 420px);
         height: 96%;
         right: 7%;
-        top: -4%;
+        top: -10%;
         opacity: 0;
     }
     .hero.is-ezzsteel-2d .shaft-furnace-2d { opacity: .9; }
