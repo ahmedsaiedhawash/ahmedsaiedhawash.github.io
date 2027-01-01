@@ -3470,6 +3470,7 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 
 
 /* Deterministic counter-current contact: circular pellets follow a clipped shaft path. */
+.shaft-furnace-2d .shaft-reducing-gas-particles { display: none; }
 .shaft-furnace-2d .shaft-pellet-cluster {
     --pellet-dx: 0px;
     transform-box: view-box;
@@ -3534,16 +3535,16 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
     100% { transform: translate(var(--pellet-dx), 680px); opacity: 0; }
 }
 @keyframes shaftPelletReduction {
-    0%, 43% { fill: #b84f38; stroke: #f4b18a; }
-    48% { fill: #78858b; stroke: #c6d0d4; }
-    56% { fill: #b7a092; stroke: #e0d1c4; }
-    65%, 100% { fill: #f1f5f5; stroke: #ffffff; }
+    0%, 50% { fill: #b84f38; stroke: #f4b18a; }
+    54% { fill: #78858b; stroke: #c6d0d4; }
+    61% { fill: #b7a092; stroke: #e0d1c4; }
+    69%, 100% { fill: #f1f5f5; stroke: #ffffff; }
 }
 @keyframes shaftPelletGrainReduction {
-    0%, 43% { fill: #713d32; }
-    48% { fill: #4e5d65; }
-    56% { fill: #78675b; }
-    65%, 100% { fill: #b7c2c5; }
+    0%, 50% { fill: #713d32; }
+    54% { fill: #4e5d65; }
+    61% { fill: #78675b; }
+    69%, 100% { fill: #b7c2c5; }
 }
 @keyframes shaftContactPulse {
     0%, 47% { opacity: 0; transform: scale(.65); }
