@@ -3429,3 +3429,38 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
         height: 100%;
     }
 }
+
+
+/* Desktop hero composition: profile card left, MIDREX furnace visual right. */
+@media (min-width: 961px) {
+    .hero.hero-engineering .hero-content {
+        grid-template-columns: minmax(245px, 0.72fr) minmax(0, 1.45fr);
+        gap: clamp(34px, 5vw, 76px);
+    }
+
+    .hero.hero-engineering .hero-card {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        align-self: center;
+        max-width: 270px;
+        width: 100%;
+    }
+
+    .hero.hero-engineering .hero-text {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: start;
+        width: min(100%, 570px);
+    }
+
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        right: 1.5%;
+        left: auto;
+        width: min(43vw, 540px);
+        height: 94%;
+        top: 3%;
+    }
+}
+
+/* Keep the previous tablet/mobile composition unchanged. */
