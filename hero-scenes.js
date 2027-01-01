@@ -114,7 +114,11 @@
             <path d="M198 18 H302 M207 31 H293" fill="none" stroke="#8fa9bd" stroke-opacity=".46" stroke-width="1.2"/>
             <path d="M221 49 L234 62 H266 L279 49" fill="#c8a45d" fill-opacity=".14" stroke="#c8a45d" stroke-opacity=".62" stroke-width="1.2"/>
             <text class="shaft-bin-label" x="250" y="45" text-anchor="middle">FEED BIN</text>
-            <path class="shaft-flow-line shaft-flow-ore" d="M120 33 H190" marker-end="url(#shaftArrowOre)"/>
+            <g class="shaft-process-pipe shaft-pipe-ore" aria-hidden="true">
+                <path class="shaft-pipe-shell" d="M120 33 H190"/>
+                <path class="shaft-pipe-shadow" d="M120 33 H190"/>
+                <path class="shaft-pipe-fluid" d="M120 33 H190"/>
+            </g>
 
         </g>
         <g class="shaft-process-flows">
@@ -123,7 +127,11 @@
                 <text x="18" y="333">REDUCING GAS</text>
                 <text x="18" y="349" class="shaft-label-secondary">H₂ + CO / BUSTLE</text>
             </g>
-            <path class="shaft-flow-line shaft-flow-hot" d="M134 370 H166" marker-end="url(#shaftArrowHot)"/>
+            <g class="shaft-process-pipe shaft-pipe-hot" aria-hidden="true">
+                <path class="shaft-pipe-shell" d="M134 370 H166"/>
+                <path class="shaft-pipe-shadow" d="M134 370 H166"/>
+                <path class="shaft-pipe-fluid" d="M134 370 H166"/>
+            </g>
             <circle class="shaft-flow-particle shaft-hot-particle" r="4">
                 <animateMotion dur="2.4s" repeatCount="indefinite" path="M134 370 H166"/>
             </circle>
@@ -133,7 +141,11 @@
                 <text x="388" y="101">TOP GAS</text>
                 <text x="388" y="117" class="shaft-label-secondary">TO SCRUBBER</text>
             </g>
-            <path class="shaft-flow-line shaft-flow-top" d="M334 176 H362 V142 H378" marker-end="url(#shaftArrowTop)"/>
+            <g class="shaft-process-pipe shaft-pipe-top" aria-hidden="true">
+                <path class="shaft-pipe-shell" d="M334 176 H362 V142 H378"/>
+                <path class="shaft-pipe-shadow" d="M334 176 H362 V142 H378"/>
+                <path class="shaft-pipe-fluid" d="M334 176 H362 V142 H378"/>
+            </g>
             <circle class="shaft-flow-particle shaft-top-particle" r="4">
                 <animateMotion dur="3s" repeatCount="indefinite" path="M334 176 H362 V142 H378"/>
             </circle>
@@ -143,7 +155,11 @@
                 <text x="18" y="609">COOLING GAS</text>
                 <text x="18" y="625" class="shaft-label-secondary">OUTLET</text>
             </g>
-            <path class="shaft-flow-line shaft-flow-cool" d="M146 680 H130 V650 H126" marker-end="url(#shaftArrowCool)"/>
+            <g class="shaft-process-pipe shaft-pipe-cool" aria-hidden="true">
+                <path class="shaft-pipe-shell" d="M146 680 H130 V650 H126"/>
+                <path class="shaft-pipe-shadow" d="M146 680 H130 V650 H126"/>
+                <path class="shaft-pipe-fluid" d="M146 680 H130 V650 H126"/>
+            </g>
             <circle class="shaft-flow-particle shaft-cool-particle" r="3.8">
                 <animateMotion dur="2.8s" repeatCount="indefinite" path="M146 680 H130 V650 H126"/>
             </circle>
@@ -153,7 +169,11 @@
                 <text x="386" y="789">COOLING GAS</text>
                 <text x="386" y="805" class="shaft-label-secondary">INLET</text>
             </g>
-            <path class="shaft-flow-line shaft-flow-cool" d="M492 840 H354" marker-end="url(#shaftArrowCool)"/>
+            <g class="shaft-process-pipe shaft-pipe-cool" aria-hidden="true">
+                <path class="shaft-pipe-shell" d="M492 840 H354"/>
+                <path class="shaft-pipe-shadow" d="M492 840 H354"/>
+                <path class="shaft-pipe-fluid" d="M492 840 H354"/>
+            </g>
             <circle class="shaft-flow-particle shaft-cool-particle" r="3.8">
                 <animateMotion dur="2.9s" repeatCount="indefinite" path="M492 840 H354"/>
             </circle>
@@ -163,7 +183,11 @@
                 <text x="310" y="956">DRI</text>
                 <text x="310" y="973" class="shaft-label-secondary">DISCHARGE</text>
             </g>
-            <path class="shaft-flow-line shaft-flow-ore" d="M250 938 V991" marker-end="url(#shaftArrowOre)"/>
+            <g class="shaft-process-pipe shaft-pipe-ore" aria-hidden="true">
+                <path class="shaft-pipe-shell" d="M250 938 V991"/>
+                <path class="shaft-pipe-shadow" d="M250 938 V991"/>
+                <path class="shaft-pipe-fluid" d="M250 938 V991"/>
+            </g>
             <circle class="shaft-flow-particle shaft-dri-particle" r="3.8">
                 <animateMotion dur="2.2s" repeatCount="indefinite" path="M250 938 V991"/>
             </circle>
