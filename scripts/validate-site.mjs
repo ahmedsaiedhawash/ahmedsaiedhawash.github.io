@@ -21,8 +21,8 @@ const files = {
   renderer: await read("renderer.js"),
   hero: await read("hero-scenes.js"),
   manifest: JSON.parse(await read("manifest.json")),
-  en: JSON.parse(await read("data-en.json")),
-  ar: JSON.parse(await read("data-ar.json")),
+  enData: JSON.parse(await read("data-en.json")),
+  arData: JSON.parse(await read("data-ar.json")),
   sitemap: await read("sitemap.xml"),
   robots: await read("robots.txt")
 };
@@ -68,15 +68,15 @@ function checkCssBraces(source, name) {
   assert.equal(comment, false, `Unclosed CSS comment in ${name}`);
 }
 
-sameShape(files.en, files.ar);
-assert.equal(files.en.meta.theme_color, "#0A2342");
-assert.equal(files.ar.meta.theme_color, "#0A2342");
+sameShape(files.enData, files.arData);
+assert.equal(files.enData.meta.theme_color, "#0A2342");
+assert.equal(files.arData.meta.theme_color, "#0A2342");
 assert.equal(files.manifest.theme_color, "#0A2342");
 assert.equal(files.manifest.background_color, "#0A2342");
 assert.ok(!JSON.stringify(files.manifest).includes("EZDK"), "PWA metadata contains stale EZDK naming");
-assert.ok(!("info" in files.en.about) && !("info" in files.ar.about), "Deleted About info card data remains");
-assert.equal(files.en.projects.items.length, 2);
-assert.equal(files.ar.projects.items.length, 2);
+assert.ok(!("info" in files.enData.about) && !("info" in files.arData.about), "Deleted About info card data remains");
+assert.equal(files.enData.projects.items.length, 2);
+assert.equal(files.arData.projects.items.length, 2);
 assert.ok(files.en.projects.items[1].note.includes("not calculate process conditions"));
 assert.ok(files.ar.projects.items[1].note.includes("لا يحسب ظروف التشغيل"));
 
@@ -131,7 +131,7 @@ for (const [name, html] of [["index.html",files.index],["ar.html",files.ar]]) {
   assert.ok(html.includes(name === "ar.html" ? "privacy-ar.html" : "privacy.html"), `${name} is missing a privacy link`);
 }
 
-for (const [filename, data] of [["data-en.json",files.en],["data-ar.json",files.ar]]) {
+for (const [filename, data] of [["data-en.json",files.enData],["data-ar.json",files.arData]]) {
   for (const experience of data.career.items) {
     for (const image of [experience.logo, experience.bg]) assert.ok(await exists(path.join("images", image)), `${filename} references missing image ${image}`);
   }
