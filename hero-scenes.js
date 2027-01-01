@@ -16,9 +16,11 @@
     const shaftGraphic = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     shaftGraphic.setAttribute('class', 'shaft-furnace-2d');
     shaftGraphic.setAttribute('viewBox', '0 0 500 1000');
+    shaftGraphic.style.height = '79.9%';
+    shaftGraphic.style.top = '10.05%';
     shaftGraphic.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     shaftGraphic.setAttribute('role', 'img');
-    shaftGraphic.setAttribute('aria-label', 'Educational MIDREX shaft furnace simulation showing preheating, reduction, transition and cooling zones, descending iron oxide pellets, counter-current reducing gas, top gas outlet, cooling gas circulation and DRI discharge');
+    shaftGraphic.setAttribute('aria-label', 'Educational MIDREX shaft furnace simulation showing reduction, transition and cooling zones, descending iron oxide pellets, counter-current reducing gas, top gas outlet, cooling gas circulation and DRI discharge');
     shaftGraphic.innerHTML = `
         <defs>
             <linearGradient id="shaftHeat" x1="0" y1="0" x2="0" y2="1">
@@ -38,17 +40,17 @@
                 <path d="M230 938 H270 V1000 H230 Z"/>
             </clipPath>
             <filter id="shaftBlur"><feGaussianBlur stdDeviation="12"/></filter>
-            <marker id="shaftArrowOre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M0 0 L10 5 L0 10 Z" fill="#c8a45d"/>
+            <marker id="shaftArrowOre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M1 1 L8 5 L1 9" fill="none" stroke="#c8a45d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
-            <marker id="shaftArrowHot" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M0 0 L10 5 L0 10 Z" fill="#ef9a52"/>
+            <marker id="shaftArrowHot" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M1 1 L8 5 L1 9" fill="none" stroke="#ef9a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
-            <marker id="shaftArrowTop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M0 0 L10 5 L0 10 Z" fill="#9de8ed"/>
+            <marker id="shaftArrowTop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M1 1 L8 5 L1 9" fill="none" stroke="#9de8ed" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
-            <marker id="shaftArrowCool" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M0 0 L10 5 L0 10 Z" fill="#49bfd2"/>
+            <marker id="shaftArrowCool" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M1 1 L8 5 L1 9" fill="none" stroke="#49bfd2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
         </defs>
         <path class="shaft-halo" d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="#c8a45d" opacity=".12" filter="url(#shaftBlur)"/>
@@ -56,11 +58,10 @@
         <g clip-path="url(#shaftInterior)">
             <rect x="135" y="60" width="230" height="880" fill="url(#shaftGlow)"/>
             <g class="shaft-zone-bands">
-                <rect class="shaft-zone-preheat" x="135" y="62" width="230" height="174"/>
                 <rect class="shaft-zone-reduction" x="135" y="236" width="230" height="282"/>
                 <rect class="shaft-zone-transition" x="135" y="518" width="230" height="108"/>
                 <rect class="shaft-zone-cooling" x="135" y="626" width="230" height="312"/>
-                <path d="M145 236 H355 M145 518 H355 M145 626 H355" class="shaft-zone-divider"/>
+                <path d="M145 518 H355 M145 626 H355" class="shaft-zone-divider"/>
             </g>
             <g class="shaft-material-flow" clip-path="url(#shaftInterior)" aria-label="Uniform iron oxide pellets descend from the feed bin through the shaft and leave as metallic DRI">
                 <g class="shaft-material-pellet material-p1"><circle class="pellet-body" cx="239" cy="22" r="8.5"/><circle class="pellet-highlight" cx="236" cy="19" r="2.1"/><circle class="pellet-grain" cx="243" cy="25" r="1.5"/></g>
@@ -95,10 +96,6 @@
                 <circle cx="285" cy="738" r="3.8"/>
             </g>
             <g class="shaft-zone-labels">
-                <g class="shaft-zone-tag">
-                    <rect x="178" y="102" width="144" height="29" rx="7"/>
-                    <text x="250" y="121" text-anchor="middle">PREHEATING</text>
-                </g>
                 <g class="shaft-zone-tag">
                     <rect x="178" y="244" width="144" height="29" rx="7"/>
                     <text x="250" y="263" text-anchor="middle">REDUCTION ZONE</text>
