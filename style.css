@@ -3322,6 +3322,7 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 .shaft-furnace-2d .shaft-stage-oxide { fill: #a65b45; }
 .shaft-furnace-2d .shaft-stage-magnetite { fill: #657783; }
 .shaft-furnace-2d .shaft-stage-wustite { fill: #a17d65; }
+.shaft-furnace-2d .shaft-stage-metallic { fill: #f1f5f5; stroke: #ffffff; stroke-width: 1; }
 .shaft-furnace-2d .shaft-pellet {
     fill: #b84f38;
     stroke: #f4b18a;
