@@ -58,9 +58,9 @@ select {
     --light: #f5f7fa;
     --border: #e5e9f0;
 
-    --primary: #0b63ce;
-    --primary-dark: #084a99;
-    --primary-light: #eaf3ff;
+    --primary: #C8A45D;
+    --primary-dark: #B18B45;
+    --primary-light: rgba(200, 164, 93, 0.13);
     --dark: #101827;
     --dark-2: #172235;
     --white: #ffffff;
