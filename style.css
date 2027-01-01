@@ -2745,3 +2745,260 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
         transform: translateY(-50%);
     }
 }
+
+
+/* Interactive three-company 3D hero scenes. */
+.hero.hero-engineering {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+.hero-scene-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.98;
+}
+.hero-scene-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.hero-scene-ready.hero::before {
+    background:
+        radial-gradient(circle at 78% 48%, rgba(24, 76, 105, 0.2), transparent 42%),
+        linear-gradient(120deg, #07182b 0%, #0a2342 55%, #102b49 100%);
+    opacity: 1;
+}
+.hero-scene-wash {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(7, 22, 40, 0.98) 0%, rgba(7, 22, 40, 0.9) 34%, rgba(7, 22, 40, 0.42) 66%, rgba(7, 22, 40, 0.22) 100%),
+        linear-gradient(0deg, rgba(7, 22, 40, 0.42), transparent 48%, rgba(7, 22, 40, 0.12));
+}
+.hero-scene-spotlight {
+    --spot-x: 76%;
+    --spot-y: 45%;
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(480px circle at var(--spot-x) var(--spot-y), rgba(200, 164, 93, 0.2), rgba(200, 164, 93, 0.055) 38%, transparent 70%);
+    transition: opacity 260ms ease;
+}
+.hero.is-scene-hovered .hero-scene-spotlight {
+    opacity: 1;
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+.hero-text,
+.hero-card {
+    position: relative;
+    z-index: 2;
+}
+.hero-card {
+    background: rgba(10, 31, 53, 0.72);
+    border-color: rgba(214, 183, 117, 0.48);
+}
+.hero-scene-control {
+    display: grid;
+    gap: 12px;
+    width: min(100%, 690px);
+    margin-top: clamp(22px, 3vw, 34px);
+    padding: 14px 16px;
+    border: 1px solid rgba(200, 164, 93, 0.32);
+    border-radius: 16px;
+    background: linear-gradient(120deg, rgba(7, 24, 43, 0.84), rgba(13, 39, 65, 0.66));
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.hero-scene-label {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+.hero-scene-kicker {
+    color: #C8A45D;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    line-height: 1.5;
+}
+.hero-scene-label strong {
+    color: #FFFFFF;
+    font-size: clamp(0.94rem, 1.35vw, 1.08rem);
+    font-weight: 800;
+    line-height: 1.45;
+}
+.hero-scene-label > span:last-child {
+    color: #BFCBD8;
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+.hero-scene-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.hero-scene-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 12px;
+    color: #D5DFE9;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(200, 164, 93, 0.19);
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.76rem;
+    line-height: 1.2;
+    transition: color 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.hero-scene-tab > span {
+    color: #C8A45D;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+.hero-scene-tab strong {
+    color: inherit;
+    font-size: inherit;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.hero-scene-tab:hover,
+.hero-scene-tab:focus-visible {
+    color: #FFFFFF;
+    border-color: rgba(200, 164, 93, 0.74);
+    background: rgba(200, 164, 93, 0.14);
+    outline: none;
+    transform: translateY(-1px);
+}
+.hero-scene-tab.is-active {
+    color: #081B31;
+    border-color: #D9BB7C;
+    background: linear-gradient(135deg, #E0C486, #C8A45D);
+    box-shadow: 0 6px 18px rgba(200, 164, 93, 0.18);
+}
+.hero-scene-tab.is-active > span {
+    color: rgba(8, 27, 49, 0.72);
+}
+.hero-scene-fallback .hero-scene-stage {
+    display: none;
+}
+.hero-scene-fallback .hero-scene-wash {
+    background: linear-gradient(90deg, rgba(7, 22, 40, 0.94), rgba(7, 22, 40, 0.76) 58%, rgba(7, 22, 40, 0.58));
+}
+@media (max-width: 960px) {
+    .hero-scene-stage {
+        opacity: 0.78;
+    }
+    .hero-scene-wash {
+        background:
+            linear-gradient(90deg, rgba(7, 22, 40, 0.98) 0%, rgba(7, 22, 40, 0.88) 38%, rgba(7, 22, 40, 0.44) 100%),
+            linear-gradient(0deg, rgba(7, 22, 40, 0.42), transparent 50%);
+    }
+}
+@media (max-width: 700px) {
+    .hero-scene-stage {
+        opacity: 0.34;
+    }
+    .hero-scene-wash {
+        background:
+            linear-gradient(180deg, rgba(7, 22, 40, 0.88) 0%, rgba(7, 22, 40, 0.72) 52%, rgba(7, 22, 40, 0.9) 100%),
+            linear-gradient(90deg, rgba(7, 22, 40, 0.42), rgba(7, 22, 40, 0.08));
+    }
+    .hero-scene-control {
+        width: 100%;
+        margin-top: 24px;
+        padding: 13px;
+        gap: 11px;
+    }
+    .hero-scene-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+    .hero-scene-tab {
+        min-width: 0;
+        min-height: 40px;
+        gap: 5px;
+        padding: 7px 6px;
+        font-size: 0.7rem;
+    }
+    .hero-scene-tab > span {
+        font-size: 0.58rem;
+    }
+    .hero-scene-label > span:last-child {
+        font-size: 0.7rem;
+    }
+    .hero-scene-spotlight {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-scene-spotlight,
+    .hero-scene-tab {
+        transition: none !important;
+    }
+    .hero-scene-tab:hover,
+    .hero-scene-tab:focus-visible {
+        transform: none;
+    }
+}
+
+
+/* Keep the hero portrait visible without covering the animated industrial scene. */
+@media (min-width: 961px) {
+    .hero-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: min(100%, 286px);
+        max-width: 286px;
+        padding: 12px;
+        align-self: end;
+        margin-bottom: 36px;
+        background: rgba(8, 27, 47, 0.58);
+        border-color: rgba(200, 164, 93, 0.34);
+    }
+    .profile-image-wrap {
+        flex: 0 0 76px;
+        width: 76px;
+        height: 76px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+    }
+    .profile-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .hero-card-info {
+        min-width: 0;
+        padding: 0;
+    }
+    .hero-card-info h3 {
+        font-size: 0.84rem;
+        line-height: 1.35;
+    }
+    .hero-card-info p,
+    .hero-card-info .status {
+        font-size: 0.72rem;
+    }
+    .hero-card-info .status {
+        margin-top: 7px;
+    }
+}
