@@ -987,3 +987,9 @@
  .hero .hero-process-graphic { width:min(86vw,420px); height:96%; right:7%; top:-18%; }
 }
 @media (prefers-reduced-motion:reduce) { .process-scene-2d .process-flow, .process-scene-2d .process-bubbles circle { animation:none!important; } }
+
+
+/* Temporary presentation mode: keep only the MIDREX Shaft Furnace hero visible. */
+.hero-scene-control { display: none !important; }
+.hero.is-abuqir-2d .process-scene-abuqir,
+.hero.is-iicp-2d .process-scene-iicp { opacity: 0 !important; visibility: hidden !important; }
