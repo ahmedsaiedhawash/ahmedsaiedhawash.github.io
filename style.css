@@ -2633,6 +2633,7 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 
     .experience-bg .timeline-content::before {
         inset-block-start: 50%;
+        inset-block-end: auto;
         inset-inline-start: 20px;
         inset-inline-end: auto;
         width: clamp(210px, 34%, 330px);
