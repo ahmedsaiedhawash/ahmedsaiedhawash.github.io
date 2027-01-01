@@ -2958,3 +2958,47 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
         transform: none;
     }
 }
+
+
+/* Keep the hero portrait visible without covering the animated industrial scene. */
+@media (min-width: 961px) {
+    .hero-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: min(100%, 286px);
+        max-width: 286px;
+        padding: 12px;
+        align-self: end;
+        margin-bottom: 36px;
+        background: rgba(8, 27, 47, 0.58);
+        border-color: rgba(200, 164, 93, 0.34);
+    }
+    .profile-image-wrap {
+        flex: 0 0 76px;
+        width: 76px;
+        height: 76px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+    }
+    .profile-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .hero-card-info {
+        min-width: 0;
+        padding: 0;
+    }
+    .hero-card-info h3 {
+        font-size: 0.84rem;
+        line-height: 1.35;
+    }
+    .hero-card-info p,
+    .hero-card-info .status {
+        font-size: 0.72rem;
+    }
+    .hero-card-info .status {
+        margin-top: 7px;
+    }
+}
