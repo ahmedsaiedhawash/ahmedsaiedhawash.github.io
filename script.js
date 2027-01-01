@@ -3,33 +3,7 @@
 (function () {
     'use strict';
 
-    // Theme preference and toggle.
-    const themeToggle = document.getElementById('themeToggle');
-    const htmlElement = document.documentElement;
-
-    (function initTheme() {
-        try {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-                htmlElement.setAttribute('data-theme', 'dark');
-            }
-        } catch (e) { /* Ignore storage errors when persistence is unavailable. */ }
-    })();
-
-    if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            const isDark = htmlElement.getAttribute('data-theme') === 'dark';
-            if (isDark) {
-                htmlElement.removeAttribute('data-theme');
-                try { localStorage.setItem('theme', 'light'); } catch (e) { }
-            } else {
-                htmlElement.setAttribute('data-theme', 'dark');
-                try { localStorage.setItem('theme', 'dark'); } catch (e) { }
-            }
-        });
-    }
-
+    // Remove the no-JavaScript state once enhancements are active.
     // Persist the active locale.
     (function saveLangPreference() {
         try {
@@ -181,6 +155,7 @@
 
     let previews = [];
     let currentIndex = 0;
+    let lastLightboxTrigger = null;
 
     function refreshPreviews() {
         previews = Array.from(document.querySelectorAll('.cert-preview'));
@@ -208,12 +183,14 @@
         if (lightboxNext) lightboxNext.style.display = many ? 'grid' : 'none';
     }
 
-    function openLightbox(index) {
+    function openLightbox(index, trigger) {
         if (!lightbox || !lightboxImage) return;
+        lastLightboxTrigger = trigger || document.activeElement;
         updateLightbox(index);
         lightbox.classList.add('active');
         lightbox.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        if (lightboxClose) lightboxClose.focus();
     }
 
     function closeLightbox() {
@@ -221,6 +198,8 @@
         lightbox.classList.remove('active');
         lightbox.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') lastLightboxTrigger.focus();
+        lastLightboxTrigger = null;
     }
 
     function showNext() { updateLightbox(currentIndex + 1); }
@@ -233,12 +212,15 @@
 
             if (preview.dataset.bound === 'true') return;
             preview.dataset.bound = 'true';
+            preview.setAttribute('role', 'button');
+            preview.setAttribute('tabindex', '0');
+            if (!preview.hasAttribute('aria-label')) preview.setAttribute('aria-label', img.alt || 'Open certificate preview');
 
-            preview.addEventListener('click', () => openLightbox(index));
+            preview.addEventListener('click', () => openLightbox(index, preview));
             preview.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    openLightbox(index);
+                    openLightbox(index, preview);
                 }
             });
         });
@@ -256,9 +238,17 @@
 
     document.addEventListener('keydown', (e) => {
         if (!lightbox || !lightbox.classList.contains('active')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowRight') showNext();
-        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); showNext(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); showPrev(); }
+        if (e.key === 'Tab') {
+            const focusable = Array.from(lightbox.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])'))
+                .filter(el => !el.disabled && el.getClientRects().length);
+            if (!focusable.length) { e.preventDefault(); lightbox.focus(); return; }
+            const first = focusable[0], last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
     });
 
     window.reinitCertificateLightbox = function () {
@@ -337,6 +327,7 @@
                 submitBtn.disabled = true;
                 submitBtn.textContent = LANG_TEXT().sending;
             }
+            contactForm.setAttribute('aria-busy', 'true');
             if (formStatus) {
                 formStatus.textContent = '';
                 formStatus.className = 'form-status';
@@ -344,10 +335,11 @@
 
             try {
                 const formData = new FormData(contactForm);
-                const res = await fetch('https://api.web3forms.com/submit', {
+                const res = await fetch(contactForm.action || 'https://api.web3forms.com/submit', {
                     method: 'POST',
                     body: formData
                 });
+                if (!res.ok) throw new Error(`Contact service returned HTTP ${res.status}`);
                 const result = await res.json();
 
                 if (result.success) {
@@ -366,6 +358,7 @@
                     formStatus.classList.add('error');
                 }
             } finally {
+                contactForm.removeAttribute('aria-busy');
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.textContent = originalBtnText;

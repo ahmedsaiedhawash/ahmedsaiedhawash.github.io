@@ -61,12 +61,16 @@
             populateCertifications(dict);
             populateEducation(dict);
             populateSkills(dict);
+            populateProjects(dict);
             populateContact(dict);
             populateFooter(dict);
 
             // Reinitialize interactive components.
             reinitLightbox();
             reinitReveal();
+
+            // The static HTML fallback remains active until the locale data renders successfully.
+            document.documentElement.classList.remove('no-js');
 
             // Update the footer year.
             const yearEl = document.getElementById('currentYear');
@@ -160,6 +164,7 @@
                 ? `<div class="tags">${item.tags.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>`
                 : '';
 
+            const hasDetails = Boolean(listHtml || tagsHtml);
             const dialogId = `experience-dialog-${index}`;
             const titleId = `experience-dialog-title-${index}`;
             const backgroundImage = escapeHtml(item.bg || '');
@@ -176,16 +181,14 @@
                                 <h3>${escapeHtml(item.job_title)}</h3>
                                 <h4>${escapeHtml(item.company)}</h4>
                             </div>
-                            <img src="images/${escapeHtml(item.logo)}" alt="${escapeHtml(item.logo_alt)}" class="company-logo" loading="lazy">
+                            <img src="images/${escapeHtml(item.logo)}" alt="${escapeHtml(item.logo_alt)}" class="company-logo" loading="lazy" width="160" height="80">
                         </div>
                         <p class="experience-summary">${description}</p>
-                        <button class="experience-details-trigger" type="button"
-                            aria-haspopup="dialog" aria-controls="${dialogId}">
-                            <span>${readMoreLabel}</span>
-                            <span class="experience-details-arrow" aria-hidden="true">↗</span>
-                        </button>
+                        ${hasDetails ? `<button class="experience-details-trigger" type="button" aria-haspopup="dialog" aria-controls="${dialogId}">
+                            <span>${readMoreLabel}</span><span class="experience-details-arrow" aria-hidden="true">↗</span>
+                        </button>` : ''}
                     </div>
-                    <dialog class="experience-dialog" id="${dialogId}" aria-labelledby="${titleId}">
+                    ${hasDetails ? `<dialog class="experience-dialog" id="${dialogId}" aria-labelledby="${titleId}">
                         <div class="experience-dialog-content">
                             <button class="experience-dialog-close" type="button" aria-label="${closeLabel}">×</button>
                             <div class="experience-dialog-header">
@@ -194,10 +197,9 @@
                                 <h4>${escapeHtml(item.company)}</h4>
                             </div>
                             <p class="experience-dialog-description">${description}</p>
-                            ${listHtml}
-                            ${tagsHtml}
+                            ${listHtml}${tagsHtml}
                         </div>
-                    </dialog>
+                    </dialog>` : ''}
                 </article>
             `;
         }).join('');
@@ -304,6 +306,23 @@
         `).join('');
     }
 
+    // Selected projects.
+    function populateProjects(dict) {
+        const p = dict.projects;
+        if (!p || !Array.isArray(p.items)) return;
+        const container = document.querySelector('[data-project-items]');
+        if (!container) return;
+        container.innerHTML = p.items.map(item => `
+            <article class="project-card reveal">
+                <p class="project-context">${escapeHtml(item.context)}</p>
+                <h3>${escapeHtml(item.title)}</h3>
+                <p class="project-description">${escapeHtml(item.description)}</p>
+                <ul class="project-highlights">${(item.highlights || []).map(point => `<li>${escapeHtml(point)}</li>`).join('')}</ul>
+                ${item.note ? `<p class="project-note">${escapeHtml(item.note)}</p>` : ''}
+            </article>
+        `).join('');
+    }
+
     // Contact links.
     function populateContact(dict) {
         const c = dict.contact;
@@ -319,13 +338,16 @@
                 .filter(Boolean);
 
             container.innerHTML = orderedItems.map(item => {
-                const isExternal = item.href.startsWith("https://") || item.href.startsWith("http://");
+                const rawHref = String(item.href || '').trim();
+                const isAllowed = /^(https?:\/\/|mailto:|tel:)/i.test(rawHref);
+                if (!isAllowed) return '';
+                const isExternal = /^https?:\/\//i.test(rawHref);
                 const targetAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
 
                 return `
-                    <a href="${escapeHtml(item.href)}"${targetAttrs}
+                    <a href="${escapeHtml(rawHref)}"${targetAttrs}
                        class="contact-card contact-${escapeHtml(item.platform)} reveal"
-                       aria-label="${escapeHtml(item.title)}">
+                       aria-label="${escapeHtml(item.title)}: ${escapeHtml(item.value)}">
                         <span class="contact-icon" aria-hidden="true">${CONTACT_ICONS[item.platform] || ''}</span>
                         <div>
                             <h3>${escapeHtml(item.title)}</h3>

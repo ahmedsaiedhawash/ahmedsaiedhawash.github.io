@@ -38,18 +38,6 @@
                 <path d="M230 938 H270 V1000 H230 Z"/>
             </clipPath>
             <filter id="shaftBlur"><feGaussianBlur stdDeviation="12"/></filter>
-            <marker id="shaftArrowOre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-                <path d="M1 1 L8 5 L1 9" fill="none" stroke="#c8a45d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-            <marker id="shaftArrowHot" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-                <path d="M1 1 L8 5 L1 9" fill="none" stroke="#ef9a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-            <marker id="shaftArrowTop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-                <path d="M1 1 L8 5 L1 9" fill="none" stroke="#9de8ed" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-            <marker id="shaftArrowCool" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-                <path d="M1 1 L8 5 L1 9" fill="none" stroke="#49bfd2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
         </defs>
         <path class="shaft-halo" d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="#c8a45d" opacity=".12" filter="url(#shaftBlur)"/>
         <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="url(#shaftHeat)" stroke="none"/>\n        <path d="M166 62 V520 Q166 550 146 596 L230 938 M270 938 L354 596 Q334 550 334 520 V62" fill="none" stroke="#7f9db4" stroke-opacity=".82" stroke-width="2.4"/>
@@ -82,11 +70,6 @@
                     <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.4s" begin="-2.7s" repeatCount="indefinite" path="M0 0 H114 V-8 L119 -133 L107 -213"/></circle>
                     <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.7s" begin="-0.6s" repeatCount="indefinite" path="M0 0 H146 V-8 L156 -120 L150 -200"/></circle>
                 </g>
-            </g>
-            <g class="shaft-cooling-gas-particles">
-                <circle cx="188" cy="866" r="3.8"/><circle cx="255" cy="830" r="3.2"/>
-                <circle cx="310" cy="802" r="3.8"/><circle cx="225" cy="770" r="3.2"/>
-                <circle cx="285" cy="738" r="3.8"/>
             </g>
             <g class="shaft-cooling-gas-particles">
                 <circle cx="188" cy="866" r="3.8"/><circle cx="255" cy="830" r="3.2"/>
@@ -258,36 +241,131 @@
         }
     }
 
+    let THREE = window.THREE || null;
+    let threeScriptLoading = false;
+    let pendingSceneKey = null;
+    let initialized = false;
+    let resizeObserver = null;
+
+    function stopLoop() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+    }
+
+    function createSceneModel(key) {
+        if (key === 'abuqir') return buildAbuQir();
+        if (key === 'iicp') return buildIICP();
+        return null;
+    }
+
+    function ensureThreeAndSelect(key) {
+        if (key === 'ezzsteel') {
+            selectScene(key, false);
+            return;
+        }
+        pendingSceneKey = key;
+        if (THREE) {
+            const next = pendingSceneKey;
+            pendingSceneKey = null;
+            selectScene(next, false);
+            return;
+        }
+        if (threeScriptLoading) return;
+        threeScriptLoading = true;
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js';
+        script.async = true;
+        script.onload = function () {
+            THREE = window.THREE || null;
+            threeScriptLoading = false;
+            const next = pendingSceneKey;
+            pendingSceneKey = null;
+            if (THREE && next) selectScene(next, false);
+            else if (!THREE && next) {
+                hero.classList.add('hero-scene-fallback');
+                selectScene('ezzsteel', true);
+            }
+        };
+        script.onerror = function () {
+            threeScriptLoading = false;
+            const next = pendingSceneKey;
+            pendingSceneKey = null;
+            if (next) {
+                hero.classList.add('hero-scene-fallback');
+                selectScene('ezzsteel', true);
+            }
+        };
+        document.head.appendChild(script);
+    }
+
     function selectScene(key, immediate) {
         if (!sceneInfo[key]) return;
         activeKey = key;
         updateSceneLabels(key);
         hero.classList.toggle('is-ezzsteel-2d', key === 'ezzsteel');
-        if (!models[key]) return;
 
-        Object.keys(models).forEach(function (name) {
-            models[name].visible = name === key;
-        });
+        // Ezzsteel uses the native SVG furnace drawing, so no WebGL work is needed.
+        if (key === 'ezzsteel') {
+            pendingSceneKey = null;
+            stopLoop();
+            Object.keys(models).forEach(function (name) { models[name].visible = false; });
+            activeModel = null;
+            transitionStarted = 0;
+            if (renderer && scene && camera) renderer.render(scene, camera);
+            return;
+        }
+
+        if (!THREE || !stage || !initialize()) {
+            hero.classList.add('hero-scene-fallback');
+            activeKey = 'ezzsteel';
+            updateSceneLabels('ezzsteel');
+            hero.classList.add('is-ezzsteel-2d');
+            return;
+        }
+
+        // Build each industrial scene only on the first explicit selection.
+        if (!models[key]) {
+            try {
+                const model = createSceneModel(key);
+                if (!model) return;
+                const isMobile = window.innerWidth <= 700;
+                const portrait = {
+                    abuqir: { x: 0.33, y: 0.98 },
+                    iicp: { x: 0.34, y: 1.22 }
+                }[key];
+                model.position.set(isMobile ? 0 : (window.innerWidth <= 1024 ? 0.95 : 1.55), 0.02, 0);
+                model.userData.baseScale = isMobile ? 1 : (window.innerWidth <= 1024 ? 0.88 : 1);
+                model.userData.mobilePortraitScale = portrait;
+                applySceneScale(model);
+                addBlueprintEdges(model);
+                scene.add(model);
+                models[key] = model;
+            } catch (error) {
+                hero.classList.add('hero-scene-fallback');
+                console.warn('[Hero scenes] Scene model failed:', error);
+                activeKey = 'ezzsteel';
+                updateSceneLabels('ezzsteel');
+                hero.classList.add('is-ezzsteel-2d');
+                return;
+            }
+        }
+
+        Object.keys(models).forEach(function (name) { models[name].visible = name === key; });
         activeModel = models[key];
         applySceneScale(activeModel, immediate ? 1 : 0.92);
         transitionStarted = immediate ? 0 : performance.now();
-        if (renderer && scene && camera) renderer.render(scene, camera);
+        resize();
+        if (reducedMotion) renderer.render(scene, camera);
+        else startLoop();
     }
 
     buttons.forEach(function (button) {
         button.addEventListener('click', function () {
-            selectScene(button.getAttribute('data-scene-select'), false);
+            ensureThreeAndSelect(button.getAttribute('data-scene-select'));
         });
     });
     updateSceneLabels(activeKey);
-
-    if (!window.THREE || !stage) {
-        hero.classList.add('hero-scene-fallback');
-        return;
-    }
-
-    const THREE = window.THREE;
-
+    hero.classList.add('is-ezzsteel-2d');
     function material(color, options) {
         return new THREE.MeshStandardMaterial(Object.assign({
             color: color,
@@ -636,6 +714,8 @@
     }
 
     function initialize() {
+        if (initialized) return Boolean(renderer);
+        if (!THREE || !stage || !canvas) return false;
         try {
             renderer = new THREE.WebGLRenderer({
                 canvas: canvas,
@@ -673,54 +753,42 @@
             grid.material.opacity = 0.13;
             scene.add(grid);
 
-            models.ezzsteel = buildEzzsteel();
-            models.abuqir = buildAbuQir();
-            models.iicp = buildIICP();
-
-            const mobilePortraitScale = {
-                ezzsteel: { x: 0.37, y: 1.05 },
-                abuqir: { x: 0.33, y: 0.98 },
-                iicp: { x: 0.34, y: 1.22 }
-            };
-
-            Object.keys(models).forEach(function (key) {
-                const model = models[key];
-                const isMobile = window.innerWidth <= 700;
-                model.position.set(isMobile ? 0 : 1.55, 0.02, 0);
-                model.userData.baseScale = isMobile ? 1 : (window.innerWidth <= 1024 ? 0.88 : 1);
-                model.userData.mobilePortraitScale = mobilePortraitScale[key];
-                applySceneScale(model);
-                addBlueprintEdges(model);
-                model.visible = false;
-                scene.add(model);
-            });
-
+            initialized = true;
             hero.classList.add('hero-scene-ready');
-            selectScene(activeKey, true);
             resize();
-            if (!reducedMotion) startLoop();
-            else renderer.render(scene, camera);
 
             if ('ResizeObserver' in window) {
-                const observer = new ResizeObserver(resize);
-                observer.observe(stage);
+                resizeObserver = new ResizeObserver(resize);
+                resizeObserver.observe(stage);
             } else {
                 window.addEventListener('resize', resize, { passive: true });
             }
 
             const visibilityObserver = new IntersectionObserver(function (entries) {
                 inView = !!(entries[0] && entries[0].isIntersecting);
-                if (inView && !reducedMotion) startLoop();
+                if (inView && !reducedMotion && activeModel) startLoop();
+                else if (!inView) stopLoop();
             }, { rootMargin: '120px' });
             visibilityObserver.observe(hero);
 
             canvas.addEventListener('webglcontextlost', function (event) {
                 event.preventDefault();
+                stopLoop();
+                activeModel = null;
                 hero.classList.add('hero-scene-fallback');
+                activeKey = 'ezzsteel';
+                updateSceneLabels('ezzsteel');
+                hero.classList.add('is-ezzsteel-2d');
             }, false);
+            return true;
         } catch (error) {
+            stopLoop();
+            if (renderer) renderer.dispose();
+            renderer = null;
+            initialized = false;
             hero.classList.add('hero-scene-fallback');
             if (window.console && console.warn) console.warn('[Hero scenes] WebGL initialization failed:', error);
+            return false;
         }
     }
 
@@ -742,7 +810,7 @@
             if (model === activeModel && !transitionStarted) applySceneScale(model);
             model.position.x = isMobile ? 0 : (window.innerWidth <= 1024 ? 0.95 : 1.55);
         });
-        if (renderer && scene && camera) renderer.render(scene, camera);
+        if (activeModel && renderer && scene && camera) renderer.render(scene, camera);
     }
 
     function setHover(value, x, y) {
@@ -777,10 +845,10 @@
     }, { passive: true });
 
     function startLoop() {
-        if (rafId || reducedMotion || !renderer) return;
+        if (rafId || reducedMotion || !renderer || !activeModel) return;
         const renderFrame = function (now) {
             rafId = 0;
-            if (document.hidden || !inView) return;
+            if (document.hidden || !inView || !activeModel) return;
             const elapsed = (now - clock.start) / 1000;
             const delta = clock.last ? Math.min(0.05, (now - clock.last) / 1000) : 0.016;
             clock.last = now;
@@ -813,8 +881,7 @@
     }
 
     document.addEventListener('visibilitychange', function () {
-        if (!document.hidden && inView && !reducedMotion) startLoop();
+        if (!document.hidden && inView && !reducedMotion && activeModel) startLoop();
     });
 
-    initialize();
 })();

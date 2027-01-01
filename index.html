@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 
 <head>
     <meta charset="UTF-8">
@@ -62,7 +62,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.googletagmanager.com">
 
-    <link rel="stylesheet" href="style.css?v=20270101-furnace-height-10">
+    <link rel="stylesheet" href="style.css?v=20270101-engineering-11">
+<link rel="stylesheet" href="style-portfolio.css?v=20270101-engineering-11">
+<link rel="stylesheet" href="hero-scenes.css?v=20270101-engineering-11">
 
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -120,19 +122,17 @@
                     "Oil & Gas Operations",
                     "Offshore Production",
                     "Petrochemical Processing",
-                    "Process Safety",
                     "Process Safety Management (PSM)",
                     "DCS",
                     "ICSS",
-                    "Fire & Gas Systems",
-                    "Emergency Shutdown Systems",
                     "Subsea Systems",
-                    "Production Optimization",
                     "Excel VBA Automation",
                     "Direct Reduced Iron (DRI) Plant Operations",
-                    "Advanced Process Control",
-                    "Advanced Process Control (APC)",
-                    "Excel VBA Reporting Automation"
+                    "MIDREX Technology",
+                    "ABB System 800xA DCS",
+                    "Emerson DeltaV DCS/ICSS",
+                    "Technip Subsea Control System",
+                    "P&ID and PFD Interpretation"
                 ],
                 "knowsLanguage": [
                     "en",
@@ -180,15 +180,11 @@
                     aria-expanded="false">☰</button>
             </div>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#home" data-i18n="nav.home">Home</a></li>
-                <li><a href="#about" data-i18n="nav.about">About</a></li>
-                <li><a href="#career" data-i18n="nav.career">Career</a></li>
-                <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
-                <li><a href="#education" data-i18n="nav.education">Education</a></li>
-                <li><a href="#certifications" data-i18n="nav.certifications">Certifications</a></li>
-                <li><a href="#cv" data-i18n="nav.cv">CV</a></li>
-                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-            </ul>
+<li><a href="#home" data-i18n="nav.home">Home</a></li><li><a href="#about" data-i18n="nav.about">About</a></li>
+<li><a href="#career" data-i18n="nav.career">Career</a></li><li><a href="#education" data-i18n="nav.education">Education</a></li>
+<li><a href="#certifications" data-i18n="nav.certifications">Certifications</a></li><li><a href="#cv" data-i18n="nav.cv">CV</a></li>
+<li><a href="#skills" data-i18n="nav.skills">Skills</a></li><li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+<li><a href="#contact" data-i18n="nav.contact">Contact</a></li></ul>
         </nav>
     </header>
 
@@ -196,7 +192,20 @@
         <!-- Hero section -->
         <section class="hero hero-engineering" id="home" data-company-hero>
         <!-- Company-specific 3D scenes are rendered into one shared canvas. -->
-        <div class="hero-scene-stage" aria-hidden="true">
+        <p class="sr-only hero-scene-description">The educational diagram shows iron oxide burden descending through the MIDREX shaft furnace, reducing-gas distribution, reduction and cooling zones, and DRI discharge.</p><div class="hero-scene-stage" aria-hidden="true"><noscript>
+<svg class="hero-no-js-furnace" viewBox="0 0 500 1000" role="img" aria-label="MIDREX shaft furnace illustration">
+  <path d="M175 42 H325 V520 Q325 550 348 596 L270 920 H230 L152 596 Q175 550 175 520 Z" fill="#142b43" stroke="#a6bdcd" stroke-width="3"/>
+  <path d="M180 230 H320 V520 H180 Z" fill="#a64b24" fill-opacity=".35"/>
+  <path d="M180 520 H320 V625 H180 Z" fill="#c8a45d" fill-opacity=".22"/>
+  <path d="M180 625 H320 L268 915 H232 Z" fill="#49bfd2" fill-opacity=".18"/>
+  <path d="M190 20 H310 V42 L275 70 H225 L190 42 Z" fill="#142b43" stroke="#c8a45d" stroke-width="3"/>
+  <path d="M160 370 H340" stroke="#ef9a52" stroke-width="12" stroke-linecap="round"/>
+  <path d="M188 370 V350 M220 370 V346 M250 370 V342 M280 370 V346 M312 370 V350" stroke="#ffc17d" stroke-width="5"/>
+  <path d="M250 70 V920" stroke="#d5b66f" stroke-width="4" stroke-dasharray="14 18" opacity=".8"/>
+  <path d="M150 840 H350" stroke="#49bfd2" stroke-width="8" opacity=".9"/>
+  <path d="M250 920 V990" stroke="#d5b66f" stroke-width="9"/>
+</svg>
+</noscript>
             <canvas id="companySceneCanvas"></canvas>
         </div>
         <div class="hero-scene-wash" aria-hidden="true"></div>
@@ -265,7 +274,7 @@
                         <p class="large-text" data-i18n="about.large_text">
                             Hands-on experience in offshore Oil & Gas, petrochemical operations and steel manufacturing.
                         </p>
-                        <div data-about-paragraphs></div>
+                        <div data-about-paragraphs><p>DRI Operations Technician at Ezzsteel, working with MIDREX technology and ABB System 800xA DCS.</p><p>Previous offshore production experience at Abu Qir Petroleum, including DeltaV DCS/ICSS, TechnipFMC subsea controls and Excel VBA reporting automation.</p></div>
                     </div>
                     <div class="about-side reveal">
                         <img src="images/Ahmed-Saied-Hawash_about.webp" alt="Ahmed Saied Hawash at work"
@@ -283,12 +292,9 @@
                     <p class="section-label" data-i18n="career.label">CAREER</p>
                     <h2 data-i18n="career.title">Professional Experience</h2>
                 </div>
-                <div class="timeline" data-career-items></div>
+                <div class="timeline" data-career-items><article class="timeline-item reveal experience-bg" style="--bg-img:url('images/Ahmed-Saied-Hawash_ezz-bg.webp')"><div class="timeline-dot" aria-hidden="true"></div><div class="timeline-content"><div class="timeline-header"><div><div class="timeline-date">Jul 2026 – Present</div><h3>DRI Operations Technician</h3><h4>Ezzsteel</h4></div><img src="images/ezz-logo.webp" alt="Ezzsteel Logo" class="company-logo" loading="lazy" width="160" height="80"></div><p class="experience-summary">Supporting DRI plant operations and monitoring process conditions using ABB System 800xA DCS and MIDREX technology.</p></div></article><article class="timeline-item reveal experience-bg" style="--bg-img:url('images/Ahmed-Saied-Hawash_abuqir-bg.webp')"><div class="timeline-dot" aria-hidden="true"></div><div class="timeline-content"><div class="timeline-header"><div><div class="timeline-date">Oct 2024 – Jun 2026</div><h3>Offshore Production Operator</h3><h4>Abu Qir Petroleum</h4></div><img src="images/abuqir-logo.webp" alt="Abu Qir Petroleum Logo" class="company-logo" loading="lazy" width="160" height="80"></div><p class="experience-summary">Operated offshore production from the Master Platform using Emerson DeltaV DCS/ICSS and TechnipFMC Subsea Control System, including remote operation of 2 unmanned platforms and monitoring of 4 subsea wells. Combined production: 140 MMSCFD of gas and 3,500 BBL/D of oil.</p><details class="experience-fallback-details"><summary>View details</summary><ul><li>Developed Excel VBA reporting automation integrated with a Telegram bot, reducing manual work by approximately 8 hours per week.</li></ul></details></div></article><article class="timeline-item reveal experience-bg" style="--bg-img:url('images/Ahmed-Saied-Hawash_iicp-bg.webp')"><div class="timeline-dot" aria-hidden="true"></div><div class="timeline-content"><div class="timeline-header"><div><div class="timeline-date">Mar 2023 – Sep 2024</div><h3>Field Operator</h3><h4>International Industrial Chemical Park (IICP)</h4></div><img src="images/iicp-logo.webp" alt="IICP Logo" class="company-logo" loading="lazy" width="160" height="80"></div><p class="experience-summary">Operated HLP chlorination for CP production (52%), alongside HCl (32%) and NaOCl (18%) absorption and off-gas treatment systems.</p></div></article></div>
             </div>
         </section>
-
-        <!-- Technical skills section -->
-        
 
         <!-- Education section -->
         <section class="section section-light" id="education">
@@ -297,7 +303,7 @@
                     <p class="section-label" data-i18n="education.label">EDUCATION</p>
                     <h2 data-i18n="education.title">Education & Training</h2>
                 </div>
-                <div class="education-card reveal" data-education></div>
+                <div class="education-card reveal" data-education><div class="education-year">2020</div><div><h3>Advanced Technical Diploma</h3><h4>Petrochemical Technology</h4><p>El-Wardian Advanced Technical Industrial School</p><div class="education-stats"><span>Grade: Excellent</span><span>Overall score: 88.1%</span><span>Ranked 8th among Petrochemical Technology students</span></div></div></div>
             </div>
         </section>
 
@@ -310,7 +316,7 @@
                     <p class="section-subtext" data-i18n="certifications.subtext">Click any certificate preview to
                         enlarge it.</p>
                 </div>
-                <div class="cards-grid" id="certGrid" data-cert-items></div>
+                <div class="cards-grid" id="certGrid" data-cert-items><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/opito-logo.webp" alt="OPITO Approved Logo" loading="lazy" width="100" height="70"></div><div><h3>BOSIET – OPITO 5700</h3><p>OPITO Approved — Arab Academy for Science, Technology &amp; Maritime Transport</p><small>Issued Oct 2025 • Expires Oct 2029</small></div></div><figure class="cert-preview"><img src="images/cert-bosiet.webp" alt="BOSIET + HUET Certificate Preview" loading="lazy"></figure></article><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/nasp-logo.webp" alt="IASP / NASP Logo" loading="lazy" width="100" height="70"></div><div><h3>OSHA 30-Hour General Industry Compliance Course</h3><p>IASP — International Association of Safety Professionals</p><small>Issued Apr 2025 • Code: 648951</small></div></div><figure class="cert-preview"><img src="images/cert-osha.webp" alt="OSHA 30-Hour Certificate Preview" loading="lazy"></figure></article><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/essp-logo.webp" alt="ESSP Logo" loading="lazy" width="100" height="70"></div><div><h3>OSHA General Industry</h3><p>Egyptian Syndicate of Scientific Professions</p><small>Issued Apr 2025 • Code: C4651417</small></div></div><figure class="cert-preview"><img src="images/cert-osha-essp.webp" alt="OSHA General Industry Certificate Preview" loading="lazy"></figure></article><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/abuqir-logo.webp" alt="Abu Qir Petroleum Logo" loading="lazy" width="100" height="70"></div><div><h3>Life Saving Rules</h3><p>Abu Qir Petroleum Company</p><small>Issued Sep 2025 • Code: 7317</small></div></div><figure class="cert-preview"><img src="images/cert-life-saving.webp" alt="Life Saving Rules Certificate Preview" loading="lazy"></figure></article><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/essp-logo.webp" alt="ESSP Logo" loading="lazy" width="100" height="70"></div><div><h3>Petroleum Industry Fundamentals (44 Hours)</h3><p>Egyptian Syndicate of Scientific Professions</p><small>Issued Jul 2024 • Code: C15S346</small></div></div><figure class="cert-preview"><img src="images/cert-petroleum.webp" alt="Petroleum Industry Fundamentals Certificate Preview" loading="lazy"></figure></article><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/gammaltech-logo.webp" alt="Gammal Tech Logo" loading="lazy" width="100" height="70"></div><div><h3>Cybersecurity 101</h3><p>Gammal Tech Academy</p><small>Issued Feb 2026 • Code: GT-2026-000080</small></div></div><figure class="cert-preview"><img src="images/cert-cybersecurity.webp" alt="Cybersecurity 101 Certificate Preview" loading="lazy"></figure></article></div>
             </div>
         </section>
 
@@ -329,18 +335,17 @@
         </section>
 
         <!-- Contact section -->
-        <!-- Technical skills section -->
         <section class="section" id="skills">
             <div class="container">
                 <div class="section-heading reveal">
                     <p class="section-label" data-i18n="skills.label">SKILLS</p>
                     <h2 data-i18n="skills.title">Technical Skills</h2>
                 </div>
-                <div class="skills-grid" data-skills-grid></div>
+                <div class="skills-grid" data-skills-grid><article class="skill-group reveal"><h3>DRI – Iron &amp; Steel Operations</h3><div class="skill-list"><span>ABB System 800xA – DCS</span><span>DCS Control Room Operations</span><span>MIDREX Technology</span></div></article><article class="skill-group reveal"><h3>Offshore – Oil &amp; Gas Operations</h3><div class="skill-list"><span>Emerson DeltaV – DCS / ICSS</span><span>Technip – Subsea Control System (SCS)</span><span>Master Control Station (MCS) &amp; Subsea Control Modules (SCMs)</span><span>Wells &amp; Platforms Operations</span><span>WHCP, HPU &amp; Umbilical Systems</span><span>Chemical Injection Systems</span></div></article><article class="skill-group reveal"><h3>Petrochemical Operations</h3><div class="skill-list"><span>HLP Chlorination</span><span>Chlorinated Paraffins (CPs) Production</span><span>HCl &amp; NaOCl Production</span><span>Process Equipment Operation &amp; Maintenance</span></div></article><article class="skill-group reveal"><h3>Process Safety</h3><div class="skill-list"><span>Process Safety Management (PSM)</span><span>Permit to Work (PTW)</span><span>Lockout/Tagout (LOTO)</span><span>H₂S Monitoring</span></div></article><article class="skill-group reveal"><h3>Engineering Documents</h3><div class="skill-list"><span>P&amp;ID Interpretation</span><span>PFD Interpretation</span><span>Standard Operating Procedures (SOPs)</span></div></article><article class="skill-group reveal"><h3>Automation &amp; Reporting</h3><div class="skill-list"><span>Excel VBA Automation</span><span>Production Reporting</span><span>Telegram Reporting Integration</span></div></article><article class="skill-group reveal"><h3>Languages</h3><div class="skill-list"><span>Arabic — Native or Bilingual</span><span>English — Professional Working Proficiency</span></div></article></div>
             </div>
         </section>
 
-        <section class="section" id="contact">
+        <section class="section section-dark" id="projects"><div class="container"><div class="section-heading reveal"><p class="section-label" data-i18n="projects.label">SELECTED PROJECTS</p><h2 data-i18n="projects.title">Selected Projects</h2><p class="section-subtext" data-i18n="projects.subtext">A small selection of practical automation work and technical visualization.</p></div><div class="projects-grid" data-project-items><article class="project-card reveal"><p class="project-context">Abu Qir Petroleum · Production Reporting</p><h3>Production Reporting Automation</h3><p class="project-description">Developed an Excel VBA reporting workflow integrated with a Telegram bot to reduce repetitive manual production-reporting work.</p><ul class="project-highlights"><li>Excel VBA reporting automation</li><li>Telegram bot integration</li><li>Approximately 8 working hours saved per week</li></ul></article><article class="project-card reveal"><p class="project-context">Independent portfolio visualization</p><h3>MIDREX Shaft Furnace Process Visualizer</h3><p class="project-description">An educational, interactive illustration of the MIDREX shaft furnace showing burden descent, bustle-gas distribution, process zones, cooling-gas flow and DRI discharge.</p><ul class="project-highlights"><li>Animated material and gas paths</li><li>Reduction, transition and cooling zones</li><li>Educational illustration — not CFD, process simulation or an operating P&amp;ID</li></ul><p class="project-note">Built as a portfolio visualization to explain process flow; it does not calculate process conditions or chemical kinetics.</p></article></div></div></section><section class="section" id="contact">
             <div class="container">
                 <div class="section-heading reveal">
                     <p class="section-label" data-i18n="contact.label">CONTACT</p>
@@ -348,9 +353,9 @@
                     <p class="section-subtext" data-i18n="contact.subtext">Feel free to reach out through any of these
                         channels.</p>
                 </div>
-                <div class="contact-grid" data-contact-items></div>
+                <div class="contact-grid" data-contact-items><a href="https://www.linkedin.com/in/ahmedsaiedhawash/" target="_blank" rel="noopener noreferrer" class="contact-card contact-linkedin reveal" aria-label="LinkedIn: Professional profile"><span class="contact-icon" aria-hidden="true">in</span><div><h3>LinkedIn</h3><p>Professional profile</p></div></a><a href="https://github.com/ahmedsaiedhawash" target="_blank" rel="noopener noreferrer" class="contact-card contact-github reveal" aria-label="GitHub: Code &amp; projects"><span class="contact-icon" aria-hidden="true">⌘</span><div><h3>GitHub</h3><p>Code &amp; projects</p></div></a><a href="mailto:ahmedsaiedhawash@gmail.com" class="contact-card contact-email reveal" aria-label="Email: ahmedsaiedhawash@gmail.com"><span class="contact-icon" aria-hidden="true">✉</span><div><h3>Email</h3><p>ahmedsaiedhawash@gmail.com</p></div></a><a href="tel:+201091570288" class="contact-card contact-phone reveal" aria-label="Phone: +20 10 9157 0288"><span class="contact-icon" aria-hidden="true">☎</span><div><h3>Phone</h3><p>+20 10 9157 0288</p></div></a><a href="https://www.facebook.com/AhmedSaiedHawash/" target="_blank" rel="noopener noreferrer" class="contact-card contact-facebook reveal" aria-label="Facebook: Ahmed Saied Hawash"><span class="contact-icon" aria-hidden="true">f</span><div><h3>Facebook</h3><p>Ahmed Saied Hawash</p></div></a></div>
 
-                <form id="contactForm" class="contact-form reveal">
+                <form id="contactForm" class="contact-form reveal" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="038b318e-3834-4447-926f-24cb6c7adf30">
                     <input type="hidden" name="subject" value="New message from your portfolio website">
                     <input type="hidden" name="from_name" value="Ahmed Saied Hawash Portfolio">
@@ -403,6 +408,7 @@
         <div class="container footer-content">
             <p>© <span id="currentYear"></span> <span data-footer-copyright>Ahmed Saied Hawash</span></p>
             <p><a href="sitemap.html" style="text-decoration: underline; color: #cbd5e1;">Sitemap</a></p>
+<p><a href="privacy.html" style="text-decoration: underline; color: #cbd5e1;">Privacy</a></p>
             <p data-footer-tagline>DRI Operations Technician at Ezzsteel</p>
         </div>
     </footer>
@@ -421,18 +427,17 @@
     <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
     <!-- Certificate preview lightbox -->
-    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Certificate preview">
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" tabindex="-1"><h2 class="sr-only" id="lightboxTitle">Certificate preview</h2>
         <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">✕</button>
         <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous certificate">‹</button>
         <img src="" alt="" id="lightboxImage">
         <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next certificate">›</button>
-        <div class="lightbox-counter" id="lightboxCounter"></div>
+        <div class="lightbox-counter" id="lightboxCounter" role="status" aria-live="polite"></div>
     </div>
 
-    <script src="script.js"></script>
-    <script src="renderer.js?v=20270101-name-no-break-2"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-    <script defer src="hero-scenes.js?v=20270101-process-pipes-8"></script>
+    <script src="script.js?v=20270101-engineering-11"></script>
+    <script src="renderer.js?v=20270101-engineering-11"></script>
+    <script defer src="hero-scenes.js?v=20270101-engineering-11"></script>
 </body>
 
 </html>

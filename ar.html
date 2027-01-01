@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="no-js">
 
 <head>
     <meta charset="UTF-8">
@@ -65,7 +65,9 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=20270101-furnace-height-10">
+    <link rel="stylesheet" href="style.css?v=20270101-engineering-11">
+<link rel="stylesheet" href="style-portfolio.css?v=20270101-engineering-11">
+<link rel="stylesheet" href="hero-scenes.css?v=20270101-engineering-11">
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -121,19 +123,17 @@
                     "Oil & Gas Operations",
                     "Offshore Production",
                     "Petrochemical Processing",
-                    "Process Safety",
                     "Process Safety Management (PSM)",
                     "DCS",
                     "ICSS",
-                    "Fire & Gas Systems",
-                    "Emergency Shutdown Systems",
                     "Subsea Systems",
-                    "Production Optimization",
                     "Excel VBA Automation",
                     "Direct Reduced Iron (DRI) Plant Operations",
-                    "Advanced Process Control",
-                    "Advanced Process Control (APC)",
-                    "Excel VBA Reporting Automation"
+                    "MIDREX Technology",
+                    "ABB System 800xA DCS",
+                    "Emerson DeltaV DCS/ICSS",
+                    "Technip Subsea Control System",
+                    "P&ID and PFD Interpretation"
                 ],
                 "knowsLanguage": [
                     "en",
@@ -180,15 +180,11 @@
                 <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
             </div>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#home" data-i18n="nav.home">الرئيسية</a></li>
-                <li><a href="#about" data-i18n="nav.about">نبذة عني</a></li>
-                <li><a href="#career" data-i18n="nav.career">المسيرة المهنية</a></li>
-                <li><a href="#skills" data-i18n="nav.skills">المهارات التقنية</a></li>
-                <li><a href="#education" data-i18n="nav.education">التعليم</a></li>
-                <li><a href="#certifications" data-i18n="nav.certifications">الشهادات المهنية</a></li>
-                <li><a href="#cv" data-i18n="nav.cv">السيرة الذاتية</a></li>
-                <li><a href="#contact" data-i18n="nav.contact">تواصل معي</a></li>
-            </ul>
+<li><a href="#home" data-i18n="nav.home">الرئيسية</a></li><li><a href="#about" data-i18n="nav.about">نبذة عني</a></li>
+<li><a href="#career" data-i18n="nav.career">المسيرة المهنية</a></li><li><a href="#education" data-i18n="nav.education">التعليم</a></li>
+<li><a href="#certifications" data-i18n="nav.certifications">الشهادات المهنية</a></li><li><a href="#cv" data-i18n="nav.cv">السيرة الذاتية</a></li>
+<li><a href="#skills" data-i18n="nav.skills">المهارات التقنية</a></li><li><a href="#projects" data-i18n="nav.projects">المشروعات</a></li>
+<li><a href="#contact" data-i18n="nav.contact">تواصل معي</a></li></ul>
         </nav>
     </header>
 
@@ -196,7 +192,20 @@
         <!-- Hero section -->
         <section class="hero hero-engineering" id="home" data-company-hero>
         <!-- Company-specific 3D scenes are rendered into one shared canvas. -->
-        <div class="hero-scene-stage" aria-hidden="true">
+        <p class="sr-only hero-scene-description">يعرض الرسم التوضيحي مسار خامات الحديد داخل فرن الاختزال المباشر وتوزيع غاز الاختزال ومناطق الاختزال والانتقال والتبريد وخروج الحديد الإسفنجي.</p><div class="hero-scene-stage" aria-hidden="true"><noscript>
+<svg class="hero-no-js-furnace" viewBox="0 0 500 1000" role="img" aria-label="MIDREX shaft furnace illustration">
+  <path d="M175 42 H325 V520 Q325 550 348 596 L270 920 H230 L152 596 Q175 550 175 520 Z" fill="#142b43" stroke="#a6bdcd" stroke-width="3"/>
+  <path d="M180 230 H320 V520 H180 Z" fill="#a64b24" fill-opacity=".35"/>
+  <path d="M180 520 H320 V625 H180 Z" fill="#c8a45d" fill-opacity=".22"/>
+  <path d="M180 625 H320 L268 915 H232 Z" fill="#49bfd2" fill-opacity=".18"/>
+  <path d="M190 20 H310 V42 L275 70 H225 L190 42 Z" fill="#142b43" stroke="#c8a45d" stroke-width="3"/>
+  <path d="M160 370 H340" stroke="#ef9a52" stroke-width="12" stroke-linecap="round"/>
+  <path d="M188 370 V350 M220 370 V346 M250 370 V342 M280 370 V346 M312 370 V350" stroke="#ffc17d" stroke-width="5"/>
+  <path d="M250 70 V920" stroke="#d5b66f" stroke-width="4" stroke-dasharray="14 18" opacity=".8"/>
+  <path d="M150 840 H350" stroke="#49bfd2" stroke-width="8" opacity=".9"/>
+  <path d="M250 920 V990" stroke="#d5b66f" stroke-width="9"/>
+</svg>
+</noscript>
             <canvas id="companySceneCanvas"></canvas>
         </div>
         <div class="hero-scene-wash" aria-hidden="true"></div>
@@ -265,7 +274,7 @@
                         <p class="large-text" data-i18n="about.large_text">
                             خبرة عملية في تشغيل ومراقبة العمليات ضمن قطاعات Oil & Gas البحرية والبتروكيماويات وتصنيع الصلب.
                         </p>
-                        <div data-about-paragraphs></div>
+                        <div data-about-paragraphs><p>فني تشغيل بمصنع الاختزال المباشر في حديد عز، أعمل باستخدام تقنية MIDREX ونظام ABB System 800xA DCS.</p><p>خبرة سابقة في تشغيل الإنتاج البحري بشركة أبو قير للبترول، باستخدام DeltaV DCS/ICSS ومنظومة TechnipFMC للتحكم تحت سطح البحر، مع تطوير تقارير الإنتاج آلياً باستخدام Excel VBA.</p></div>
                     </div>
                     <div class="about-side reveal">
                         <img src="images/Ahmed-Saied-Hawash_about.webp" alt="أحمد سعيد حواش في العمل"
@@ -283,12 +292,9 @@
                     <p class="section-label" data-i18n="career.label">المسيرة المهنية</p>
                     <h2 data-i18n="career.title">الخبرة العملية</h2>
                 </div>
-                <div class="timeline" data-career-items></div>
+                <div class="timeline" data-career-items><article class="timeline-item reveal experience-bg" style="--bg-img:url('images/Ahmed-Saied-Hawash_ezz-bg.webp')"><div class="timeline-dot" aria-hidden="true"></div><div class="timeline-content"><div class="timeline-header"><div><div class="timeline-date">يوليو 2026 – حتى الآن</div><h3>فني تشغيل – مصنع الاختزال المباشر (DRI)</h3><h4>حديد عز (Ezzsteel)</h4></div><img src="images/ezz-logo.webp" alt="شعار حديد عز" class="company-logo" loading="lazy" width="160" height="80"></div><p class="experience-summary">المشاركة في تشغيل ومتابعة عمليات مصنع الاختزال المباشر ومراقبة ظروف التشغيل باستخدام ABB System 800xA DCS وتقنية MIDREX.</p></div></article><article class="timeline-item reveal experience-bg" style="--bg-img:url('images/Ahmed-Saied-Hawash_abuqir-bg.webp')"><div class="timeline-dot" aria-hidden="true"></div><div class="timeline-content"><div class="timeline-header"><div><div class="timeline-date">أكتوبر 2024 – يونيو 2026</div><h3>مشغل إنتاج بحري</h3><h4>Abu Qir Petroleum</h4></div><img src="images/abuqir-logo.webp" alt="شعار أبو قير للبترول" class="company-logo" loading="lazy" width="160" height="80"></div><p class="experience-summary">تشغيل الإنتاج البحري من المنصة الرئيسية باستخدام Emerson DeltaV DCS/ICSS ومنظومة TechnipFMC للتحكم تحت سطح البحر، مع التشغيل عن بُعد لمنصتين غير مأهولتين ومتابعة 4 آبار تحت سطح البحر. بلغ إجمالي الإنتاج 140 MMSCFD من الغاز و3,500 BBL/D من النفط.</p><details class="experience-fallback-details"><summary>عرض التفاصيل</summary><ul><li>تطوير نظام آلي لتقارير الإنتاج باستخدام Excel VBA وربطه ببوت Telegram، مما وفر نحو 8 ساعات من العمل اليدوي أسبوعياً.</li></ul></details></div></article><article class="timeline-item reveal experience-bg" style="--bg-img:url('images/Ahmed-Saied-Hawash_iicp-bg.webp')"><div class="timeline-dot" aria-hidden="true"></div><div class="timeline-content"><div class="timeline-header"><div><div class="timeline-date">مارس 2023 – سبتمبر 2024</div><h3>مشغل ميداني</h3><h4>International Industrial Chemical Park (IICP)</h4></div><img src="images/iicp-logo.webp" alt="شعار IICP" class="company-logo" loading="lazy" width="160" height="80"></div><p class="experience-summary">تشغيل كلورة البارافين السائل الثقيل (HLP) لإنتاج البارافينات المكلورة (CP) بتركيز 52%، إلى جانب وحدات امتصاص ومعالجة غازات إنتاج HCl (32%) وNaOCl (18%).</p></div></article></div>
             </div>
         </section>
-
-        <!-- Technical skills section -->
-        
 
         <!-- Education section -->
         <section class="section section-light" id="education">
@@ -297,7 +303,7 @@
                     <p class="section-label" data-i18n="education.label">التعليم</p>
                     <h2 data-i18n="education.title">المؤهل العلمي والتدريب</h2>
                 </div>
-                <div class="education-card reveal" data-education></div>
+                <div class="education-card reveal" data-education><div class="education-year">2020</div><div><h3>دبلوم فني متقدم</h3><h4>تكنولوجيا البتروكيماويات (Petrochemical Technology)</h4><p>El-Wardian Advanced Technical Industrial School</p><div class="education-stats"><span>التقدير: ممتاز (Excellent)</span><span>المجموع: 88.1%</span><span>الترتيب: المركز الثامن بين طلاب تخصص Petrochemical Technology</span></div></div></div>
             </div>
         </section>
 
@@ -310,7 +316,7 @@
                     <p class="section-subtext" data-i18n="certifications.subtext">اضغط على أي شهادة لعرضها بحجم أكبر.
                     </p>
                 </div>
-                <div class="cards-grid" id="certGrid" data-cert-items></div>
+                <div class="cards-grid" id="certGrid" data-cert-items><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/opito-logo.webp" alt="شعار OPITO" loading="lazy" width="100" height="70"></div><div><h3>BOSIET – OPITO 5700</h3><p>OPITO Approved — Arab Academy for Science, Technology &amp; Maritime Transport</p><small>تاريخ الإصدار: أكتوبر 2025 • تاريخ الانتهاء: أكتوبر 2029</small></div></div><figure class="cert-preview"><img src="images/cert-bosiet.webp" alt="BOSIET + HUET Certificate Preview" loading="lazy"></figure></article><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/nasp-logo.webp" alt="شعار IASP / NASP" loading="lazy" width="100" height="70"></div><div><h3>OSHA 30-Hour General Industry Compliance Course</h3><p>IASP — International Association of Safety Professionals</p><small>تاريخ الإصدار: أبريل 2025 • رقم الشهادة: 648951</small></div></div><figure class="cert-preview"><img src="images/cert-osha.webp" alt="OSHA 30-Hour Certificate Preview" loading="lazy"></figure></article><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/essp-logo.webp" alt="شعار ESSP" loading="lazy" width="100" height="70"></div><div><h3>OSHA General Industry</h3><p>Egyptian Syndicate of Scientific Professions</p><small>تاريخ الإصدار: أبريل 2025 • رقم الشهادة: C4651417</small></div></div><figure class="cert-preview"><img src="images/cert-osha-essp.webp" alt="OSHA General Industry Certificate Preview" loading="lazy"></figure></article><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/abuqir-logo.webp" alt="شعار Abu Qir Petroleum" loading="lazy" width="100" height="70"></div><div><h3>Life Saving Rules</h3><p>Abu Qir Petroleum Company</p><small>تاريخ الإصدار: سبتمبر 2025 • رقم الشهادة: 7317</small></div></div><figure class="cert-preview"><img src="images/cert-life-saving.webp" alt="Life Saving Rules Certificate Preview" loading="lazy"></figure></article><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/essp-logo.webp" alt="شعار ESSP" loading="lazy" width="100" height="70"></div><div><h3>Petroleum Industry Fundamentals (44 Hours)</h3><p>Egyptian Syndicate of Scientific Professions</p><small>تاريخ الإصدار: يوليو 2024 • رقم الشهادة: C15S346</small></div></div><figure class="cert-preview"><img src="images/cert-petroleum.webp" alt="Petroleum Industry Fundamentals Certificate Preview" loading="lazy"></figure></article><article class="cert-card reveal"><div class="cert-head"><div class="cert-icon"><img src="images/gammaltech-logo.webp" alt="شعار Gammal Tech" loading="lazy" width="100" height="70"></div><div><h3>Cybersecurity 101</h3><p>Gammal Tech Academy</p><small>تاريخ الإصدار: فبراير 2026 • رقم الشهادة: GT-2026-000080</small></div></div><figure class="cert-preview"><img src="images/cert-cybersecurity.webp" alt="Cybersecurity 101 Certificate Preview" loading="lazy"></figure></article></div>
             </div>
         </section>
 
@@ -329,18 +335,17 @@
         </section>
 
         <!-- Contact section -->
-        <!-- Technical skills section -->
         <section class="section" id="skills">
             <div class="container">
                 <div class="section-heading reveal">
                     <p class="section-label" data-i18n="skills.label">المهارات</p>
                     <h2 data-i18n="skills.title">المهارات التقنية</h2>
                 </div>
-                <div class="skills-grid" data-skills-grid></div>
+                <div class="skills-grid" data-skills-grid><article class="skill-group reveal"><h3>عمليات الاختزال المباشر والحديد والصلب</h3><div class="skill-list"><span>ABB System 800xA – نظام التحكم الموزع (DCS)</span><span>تشغيل ومراقبة العمليات من غرفة التحكم</span><span>تقنية MIDREX للاختزال المباشر</span></div></article><article class="skill-group reveal"><h3>عمليات النفط والغاز البحرية</h3><div class="skill-list"><span>Emerson DeltaV – DCS / ICSS</span><span>Technip – منظومة التحكم تحت سطح البحر (SCS)</span><span>محطة التحكم الرئيسية (MCS) ووحدات التحكم تحت سطح البحر (SCMs)</span><span>تشغيل الآبار والمنصات البحرية</span><span>أنظمة WHCP وHPU والحزم البحرية (Umbilicals)</span><span>أنظمة حقن المواد الكيميائية</span></div></article><article class="skill-group reveal"><h3>عمليات البتروكيماويات</h3><div class="skill-list"><span>كلورة البارافين السائل الثقيل (HLP)</span><span>إنتاج البارافينات المكلورة (CPs)</span><span>إنتاج حمض الهيدروكلوريك (HCl) وهيبوكلوريت الصوديوم (NaOCl)</span><span>تشغيل وصيانة معدات العمليات</span></div></article><article class="skill-group reveal"><h3>سلامة العمليات</h3><div class="skill-list"><span>إدارة سلامة العمليات (PSM)</span><span>تصاريح العمل (PTW)</span><span>العزل ووضع البطاقات التحذيرية (LOTO)</span><span>مراقبة غاز كبريتيد الهيدروجين (H₂S)</span></div></article><article class="skill-group reveal"><h3>المستندات والرسومات الهندسية</h3><div class="skill-list"><span>قراءة وتفسير مخططات الأنابيب والأجهزة (P&amp;ID)</span><span>قراءة وتفسير مخططات تدفق العمليات (PFD)</span><span>إجراءات التشغيل القياسية (SOPs)</span></div></article><article class="skill-group reveal"><h3>الأتمتة وإعداد التقارير</h3><div class="skill-list"><span>أتمتة التقارير باستخدام Excel VBA</span><span>إعداد تقارير الإنتاج</span><span>ربط التقارير ببوت Telegram</span></div></article><article class="skill-group reveal"><h3>اللغات</h3><div class="skill-list"><span>العربية – اللغة الأم</span><span>الإنجليزية – مستوى مهني</span></div></article></div>
             </div>
         </section>
 
-        <section class="section" id="contact">
+        <section class="section section-dark" id="projects"><div class="container"><div class="section-heading reveal"><p class="section-label" data-i18n="projects.label">مشروعات مختارة</p><h2 data-i18n="projects.title">مشروعات مختارة</h2><p class="section-subtext" data-i18n="projects.subtext">نماذج مختارة من أعمال أتمتة التقارير والتصورات الفنية.</p></div><div class="projects-grid" data-project-items><article class="project-card reveal"><p class="project-context">Abu Qir Petroleum · تقارير الإنتاج</p><h3>أتمتة تقارير الإنتاج</h3><p class="project-description">تطوير سير عمل لإعداد تقارير الإنتاج باستخدام Excel VBA وربطه ببوت Telegram لتقليل الأعمال اليدوية المتكررة.</p><ul class="project-highlights"><li>أتمتة التقارير باستخدام Excel VBA</li><li>الربط مع بوت Telegram</li><li>توفير نحو 8 ساعات عمل أسبوعياً</li></ul></article><article class="project-card reveal"><p class="project-context">تصور فني مستقل ضمن البورتفوليو</p><h3>تصور تفاعلي لفرن MIDREX</h3><p class="project-description">رسم توضيحي تعليمي وتفاعلي لفرن الاختزال المباشر، يعرض حركة خامات الحديد وتوزيع غاز الاختزال ومناطق العملية وتدفق غاز التبريد وخروج الحديد الإسفنجي.</p><ul class="project-highlights"><li>محاكاة بصرية لحركة الخامات والغازات</li><li>مناطق الاختزال والانتقال والتبريد</li><li>رسم تعليمي وليس CFD أو محاكاة تشغيلية أو P&amp;ID معتمداً</li></ul><p class="project-note">أُعدّ كتصور فني لشرح مسار العملية، ولا يحسب ظروف التشغيل أو الحركية الكيميائية.</p></article></div></div></section><section class="section" id="contact">
             <div class="container">
                 <div class="section-heading reveal">
                     <p class="section-label" data-i18n="contact.label">تواصل معي</p>
@@ -348,9 +353,9 @@
                     <p class="section-subtext" data-i18n="contact.subtext">يمكنك التواصل معي عبر أي من القنوات التالية.
                     </p>
                 </div>
-                <div class="contact-grid" data-contact-items></div>
+                <div class="contact-grid" data-contact-items><a href="https://www.linkedin.com/in/ahmedsaiedhawash/" target="_blank" rel="noopener noreferrer" class="contact-card contact-linkedin reveal" aria-label="LinkedIn: الملف المهني"><span class="contact-icon" aria-hidden="true">in</span><div><h3>LinkedIn</h3><p>الملف المهني</p></div></a><a href="https://github.com/ahmedsaiedhawash" target="_blank" rel="noopener noreferrer" class="contact-card contact-github reveal" aria-label="GitHub: الأكواد والمشروعات"><span class="contact-icon" aria-hidden="true">⌘</span><div><h3>GitHub</h3><p>الأكواد والمشروعات</p></div></a><a href="mailto:ahmedsaiedhawash@gmail.com" class="contact-card contact-email reveal" aria-label="Email: ahmedsaiedhawash@gmail.com"><span class="contact-icon" aria-hidden="true">✉</span><div><h3>Email</h3><p>ahmedsaiedhawash@gmail.com</p></div></a><a href="tel:+201091570288" class="contact-card contact-phone reveal" aria-label="Phone: +20 10 9157 0288"><span class="contact-icon" aria-hidden="true">☎</span><div><h3>Phone</h3><p>+20 10 9157 0288</p></div></a><a href="https://www.facebook.com/AhmedSaiedHawash/" target="_blank" rel="noopener noreferrer" class="contact-card contact-facebook reveal" aria-label="Facebook: Ahmed Saied Hawash"><span class="contact-icon" aria-hidden="true">f</span><div><h3>Facebook</h3><p>Ahmed Saied Hawash</p></div></a></div>
 
-                <form id="contactForm" class="contact-form reveal">
+                <form id="contactForm" class="contact-form reveal" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="038b318e-3834-4447-926f-24cb6c7adf30">
                     <input type="hidden" name="subject" value="رسالة جديدة من موقعك الشخصي">
                     <input type="hidden" name="from_name" value="موقع أحمد سعيد حواش">
@@ -403,6 +408,7 @@
         <div class="container footer-content">
             <p>© <span id="currentYear"></span> <span data-footer-copyright>أحمد سعيد حواش</span></p>
             <p><a href="sitemap.html" style="text-decoration: underline; color: #cbd5e1;">خريطة الموقع</a></p>
+            <p><a href="privacy-ar.html" style="text-decoration: underline; color: #cbd5e1;">سياسة الخصوصية</a></p>
             <p data-footer-tagline>فني تشغيل – مصنع الاختزال المباشر (DRI) • حديد عز</p>
         </div>
     </footer>
@@ -421,18 +427,17 @@
     <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">↑</button>
 
     <!-- Certificate preview lightbox -->
-    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="معاينة الشهادة">
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" tabindex="-1"><h2 class="sr-only" id="lightboxTitle">معاينة الشهادة</h2>
         <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">✕</button>
         <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="السابق">‹</button>
         <img src="" alt="" id="lightboxImage">
         <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="التالي">›</button>
-        <div class="lightbox-counter" id="lightboxCounter"></div>
+        <div class="lightbox-counter" id="lightboxCounter" role="status" aria-live="polite"></div>
     </div>
 
-    <script src="script.js"></script>
-    <script src="renderer.js?v=20270101-name-no-break-2"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-    <script defer src="hero-scenes.js?v=20270101-process-pipes-8"></script>
+    <script src="script.js?v=20270101-engineering-11"></script>
+    <script src="renderer.js?v=20270101-engineering-11"></script>
+    <script defer src="hero-scenes.js?v=20270101-engineering-11"></script>
 </body>
 
 </html>

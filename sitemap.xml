@@ -6,7 +6,7 @@
     <!-- English page and associated images -->
     <url>
         <loc>https://ahmedsaiedhawash.github.io/</loc>
-        <lastmod>2026-11-06</lastmod>
+        <lastmod>2027-01-01</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://ahmedsaiedhawash.github.io/" />
         <xhtml:link rel="alternate" hreflang="ar" href="https://ahmedsaiedhawash.github.io/ar.html" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmedsaiedhawash.github.io/" />
@@ -25,6 +25,9 @@
             <image:title>Ahmed Saied Hawash — Portfolio Banner</image:title>
         </image:image>
 
+        <image:image><image:loc>https://ahmedsaiedhawash.github.io/images/cert-cybersecurity.webp</image:loc><image:title>Professional Certificate</image:title></image:image>
+        <image:image><image:loc>https://ahmedsaiedhawash.github.io/images/cert-osha-essp.webp</image:loc><image:title>Professional Certificate</image:title></image:image>
+        <image:image><image:loc>https://ahmedsaiedhawash.github.io/images/cert-petroleum.webp</image:loc><image:title>Professional Certificate</image:title></image:image>
         <!-- Certificate images -->
         <image:image>
             <image:loc>https://ahmedsaiedhawash.github.io/images/cert-bosiet.webp</image:loc>
@@ -43,7 +46,7 @@
     <!-- Arabic page and associated images -->
     <url>
         <loc>https://ahmedsaiedhawash.github.io/ar.html</loc>
-        <lastmod>2026-11-06</lastmod>
+        <lastmod>2027-01-01</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://ahmedsaiedhawash.github.io/" />
         <xhtml:link rel="alternate" hreflang="ar" href="https://ahmedsaiedhawash.github.io/ar.html" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmedsaiedhawash.github.io/" />
@@ -78,4 +81,16 @@
     </url>
 
 
+    <url>
+        <loc>https://ahmedsaiedhawash.github.io/privacy.html</loc>
+        <lastmod>2027-01-01</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://ahmedsaiedhawash.github.io/privacy.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://ahmedsaiedhawash.github.io/privacy-ar.html"/>
+    </url>
+    <url>
+        <loc>https://ahmedsaiedhawash.github.io/privacy-ar.html</loc>
+        <lastmod>2027-01-01</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://ahmedsaiedhawash.github.io/privacy.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://ahmedsaiedhawash.github.io/privacy-ar.html"/>
+    </url>
 </urlset>

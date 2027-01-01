@@ -1,7 +1,7 @@
 {
-    "name": "Ahmed Saied Hawash — Operations Technician, DRI Plant",
+    "name": "Ahmed Saied Hawash — DRI Operations Technician",
     "short_name": "Ahmed Hawash",
-    "description": "Operations Technician at Ezz Steel (EZDK), with 3+ years of experience in offshore Oil & Gas, petrochemical operations, DRI plant operations, DCS/ICSS and process safety.",
+    "description": "DRI Operations Technician at Ezzsteel, with experience in offshore Oil & Gas, petrochemical operations, MIDREX technology and DCS/ICSS.",
     "start_url": "/",
     "scope": "/",
     "display": "standalone",
@@ -11,8 +11,8 @@
         "browser"
     ],
     "orientation": "portrait-primary",
-    "background_color": "#ffffff",
-    "theme_color": "#0b63ce",
+    "background_color": "#0A2342",
+    "theme_color": "#0A2342",
     "lang": "en",
     "dir": "ltr",
     "categories": [
