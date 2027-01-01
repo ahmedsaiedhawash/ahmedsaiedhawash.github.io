@@ -77,8 +77,8 @@ assert.ok(!JSON.stringify(files.manifest).includes("EZDK"), "PWA metadata contai
 assert.ok(!("info" in files.enData.about) && !("info" in files.arData.about), "Deleted About info card data remains");
 assert.equal(files.enData.projects.items.length, 2);
 assert.equal(files.arData.projects.items.length, 2);
-assert.ok(files.en.projects.items[1].note.includes("not calculate process conditions"));
-assert.ok(files.ar.projects.items[1].note.includes("لا يحسب ظروف التشغيل"));
+assert.ok(files.enData.projects.items[1].note.includes("not calculate process conditions"));
+assert.ok(files.arData.projects.items[1].note.includes("لا يحسب ظروف التشغيل"));
 
 const pages = [
   ["index.html", files.index, "en"],
@@ -179,9 +179,9 @@ const counts = {
   cssBytes: files.css.length + files.portfolioCss.length + files.scenesCss.length,
   cssImportant: (files.css + files.portfolioCss + files.scenesCss).match(/!important/g)?.length || 0,
   mainSections: requiredSections.length,
-  experienceEntries: files.en.career.items.length,
-  certificates: files.en.certifications.items.length,
-  projects: files.en.projects.items.length
+  experienceEntries: files.enData.career.items.length,
+  certificates: files.enData.certifications.items.length,
+  projects: files.enData.projects.items.length
 };
 console.log("Portfolio validation passed.");
 console.log(JSON.stringify(counts, null, 2));
