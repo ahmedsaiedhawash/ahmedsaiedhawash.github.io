@@ -952,6 +952,20 @@
 }
 
 /* Shared flat process-scene language: matching MIDREX's SVG engineering aesthetic. */
+.hero .hero-process-graphic {
+    position: absolute;
+    z-index: 2;
+    width: min(48vw, 590px);
+    height: 79.9%;
+    right: 5%;
+    top: 3%;
+    transform: scaleY(.85);
+    transform-origin: center center;
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+}
 .hero .process-scene-2d { opacity: 0; transition: opacity .4s ease; }
 .hero.is-abuqir-2d .process-scene-abuqir,
 .hero.is-iicp-2d .process-scene-iicp { opacity: .96; }
@@ -970,6 +984,6 @@
 @keyframes processFlowTravel { to { stroke-dashoffset: -44; } }
 @keyframes processBubbleRise { 0%,100% { transform: translateY(18px); opacity: .25; } 50% { transform: translateY(-42px); opacity: 1; } }
 @media (max-width:700px) {
- .hero.is-abuqir-2d .process-scene-abuqir, .hero.is-iicp-2d .process-scene-iicp { width:min(86vw,420px); height:96%; right:7%; top:-18%; opacity:.9; }
+ .hero .hero-process-graphic { width:min(86vw,420px); height:96%; right:7%; top:-18%; }
 }
 @media (prefers-reduced-motion:reduce) { .process-scene-2d .process-flow, .process-scene-2d .process-bubbles circle { animation:none!important; } }
