@@ -16,8 +16,6 @@
     const shaftGraphic = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     shaftGraphic.setAttribute('class', 'shaft-furnace-2d');
     shaftGraphic.setAttribute('viewBox', '0 0 500 1000');
-    shaftGraphic.style.height = '79.9%';
-    shaftGraphic.style.top = '10.05%';
     shaftGraphic.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     shaftGraphic.setAttribute('role', 'img');
     shaftGraphic.setAttribute('aria-label', 'Educational MIDREX shaft furnace simulation showing reduction, transition and cooling zones, descending iron oxide pellets, counter-current reducing gas, top gas outlet, cooling gas circulation and DRI discharge');

@@ -2143,10 +2143,10 @@ html[lang="ar"] body,html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Ma
 .nav-links a:hover,.nav-links a.active{color:#E3C987}.nav-links a.active::after{background:var(--primary);height:2px}
 .header-actions{gap:12px}.lang-toggle{color:#F4F6FA;background:rgba(255,255,255,.06);border:1px solid rgba(200,164,93,.42);border-radius:999px;box-shadow:none}
 .lang-toggle:hover{color:#E3C987;background:rgba(200,164,93,.1)}.menu-toggle{color:#F4F6FA;border:1px solid rgba(200,164,93,.35);border-radius:10px;width:42px;height:42px;font-size:1.35rem}
-.hero{min-height:min(790px,calc(100svh - 76px));background:var(--hero-bg);isolation:isolate}
+.hero{min-height:min(700px,calc(100svh - 76px));background:var(--hero-bg);isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,#07182b 0%,#0a2342 55%,#102b49 100%);opacity:1}
 .hero::after{content:"";position:absolute;z-index:-1;width:min(48vw,620px);aspect-ratio:1;right:-13%;top:8%;border:1px solid rgba(200,164,93,.16);border-radius:50%;box-shadow:0 0 0 34px rgba(200,164,93,.025),0 0 0 72px rgba(200,164,93,.02);pointer-events:none}
-.hero-content{grid-template-columns:minmax(0,1.2fr) minmax(280px,.72fr);gap:clamp(42px,7vw,100px);padding:clamp(78px,9vw,124px) 0}
+.hero-content{grid-template-columns:minmax(0,1.2fr) minmax(280px,.72fr);gap:clamp(42px,7vw,100px);padding:clamp(46px,5.5vw,76px) 0}
 .eyebrow{color:#E2C783;font-size:.72rem;letter-spacing:.13em;line-height:1.7}
 .hero h1{color:#fff;font-size:clamp(3.2rem,7vw,6.1rem);line-height:.98;letter-spacing:-.055em;margin-bottom:22px}
 .hero h1 span{color:#D2B16D}.hero h2{color:#F2F4F8;font-size:clamp(1.18rem,2.2vw,1.65rem);line-height:1.45;margin-bottom:18px}
@@ -2753,7 +2753,7 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
     position: absolute;
     z-index: 2;
     width: min(48vw, 590px);
-    height: 94%;
+    height: 79.9%;
     right: 5%;
     top: 3%;
     overflow: visible;
@@ -2804,7 +2804,7 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
         width: min(86vw, 420px);
         height: 96%;
         right: 7%;
-        top: -10%;
+        top: -18%;
         opacity: 0;
     }
     .hero.is-ezzsteel-2d .shaft-furnace-2d { opacity: .9; }
