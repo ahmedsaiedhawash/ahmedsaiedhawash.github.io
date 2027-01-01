@@ -103,14 +103,14 @@
                 </g>
             </g>
             <g class="shaft-gas-contact-particles" aria-label="Reducing gas particles rising to contact descending oxide pellets">
-                <circle class="gas-meet-p1" cx="208" cy="560" r="4.1"/>
-                <circle class="gas-meet-p2" cx="279" cy="560" r="4.1"/>
-                <circle class="gas-meet-p3" cx="235" cy="560" r="4.1"/>
-                <circle class="gas-meet-p4" cx="301" cy="560" r="4.1"/>
-                <circle class="gas-meet-p5" cx="194" cy="560" r="4.1"/>
-                <circle class="gas-meet-p6" cx="265" cy="560" r="4.1"/>
-                <circle class="gas-meet-p7" cx="219" cy="560" r="4.1"/>
-                <circle class="gas-meet-p8" cx="296" cy="560" r="4.1"/>
+                <circle class="gas-meet-p1" cx="208" cy="556" r="4.1"/>
+                <circle class="gas-meet-p2" cx="279" cy="556" r="4.1"/>
+                <circle class="gas-meet-p3" cx="235" cy="556" r="4.1"/>
+                <circle class="gas-meet-p4" cx="301" cy="556" r="4.1"/>
+                <circle class="gas-meet-p5" cx="194" cy="556" r="4.1"/>
+                <circle class="gas-meet-p6" cx="265" cy="556" r="4.1"/>
+                <circle class="gas-meet-p7" cx="219" cy="556" r="4.1"/>
+                <circle class="gas-meet-p8" cx="296" cy="556" r="4.1"/>
             </g>
             <g class="shaft-gas-flow shaft-reducing-gas-particles">
                 <circle cx="188" cy="485" r="4"/><circle cx="255" cy="455" r="3.3"/>
