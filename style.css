@@ -3467,3 +3467,103 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 }
 
 /* Keep the previous tablet/mobile composition unchanged. */
+
+
+/* Deterministic counter-current contact: circular pellets follow a clipped shaft path. */
+.shaft-furnace-2d .shaft-pellet-cluster {
+    --pellet-dx: 0px;
+    transform-box: view-box;
+    animation: shaftPelletGuidedFall 14s linear infinite;
+}
+.shaft-furnace-2d .pellet-p1 { --pellet-dx: 42px; animation-delay: 0s; }
+.shaft-furnace-2d .pellet-p2 { --pellet-dx: -29px; animation-delay: -1.75s; }
+.shaft-furnace-2d .pellet-p3 { --pellet-dx: 15px; animation-delay: -3.5s; }
+.shaft-furnace-2d .pellet-p4 { --pellet-dx: -51px; animation-delay: -5.25s; }
+.shaft-furnace-2d .pellet-p5 { --pellet-dx: 56px; animation-delay: -7s; }
+.shaft-furnace-2d .pellet-p6 { --pellet-dx: -15px; animation-delay: -8.75s; }
+.shaft-furnace-2d .pellet-p7 { --pellet-dx: 31px; animation-delay: -10.5s; }
+.shaft-furnace-2d .pellet-p8 { --pellet-dx: -46px; animation-delay: -12.25s; }
+.shaft-furnace-2d .shaft-pellet {
+    fill: #b84f38;
+    stroke: #f4b18a;
+    stroke-width: 1.4;
+    filter: drop-shadow(0 0 5px rgba(231, 92, 54, .58));
+    animation: shaftPelletReduction 14s linear infinite;
+    animation-delay: inherit;
+}
+.shaft-furnace-2d .shaft-pellet-grain {
+    fill: #713d32;
+    stroke: rgba(255, 210, 184, .72);
+    stroke-width: .65;
+    pointer-events: none;
+    animation: shaftPelletGrainReduction 14s linear infinite;
+    animation-delay: inherit;
+}
+.shaft-furnace-2d .shaft-contact-flash {
+    fill: none;
+    stroke: #a8f4f4;
+    stroke-width: 2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: shaftContactPulse 14s linear infinite;
+    animation-delay: inherit;
+}
+.shaft-furnace-2d .shaft-gas-contact-particles circle {
+    --pellet-dx: 0px;
+    fill: #ffd09a;
+    stroke: #fff0d7;
+    stroke-width: 1;
+    filter: drop-shadow(0 0 7px rgba(255, 173, 93, .98));
+    animation: shaftGasMeetPellet 14s linear infinite;
+}
+.shaft-furnace-2d .gas-meet-p1 { --pellet-dx: 42px; animation-delay: 0s; }
+.shaft-furnace-2d .gas-meet-p2 { --pellet-dx: -29px; animation-delay: -1.75s; }
+.shaft-furnace-2d .gas-meet-p3 { --pellet-dx: 15px; animation-delay: -3.5s; }
+.shaft-furnace-2d .gas-meet-p4 { --pellet-dx: -51px; animation-delay: -5.25s; }
+.shaft-furnace-2d .gas-meet-p5 { --pellet-dx: 56px; animation-delay: -7s; }
+.shaft-furnace-2d .gas-meet-p6 { --pellet-dx: -15px; animation-delay: -8.75s; }
+.shaft-furnace-2d .gas-meet-p7 { --pellet-dx: 31px; animation-delay: -10.5s; }
+.shaft-furnace-2d .gas-meet-p8 { --pellet-dx: -46px; animation-delay: -12.25s; }
+
+@keyframes shaftPelletGuidedFall {
+    0% { transform: translate(0, 0); opacity: 0; }
+    7% { opacity: 1; }
+    50% { transform: translate(calc(var(--pellet-dx) * .5), 340px); opacity: 1; }
+    92% { transform: translate(var(--pellet-dx), 680px); opacity: 1; }
+    100% { transform: translate(var(--pellet-dx), 680px); opacity: 0; }
+}
+@keyframes shaftPelletReduction {
+    0%, 43% { fill: #b84f38; stroke: #f4b18a; }
+    48% { fill: #78858b; stroke: #c6d0d4; }
+    56% { fill: #b7a092; stroke: #e0d1c4; }
+    65%, 100% { fill: #f1f5f5; stroke: #ffffff; }
+}
+@keyframes shaftPelletGrainReduction {
+    0%, 43% { fill: #713d32; }
+    48% { fill: #4e5d65; }
+    56% { fill: #78675b; }
+    65%, 100% { fill: #b7c2c5; }
+}
+@keyframes shaftContactPulse {
+    0%, 47% { opacity: 0; transform: scale(.65); }
+    49% { opacity: .95; transform: scale(1.08); }
+    54% { opacity: 0; transform: scale(1.5); }
+    100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes shaftGasMeetPellet {
+    0% { transform: translate(0, 0); opacity: 0; }
+    8% { opacity: .98; }
+    50% { transform: translate(calc(var(--pellet-dx) * .5), -120px); opacity: 1; }
+    92% { transform: translate(var(--pellet-dx), -240px); opacity: .75; }
+    100% { transform: translate(var(--pellet-dx), -240px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .shaft-furnace-2d .shaft-pellet-cluster,
+    .shaft-furnace-2d .shaft-pellet,
+    .shaft-furnace-2d .shaft-pellet-grain,
+    .shaft-furnace-2d .shaft-contact-flash,
+    .shaft-furnace-2d .shaft-gas-contact-particles circle {
+        animation: none !important;
+    }
+}
