@@ -34,6 +34,8 @@
             </linearGradient>
             <clipPath id="shaftInterior">
                 <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z"/>
+                <path d="M190 10 H310 V34 L276 62 H224 L190 34 Z"/>
+                <path d="M230 938 H270 V1000 H230 Z"/>
             </clipPath>
             <filter id="shaftBlur"><feGaussianBlur stdDeviation="12"/></filter>
             <marker id="shaftArrowOre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -50,7 +52,7 @@
             </marker>
         </defs>
         <path class="shaft-halo" d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="#c8a45d" opacity=".12" filter="url(#shaftBlur)"/>
-        <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="url(#shaftHeat)" stroke="#7f9db4" stroke-opacity=".72" stroke-width="2.4"/>
+        <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="url(#shaftHeat)" stroke="none"/>\n        <path d="M166 62 V520 Q166 550 146 596 L230 938 M270 938 L354 596 Q334 550 334 520 V62" fill="none" stroke="#7f9db4" stroke-opacity=".82" stroke-width="2.4"/>
         <g clip-path="url(#shaftInterior)">
             <rect x="135" y="60" width="230" height="880" fill="url(#shaftGlow)"/>
             <g class="shaft-zone-bands">
@@ -60,63 +62,32 @@
                 <rect class="shaft-zone-cooling" x="135" y="626" width="230" height="312"/>
                 <path d="M145 236 H355 M145 518 H355 M145 626 H355" class="shaft-zone-divider"/>
             </g>
-            <g class="shaft-ore-flow" aria-label="Circular iron-oxide pellet clusters descending through the shaft and meeting counter-current reducing gas">
-                <g class="shaft-pellet-cluster pellet-p1">
-                    <circle class="shaft-pellet" cx="208" cy="96" r="10.5"/>
-                    <circle class="shaft-pellet-grain" cx="204" cy="92" r="2.1"/><circle class="shaft-pellet-grain" cx="213" cy="94" r="2.2"/><circle class="shaft-pellet-grain" cx="208" cy="101" r="2"/>
-                    <circle class="shaft-contact-flash" cx="208" cy="96" r="14"/>
-                </g>
-                <g class="shaft-pellet-cluster pellet-p2">
-                    <circle class="shaft-pellet" cx="279" cy="96" r="10.5"/>
-                    <circle class="shaft-pellet-grain" cx="275" cy="92" r="2.1"/><circle class="shaft-pellet-grain" cx="284" cy="94" r="2.2"/><circle class="shaft-pellet-grain" cx="279" cy="101" r="2"/>
-                    <circle class="shaft-contact-flash" cx="279" cy="96" r="14"/>
-                </g>
-                <g class="shaft-pellet-cluster pellet-p3">
-                    <circle class="shaft-pellet" cx="235" cy="108" r="10.5"/>
-                    <circle class="shaft-pellet-grain" cx="231" cy="104" r="2.1"/><circle class="shaft-pellet-grain" cx="240" cy="106" r="2.2"/><circle class="shaft-pellet-grain" cx="235" cy="113" r="2"/>
-                    <circle class="shaft-contact-flash" cx="235" cy="108" r="14"/>
-                </g>
-                <g class="shaft-pellet-cluster pellet-p4">
-                    <circle class="shaft-pellet" cx="301" cy="104" r="10.5"/>
-                    <circle class="shaft-pellet-grain" cx="297" cy="100" r="2.1"/><circle class="shaft-pellet-grain" cx="306" cy="102" r="2.2"/><circle class="shaft-pellet-grain" cx="301" cy="109" r="2"/>
-                    <circle class="shaft-contact-flash" cx="301" cy="104" r="14"/>
-                </g>
-                <g class="shaft-pellet-cluster pellet-p5">
-                    <circle class="shaft-pellet" cx="194" cy="116" r="10.5"/>
-                    <circle class="shaft-pellet-grain" cx="190" cy="112" r="2.1"/><circle class="shaft-pellet-grain" cx="199" cy="114" r="2.2"/><circle class="shaft-pellet-grain" cx="194" cy="121" r="2"/>
-                    <circle class="shaft-contact-flash" cx="194" cy="116" r="14"/>
-                </g>
-                <g class="shaft-pellet-cluster pellet-p6">
-                    <circle class="shaft-pellet" cx="265" cy="100" r="10.5"/>
-                    <circle class="shaft-pellet-grain" cx="261" cy="96" r="2.1"/><circle class="shaft-pellet-grain" cx="270" cy="98" r="2.2"/><circle class="shaft-pellet-grain" cx="265" cy="105" r="2"/>
-                    <circle class="shaft-contact-flash" cx="265" cy="100" r="14"/>
-                </g>
-                <g class="shaft-pellet-cluster pellet-p7">
-                    <circle class="shaft-pellet" cx="219" cy="125" r="10.5"/>
-                    <circle class="shaft-pellet-grain" cx="215" cy="121" r="2.1"/><circle class="shaft-pellet-grain" cx="224" cy="123" r="2.2"/><circle class="shaft-pellet-grain" cx="219" cy="130" r="2"/>
-                    <circle class="shaft-contact-flash" cx="219" cy="125" r="14"/>
-                </g>
-                <g class="shaft-pellet-cluster pellet-p8">
-                    <circle class="shaft-pellet" cx="296" cy="116" r="10.5"/>
-                    <circle class="shaft-pellet-grain" cx="292" cy="112" r="2.1"/><circle class="shaft-pellet-grain" cx="301" cy="114" r="2.2"/><circle class="shaft-pellet-grain" cx="296" cy="121" r="2"/>
-                    <circle class="shaft-contact-flash" cx="296" cy="116" r="14"/>
+            <g class="shaft-material-flow" clip-path="url(#shaftInterior)" aria-label="Uniform iron oxide pellets descend from the feed bin through the shaft and leave as metallic DRI">
+                <g class="shaft-material-pellet material-p1"><circle class="pellet-body" cx="239" cy="22" r="8.5"/><circle class="pellet-highlight" cx="236" cy="19" r="2.1"/><circle class="pellet-grain" cx="243" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p2"><circle class="pellet-body" cx="250" cy="22" r="8.5"/><circle class="pellet-highlight" cx="247" cy="19" r="2.1"/><circle class="pellet-grain" cx="254" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p3"><circle class="pellet-body" cx="261" cy="22" r="8.5"/><circle class="pellet-highlight" cx="258" cy="19" r="2.1"/><circle class="pellet-grain" cx="265" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p4"><circle class="pellet-body" cx="244" cy="22" r="8.5"/><circle class="pellet-highlight" cx="241" cy="19" r="2.1"/><circle class="pellet-grain" cx="248" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p5"><circle class="pellet-body" cx="256" cy="22" r="8.5"/><circle class="pellet-highlight" cx="253" cy="19" r="2.1"/><circle class="pellet-grain" cx="260" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p6"><circle class="pellet-body" cx="239" cy="22" r="8.5"/><circle class="pellet-highlight" cx="236" cy="19" r="2.1"/><circle class="pellet-grain" cx="243" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p7"><circle class="pellet-body" cx="250" cy="22" r="8.5"/><circle class="pellet-highlight" cx="247" cy="19" r="2.1"/><circle class="pellet-grain" cx="254" cy="25" r="1.5"/></g>
+                <g class="shaft-material-pellet material-p8"><circle class="pellet-body" cx="261" cy="22" r="8.5"/><circle class="pellet-highlight" cx="258" cy="19" r="2.1"/><circle class="pellet-grain" cx="265" cy="25" r="1.5"/></g>
+            </g>
+            <g class="shaft-gas-distributor" aria-label="Bustle gas enters a ring distributor and rises through multiple upward-facing nozzles in the reduction zone">
+                <path class="distributor-main" d="M166 370 H334"/>
+                <path class="distributor-nozzle" d="M188 370 V354 M220 370 V348 M250 370 V344 M280 370 V348 M312 370 V354"/>
+                <path class="distributor-cap" d="M181 370 H195 M213 370 H227 M243 370 H257 M273 370 H287 M305 370 H319"/>
+                <g class="shaft-gas-jets">
+                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.2s" repeatCount="indefinite" path="M0 0 H22 V-8 L12 -125 L18 -205"/></circle>
+                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.5s" begin="-1.1s" repeatCount="indefinite" path="M0 0 H54 V-8 L50 -135 L62 -220"/></circle>
+                    <circle cx="166" cy="370" r="3.4"><animateMotion dur="4.8s" begin="-2s" repeatCount="indefinite" path="M0 0 H84 V-8 L84 -150 L78 -230"/></circle>
+                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.4s" begin="-2.7s" repeatCount="indefinite" path="M0 0 H114 V-8 L119 -133 L107 -213"/></circle>
+                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.7s" begin="-0.6s" repeatCount="indefinite" path="M0 0 H146 V-8 L156 -120 L150 -200"/></circle>
                 </g>
             </g>
-            <g class="shaft-gas-contact-particles" aria-label="Reducing gas particles rising to contact descending oxide pellets">
-                <circle class="gas-meet-p1" cx="208" cy="556" r="4.1"/>
-                <circle class="gas-meet-p2" cx="279" cy="556" r="4.1"/>
-                <circle class="gas-meet-p3" cx="235" cy="556" r="4.1"/>
-                <circle class="gas-meet-p4" cx="301" cy="556" r="4.1"/>
-                <circle class="gas-meet-p5" cx="194" cy="556" r="4.1"/>
-                <circle class="gas-meet-p6" cx="265" cy="556" r="4.1"/>
-                <circle class="gas-meet-p7" cx="219" cy="556" r="4.1"/>
-                <circle class="gas-meet-p8" cx="296" cy="556" r="4.1"/>
-            </g>
-            <g class="shaft-gas-flow shaft-reducing-gas-particles">
-                <circle cx="188" cy="485" r="4"/><circle cx="255" cy="455" r="3.3"/>
-                <circle cx="310" cy="420" r="4"/><circle cx="225" cy="385" r="3.2"/>
-                <circle cx="290" cy="345" r="4"/><circle cx="180" cy="305" r="3.2"/>
-                <circle cx="260" cy="270" r="4"/><circle cx="315" cy="245" r="3.2"/>
+            <g class="shaft-cooling-gas-particles">
+                <circle cx="188" cy="866" r="3.8"/><circle cx="255" cy="830" r="3.2"/>
+                <circle cx="310" cy="802" r="3.8"/><circle cx="225" cy="770" r="3.2"/>
+                <circle cx="285" cy="738" r="3.8"/>
             </g>
             <g class="shaft-cooling-gas-particles">
                 <circle cx="188" cy="866" r="3.8"/><circle cx="255" cy="830" r="3.2"/>
@@ -129,8 +100,8 @@
                     <text x="250" y="121" text-anchor="middle">PREHEATING</text>
                 </g>
                 <g class="shaft-zone-tag">
-                    <rect x="178" y="238" width="144" height="29" rx="7"/>
-                    <text x="250" y="257" text-anchor="middle">REDUCTION ZONE</text>
+                    <rect x="178" y="244" width="144" height="29" rx="7"/>
+                    <text x="250" y="263" text-anchor="middle">REDUCTION ZONE</text>
                 </g>
                 <g class="shaft-zone-tag shaft-transition-tag">
                     <rect x="178" y="551" width="144" height="29" rx="7"/>
@@ -144,16 +115,12 @@
         </g>
         <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="none" stroke="#9bb5c8" stroke-opacity=".8" stroke-width="2.2"/>
         <g class="shaft-feed-equipment">
-            <path d="M190 10 H310 V34 L276 77 H224 L190 34 Z" fill="#142b43" fill-opacity=".96" stroke="#c8a45d" stroke-width="2.6"/>
+            <path d="M190 10 H310 V34 L276 62 H224 L190 34 Z" fill="#142b43" fill-opacity=".96" stroke="none"/>\n            <path d="M190 10 H310 V34 L276 62 M224 62 L190 34" fill="none" stroke="#c8a45d" stroke-width="2.6"/>
             <path d="M198 18 H302 M207 31 H293" fill="none" stroke="#8fa9bd" stroke-opacity=".46" stroke-width="1.2"/>
-            <path d="M221 57 L234 72 H266 L279 57" fill="#c8a45d" fill-opacity=".14" stroke="#c8a45d" stroke-opacity=".62" stroke-width="1.2"/>
+            <path d="M221 49 L234 62 H266 L279 49" fill="#c8a45d" fill-opacity=".14" stroke="#c8a45d" stroke-opacity=".62" stroke-width="1.2"/>
             <text class="shaft-bin-label" x="250" y="45" text-anchor="middle">FEED BIN</text>
             <path class="shaft-flow-line shaft-flow-ore" d="M120 33 H190" marker-end="url(#shaftArrowOre)"/>
-            <g class="shaft-feed-pellets">
-                <circle r="4.5" cx="218" cy="18"><animateMotion dur="3.8s" repeatCount="indefinite" path="M0 0 L7 15 L20 40 L30 64"/></circle>
-                <circle r="4" cx="257" cy="14"><animateMotion dur="3.4s" begin="-1.2s" repeatCount="indefinite" path="M0 0 L-1 18 L-4 42 L-7 68"/></circle>
-                <circle r="4.2" cx="283" cy="20"><animateMotion dur="4.1s" begin="-2.1s" repeatCount="indefinite" path="M0 0 L-9 16 L-20 38 L-34 61"/></circle>
-            </g>
+
         </g>
         <g class="shaft-process-flows">
             <g class="shaft-flow-label">
@@ -201,15 +168,11 @@
                 <text x="310" y="956">DRI</text>
                 <text x="310" y="973" class="shaft-label-secondary">DISCHARGE</text>
             </g>
-            <path class="shaft-flow-line shaft-flow-ore" d="M250 970 V991" marker-end="url(#shaftArrowOre)"/>
+            <path class="shaft-flow-line shaft-flow-ore" d="M250 938 V991" marker-end="url(#shaftArrowOre)"/>
             <circle class="shaft-flow-particle shaft-dri-particle" r="3.8">
-                <animateMotion dur="2.2s" repeatCount="indefinite" path="M250 970 V991"/>
+                <animateMotion dur="2.2s" repeatCount="indefinite" path="M250 938 V991"/>
             </circle>
-            <g class="shaft-dri-pellets">
-                <circle r="4.3" cx="239" cy="944"><animateMotion dur="2.6s" repeatCount="indefinite" path="M0 0 L0 38"/></circle>
-                <circle r="3.7" cx="251" cy="947"><animateMotion dur="2.4s" begin="-1s" repeatCount="indefinite" path="M0 0 L0 35"/></circle>
-                <circle r="4" cx="262" cy="944"><animateMotion dur="2.8s" begin="-1.8s" repeatCount="indefinite" path="M0 0 L0 39"/></circle>
-            </g>
+
         </g>
         <path d="M166 62 V520 Q166 550 146 596 M334 62 V520 Q334 550 354 596" fill="none" stroke="#c8a45d" stroke-opacity=".55" stroke-width="1"/>
         <g class="shaft-reaction-key">
@@ -226,7 +189,7 @@
             <text class="shaft-reaction-note" x="382" y="398">O removed by H₂ / CO</text>
         </g>
 
-        <path d="M230 938 V970 H270 V938" fill="none" stroke="#7f9db4" stroke-opacity=".5" stroke-width="2"/>
+        <path d="M230 938 V1000 M270 938 V1000" fill="none" stroke="#7f9db4" stroke-opacity=".5" stroke-width="2"/>
         <g class="shaft-offgas-traces" fill="#b8eef2" opacity=".78">
             <circle cx="205" cy="196" r="2.8"><animateMotion dur="4.8s" repeatCount="indefinite" path="M0 0 L-7 -82"/></circle>
             <circle cx="290" cy="210" r="2.6"><animateMotion dur="4.2s" begin="-1.7s" repeatCount="indefinite" path="M0 0 L8 -92"/></circle>
