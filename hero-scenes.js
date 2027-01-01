@@ -200,6 +200,35 @@
     `;
     stage.insertBefore(shaftGraphic, canvas);
 
+    // IICP and Abu Qir use the same flat SVG process-illustration system as MIDREX.
+    function makeProcessGraphic(key, label, markup) {
+        const graphic = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        graphic.setAttribute('class', 'shaft-furnace-2d process-scene-2d process-scene-' + key);
+        graphic.setAttribute('viewBox', '0 0 500 1000');
+        graphic.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        graphic.setAttribute('role', 'img');
+        graphic.setAttribute('aria-label', label);
+        graphic.innerHTML = markup;
+        stage.insertBefore(graphic, canvas);
+        return graphic;
+    }
+
+    const iicpGraphic = makeProcessGraphic('iicp',
+        'IICP chlorination process illustration: heavy liquid paraffin feed, chlorine gas sparger, liquid reactor, CPs product outlet and collection vessel',
+        `<defs><linearGradient id="iicp-vessel" x2="1"><stop stop-color="#10233a"/><stop offset=".5" stop-color="#28445d"/><stop offset="1" stop-color="#10233a"/></linearGradient><clipPath id="iicp-liquid"><rect x="157" y="260" width="186" height="500" rx="8"/></clipPath></defs>
+        <g class="process-equipment"><rect x="150" y="190" width="200" height="600" rx="35" fill="url(#iicp-vessel)" stroke="#9bb5c8" stroke-width="4"/><ellipse cx="250" cy="195" rx="100" ry="22" fill="#1b354d" stroke="#c8a45d" stroke-width="3"/><ellipse cx="250" cy="785" rx="100" ry="22" fill="#142b43" stroke="#9bb5c8" stroke-width="3"/><rect x="158" y="405" width="184" height="355" fill="#bd8c45" opacity=".28" clip-path="url(#iicp-liquid)"/><path d="M158 405 Q205 392 250 405 T342 405" fill="none" stroke="#e6bc72" stroke-width="3"/><path d="M250 150 V190 M250 790 V840" class="process-pipe"/><path d="M185 625 H315" stroke="#c8a45d" stroke-width="8" stroke-linecap="round"/><path d="M185 625 V650 M215 625 V650 M250 625 V650 M285 625 V650 M315 625 V650" stroke="#e4c17c" stroke-width="5"/></g>
+        <g class="process-label"><rect x="176" y="285" width="148" height="38" rx="7"/><text x="250" y="309" text-anchor="middle">HLP LIQUID</text></g>
+        <g class="process-pipe-group"><path class="process-pipe" d="M35 320 H150"/><path class="process-flow flow-gold" d="M35 320 H150"/><text x="36" y="298">HLP FEED</text><path class="process-pipe" d="M250 70 V190"/><path class="process-flow flow-cyan" d="M250 70 V190"/><text x="270" y="105">CHLORINE GAS</text><path class="process-pipe" d="M350 710 H430 V810"/><path class="process-flow flow-gold" d="M350 710 H430 V810"/><text x="354" y="686">CPs PRODUCT</text><rect x="390" y="810" width="75" height="100" rx="14" fill="#142b43" stroke="#c8a45d" stroke-width="3"/><ellipse cx="427" cy="810" rx="37" ry="10" fill="#203c55" stroke="#c8a45d" stroke-width="2"/><text x="427" y="866" text-anchor="middle">CPs</text></g>
+        <g class="process-bubbles"><circle cx="190" cy="600" r="6"/><circle cx="220" cy="560" r="4"/><circle cx="255" cy="590" r="7"/><circle cx="285" cy="535" r="5"/><circle cx="310" cy="610" r="4"/><circle cx="235" cy="500" r="5"/><circle cx="275" cy="470" r="4"/></g>
+        <g class="process-label"><rect x="12" y="870" width="140" height="45" rx="7"/><text x="82" y="898" text-anchor="middle">CHLORINATION</text></g>`);
+    const abuqirGraphic = makeProcessGraphic('abuqir',
+        'Abu Qir offshore production illustration: master platform, two unmanned platforms, four subsea wells, gathering header, riser and export pipeline',
+        `<path d="M0 420 H500" stroke="#55b8cf" stroke-width="4"/><path d="M0 425 Q65 412 125 425 T250 425 T375 425 T500 425 V1000 H0Z" fill="#17445d" opacity=".42"/><path d="M0 800 H500" stroke="#8299a8" stroke-width="3" stroke-dasharray="10 8"/><g class="process-equipment"><path d="M130 420 L150 230 H350 L370 420" fill="none" stroke="#a9bdca" stroke-width="8"/><rect x="115" y="170" width="270" height="60" rx="8" fill="#17334c" stroke="#c8a45d" stroke-width="3"/><rect x="160" y="105" width="180" height="65" rx="8" fill="#1b3a55" stroke="#9bb5c8" stroke-width="3"/><path d="M190 105 V70 H310 V105 M250 70 V30" fill="none" stroke="#c8a45d" stroke-width="5"/><path d="M145 230 V420 M355 230 V420" stroke="#c8a45d" stroke-width="5"/><text x="250" y="143" text-anchor="middle" fill="#f3e5c4" font-size="16">MASTER PLATFORM</text><rect x="18" y="330" width="72" height="50" rx="5" fill="#17334c" stroke="#c8a45d" stroke-width="3"/><rect x="410" y="330" width="72" height="50" rx="5" fill="#17334c" stroke="#c8a45d" stroke-width="3"/><text x="54" y="360" text-anchor="middle" fill="#f3e5c4" font-size="11">UNMANNED</text><text x="446" y="360" text-anchor="middle" fill="#f3e5c4" font-size="11">UNMANNED</text></g>
+        <g class="process-wells"><g transform="translate(75 0)"><path d="M0 800 V870 M-18 870 H18 M-12 850 H12 M-10 830 H10" stroke="#c8a45d" stroke-width="5" fill="none"/><rect x="-13" y="858" width="26" height="24" fill="#19364f" stroke="#9bb5c8" stroke-width="2"/></g><g transform="translate(185 0)"><path d="M0 800 V870 M-18 870 H18 M-12 850 H12 M-10 830 H10" stroke="#c8a45d" stroke-width="5" fill="none"/><rect x="-13" y="858" width="26" height="24" fill="#19364f" stroke="#9bb5c8" stroke-width="2"/></g><g transform="translate(315 0)"><path d="M0 800 V870 M-18 870 H18 M-12 850 H12 M-10 830 H10" stroke="#c8a45d" stroke-width="5" fill="none"/><rect x="-13" y="858" width="26" height="24" fill="#19364f" stroke="#9bb5c8" stroke-width="2"/></g><g transform="translate(425 0)"><path d="M0 800 V870 M-18 870 H18 M-12 850 H12 M-10 830 H10" stroke="#c8a45d" stroke-width="5" fill="none"/><rect x="-13" y="858" width="26" height="24" fill="#19364f" stroke="#9bb5c8" stroke-width="2"/></g></g>
+        <g class="process-pipe-group"><path class="process-pipe" d="M75 800 V750 H250 V420"/><path class="process-flow flow-cyan" d="M75 800 V750 H250 V420"/><path class="process-pipe" d="M185 800 V770 H250 M315 800 V770 H250 M425 800 V750 H250"/><path class="process-flow flow-cyan" d="M185 800 V770 H250 M315 800 V770 H250 M425 800 V750 H250"/><path class="process-pipe" d="M385 200 H470 V260"/><path class="process-flow flow-gold" d="M385 200 H470 V260"/><text x="385" y="285" fill="#e5d5ad">EXPORT</text><text x="250" y="930" text-anchor="middle" fill="#d7e6ef" font-size="16">4 SUBSEA WELLS · COMMON GATHERING HEADER</text></g>
+        <g class="process-label"><rect x="165" y="455" width="170" height="42" rx="7"/><text x="250" y="482" text-anchor="middle">PRODUCTION RISER</text></g>
+        <g class="process-bubbles"><circle cx="75" cy="810" r="5"/><circle cx="185" cy="815" r="5"/><circle cx="315" cy="810" r="5"/><circle cx="425" cy="815" r="5"/><circle cx="250" cy="700" r="5"/></g>`);
+
     let activeKey = 'ezzsteel';
     let renderer = null;
     let scene = null;
@@ -258,105 +287,22 @@
         return null;
     }
 
-    function ensureThreeAndSelect(key) {
-        if (key === 'ezzsteel') {
-            selectScene(key, false);
-            return;
-        }
-        pendingSceneKey = key;
-        if (THREE) {
-            const next = pendingSceneKey;
-            pendingSceneKey = null;
-            selectScene(next, false);
-            return;
-        }
-        if (threeScriptLoading) return;
-        threeScriptLoading = true;
-        const script = document.createElement('script');
-        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js';
-        script.async = true;
-        script.onload = function () {
-            THREE = window.THREE || null;
-            threeScriptLoading = false;
-            const next = pendingSceneKey;
-            pendingSceneKey = null;
-            if (THREE && next) selectScene(next, false);
-            else if (!THREE && next) {
-                hero.classList.add('hero-scene-fallback');
-                selectScene('ezzsteel', true);
-            }
-        };
-        script.onerror = function () {
-            threeScriptLoading = false;
-            const next = pendingSceneKey;
-            pendingSceneKey = null;
-            if (next) {
-                hero.classList.add('hero-scene-fallback');
-                selectScene('ezzsteel', true);
-            }
-        };
-        document.head.appendChild(script);
-    }
+    function ensureThreeAndSelect(key) { selectScene(key, false); }
 
     function selectScene(key, immediate) {
         if (!sceneInfo[key]) return;
         activeKey = key;
         updateSceneLabels(key);
         hero.classList.toggle('is-ezzsteel-2d', key === 'ezzsteel');
-
-        // Ezzsteel uses the native SVG furnace drawing, so no WebGL work is needed.
-        if (key === 'ezzsteel') {
-            pendingSceneKey = null;
-            stopLoop();
-            Object.keys(models).forEach(function (name) { models[name].visible = false; });
-            activeModel = null;
-            transitionStarted = 0;
-            if (renderer && scene && camera) renderer.render(scene, camera);
-            return;
-        }
-
-        if (!THREE || !stage || !initialize()) {
-            hero.classList.add('hero-scene-fallback');
-            activeKey = 'ezzsteel';
-            updateSceneLabels('ezzsteel');
-            hero.classList.add('is-ezzsteel-2d');
-            return;
-        }
-
-        // Build each industrial scene only on the first explicit selection.
-        if (!models[key]) {
-            try {
-                const model = createSceneModel(key);
-                if (!model) return;
-                const isMobile = window.innerWidth <= 700;
-                const portrait = {
-                    abuqir: { x: 0.33, y: 0.98 },
-                    iicp: { x: 0.34, y: 1.22 }
-                }[key];
-                model.position.set(isMobile ? 0 : (window.innerWidth <= 1024 ? 0.95 : 1.55), 0.02, 0);
-                model.userData.baseScale = isMobile ? 1 : (window.innerWidth <= 1024 ? 0.88 : 1);
-                model.userData.mobilePortraitScale = portrait;
-                applySceneScale(model);
-                addBlueprintEdges(model);
-                scene.add(model);
-                models[key] = model;
-            } catch (error) {
-                hero.classList.add('hero-scene-fallback');
-                console.warn('[Hero scenes] Scene model failed:', error);
-                activeKey = 'ezzsteel';
-                updateSceneLabels('ezzsteel');
-                hero.classList.add('is-ezzsteel-2d');
-                return;
-            }
-        }
-
-        Object.keys(models).forEach(function (name) { models[name].visible = name === key; });
-        activeModel = models[key];
-        applySceneScale(activeModel, immediate ? 1 : 0.92);
-        transitionStarted = immediate ? 0 : performance.now();
-        resize();
-        if (reducedMotion) renderer.render(scene, camera);
-        else startLoop();
+        hero.classList.toggle('is-abuqir-2d', key === 'abuqir');
+        hero.classList.toggle('is-iicp-2d', key === 'iicp');
+        // All three career scenes are native SVG illustrations; no WebGL dependency.
+        pendingSceneKey = null;
+        stopLoop();
+        Object.keys(models).forEach(function (name) { models[name].visible = false; });
+        activeModel = null;
+        transitionStarted = 0;
+        if (renderer && scene && camera) renderer.render(scene, camera);
     }
 
     buttons.forEach(function (button) {
