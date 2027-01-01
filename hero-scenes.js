@@ -203,7 +203,7 @@
     // IICP and Abu Qir use the same flat SVG process-illustration system as MIDREX.
     function makeProcessGraphic(key, label, markup) {
         const graphic = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        graphic.setAttribute('class', 'shaft-furnace-2d process-scene-2d process-scene-' + key);
+        graphic.setAttribute('class', 'hero-process-graphic process-scene-2d process-scene-' + key);
         graphic.setAttribute('viewBox', '0 0 500 1000');
         graphic.setAttribute('preserveAspectRatio', 'xMidYMid meet');
         graphic.setAttribute('role', 'img');
