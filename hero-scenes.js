@@ -52,7 +52,7 @@
             </marker>
         </defs>
         <path class="shaft-halo" d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="#c8a45d" opacity=".12" filter="url(#shaftBlur)"/>
-        <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="url(#shaftHeat)" stroke="#7f9db4" stroke-opacity=".72" stroke-width="2.4"/>
+        <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="url(#shaftHeat)" stroke="none"/>\n        <path d="M166 62 V520 Q166 550 146 596 L230 938 H270 L354 596 Q334 550 334 520 V62" fill="none" stroke="#7f9db4" stroke-opacity=".82" stroke-width="2.4"/>
         <g clip-path="url(#shaftInterior)">
             <rect x="135" y="60" width="230" height="880" fill="url(#shaftGlow)"/>
             <g class="shaft-zone-bands">
@@ -77,11 +77,11 @@
                 <path class="distributor-nozzle" d="M188 370 V354 M220 370 V348 M250 370 V344 M280 370 V348 M312 370 V354"/>
                 <path class="distributor-cap" d="M181 370 H195 M213 370 H227 M243 370 H257 M273 370 H287 M305 370 H319"/>
                 <g class="shaft-gas-jets">
-                    <circle cx="188" cy="365" r="3.1"><animateMotion dur="3.6s" repeatCount="indefinite" path="M0 0 L-10 -105 L-4 -185"/></circle>
-                    <circle cx="220" cy="365" r="3.1"><animateMotion dur="3.2s" begin="-1.1s" repeatCount="indefinite" path="M0 0 L-4 -120 L8 -205"/></circle>
-                    <circle cx="250" cy="365" r="3.4"><animateMotion dur="3.8s" begin="-2s" repeatCount="indefinite" path="M0 0 L0 -135 L-6 -215"/></circle>
-                    <circle cx="280" cy="365" r="3.1"><animateMotion dur="3.3s" begin="-2.7s" repeatCount="indefinite" path="M0 0 L5 -118 L-7 -198"/></circle>
-                    <circle cx="312" cy="365" r="3.1"><animateMotion dur="3.7s" begin="-0.6s" repeatCount="indefinite" path="M0 0 L10 -105 L4 -185"/></circle>
+                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.2s" repeatCount="indefinite" path="M0 0 H22 V-8 L12 -125 L18 -205"/></circle>
+                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.5s" begin="-1.1s" repeatCount="indefinite" path="M0 0 H54 V-8 L50 -135 L62 -220"/></circle>
+                    <circle cx="166" cy="370" r="3.4"><animateMotion dur="4.8s" begin="-2s" repeatCount="indefinite" path="M0 0 H84 V-8 L84 -150 L78 -230"/></circle>
+                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.4s" begin="-2.7s" repeatCount="indefinite" path="M0 0 H114 V-8 L119 -133 L107 -213"/></circle>
+                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.7s" begin="-0.6s" repeatCount="indefinite" path="M0 0 H146 V-8 L156 -120 L150 -200"/></circle>
                 </g>
             </g>
             <g class="shaft-cooling-gas-particles">
@@ -115,7 +115,7 @@
         </g>
         <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="none" stroke="#9bb5c8" stroke-opacity=".8" stroke-width="2.2"/>
         <g class="shaft-feed-equipment">
-            <path d="M190 10 H310 V34 L276 62 H224 L190 34 Z" fill="#142b43" fill-opacity=".96" stroke="#c8a45d" stroke-width="2.6"/>
+            <path d="M190 10 H310 V34 L276 62 M224 62 L190 34 Z" fill="#142b43" fill-opacity=".96" stroke="#c8a45d" stroke-width="2.6"/>
             <path d="M198 18 H302 M207 31 H293" fill="none" stroke="#8fa9bd" stroke-opacity=".46" stroke-width="1.2"/>
             <path d="M221 49 L234 62 H266 L279 49" fill="#c8a45d" fill-opacity=".14" stroke="#c8a45d" stroke-opacity=".62" stroke-width="1.2"/>
             <text class="shaft-bin-label" x="250" y="45" text-anchor="middle">FEED BIN</text>
