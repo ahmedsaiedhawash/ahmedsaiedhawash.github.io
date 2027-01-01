@@ -18,7 +18,7 @@
     shaftGraphic.setAttribute('viewBox', '0 0 500 1000');
     shaftGraphic.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     shaftGraphic.setAttribute('role', 'img');
-    shaftGraphic.setAttribute('aria-label', 'MIDREX shaft furnace process visualization showing iron ore feed, reducing gas and top gas flow, cooling gas inlet and outlet, and DRI discharge');
+    shaftGraphic.setAttribute('aria-label', 'Educational MIDREX shaft furnace simulation showing preheating, reduction, transition and cooling zones, descending iron oxide pellets, counter-current reducing gas, top gas outlet, cooling gas circulation and DRI discharge');
     shaftGraphic.innerHTML = `
         <defs>
             <linearGradient id="shaftHeat" x1="0" y1="0" x2="0" y2="1">
@@ -53,7 +53,13 @@
         <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="url(#shaftHeat)" stroke="#7f9db4" stroke-opacity=".72" stroke-width="2.4"/>
         <g clip-path="url(#shaftInterior)">
             <rect x="135" y="60" width="230" height="880" fill="url(#shaftGlow)"/>
-            <path d="M150 220 H350 M150 430 H350 M150 625 H350" stroke="#c8a45d" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="5 9"/>
+            <g class="shaft-zone-bands">
+                <rect class="shaft-zone-preheat" x="135" y="62" width="230" height="174"/>
+                <rect class="shaft-zone-reduction" x="135" y="236" width="230" height="282"/>
+                <rect class="shaft-zone-transition" x="135" y="518" width="230" height="108"/>
+                <rect class="shaft-zone-cooling" x="135" y="626" width="230" height="312"/>
+                <path d="M145 236 H355 M145 518 H355 M145 626 H355" class="shaft-zone-divider"/>
+            </g>
             <g class="shaft-ore-flow">
                 <circle class="shaft-pellet p1" cx="210" cy="110" r="13"/>
                 <circle class="shaft-pellet p2" cx="282" cy="185" r="11"/>
@@ -64,12 +70,34 @@
                 <circle class="shaft-pellet p7" cx="220" cy="690" r="12"/>
                 <circle class="shaft-pellet p8" cx="292" cy="790" r="10"/>
             </g>
-            <g class="shaft-gas-flow">
-                <circle cx="188" cy="760" r="4"/><circle cx="255" cy="850" r="3"/>
-                <circle cx="310" cy="700" r="4"/><circle cx="225" cy="610" r="3"/>
-                <circle cx="290" cy="520" r="4"/><circle cx="180" cy="420" r="3"/>
-                <circle cx="260" cy="330" r="4"/><circle cx="315" cy="240" r="3"/>
-                <circle cx="205" cy="150" r="4"/>
+            <g class="shaft-gas-flow shaft-reducing-gas-particles">
+                <circle cx="188" cy="485" r="4"/><circle cx="255" cy="455" r="3.3"/>
+                <circle cx="310" cy="420" r="4"/><circle cx="225" cy="385" r="3.2"/>
+                <circle cx="290" cy="345" r="4"/><circle cx="180" cy="305" r="3.2"/>
+                <circle cx="260" cy="270" r="4"/><circle cx="315" cy="245" r="3.2"/>
+            </g>
+            <g class="shaft-cooling-gas-particles">
+                <circle cx="188" cy="866" r="3.8"/><circle cx="255" cy="830" r="3.2"/>
+                <circle cx="310" cy="802" r="3.8"/><circle cx="225" cy="770" r="3.2"/>
+                <circle cx="285" cy="738" r="3.8"/>
+            </g>
+            <g class="shaft-zone-labels">
+                <g class="shaft-zone-tag">
+                    <rect x="178" y="102" width="144" height="29" rx="7"/>
+                    <text x="250" y="121" text-anchor="middle">PREHEATING</text>
+                </g>
+                <g class="shaft-zone-tag">
+                    <rect x="178" y="238" width="144" height="29" rx="7"/>
+                    <text x="250" y="257" text-anchor="middle">REDUCTION ZONE</text>
+                </g>
+                <g class="shaft-zone-tag shaft-transition-tag">
+                    <rect x="178" y="551" width="144" height="29" rx="7"/>
+                    <text x="250" y="570" text-anchor="middle">TRANSITION ZONE</text>
+                </g>
+                <g class="shaft-zone-tag shaft-cooling-tag">
+                    <rect x="178" y="708" width="144" height="29" rx="7"/>
+                    <text x="250" y="727" text-anchor="middle">COOLING ZONE</text>
+                </g>
             </g>
         </g>
         <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="none" stroke="#9bb5c8" stroke-opacity=".8" stroke-width="2.2"/>
@@ -89,7 +117,7 @@
             <g class="shaft-flow-label">
                 <rect x="8" y="314" width="126" height="44" rx="6"/>
                 <text x="18" y="333">REDUCING GAS</text>
-                <text x="18" y="349" class="shaft-label-secondary">BUSTLE INLET</text>
+                <text x="18" y="349" class="shaft-label-secondary">H₂ + CO / BUSTLE</text>
             </g>
             <path class="shaft-flow-line shaft-flow-hot" d="M134 370 H166" marker-end="url(#shaftArrowHot)"/>
             <circle class="shaft-flow-particle shaft-hot-particle" r="4">
@@ -99,7 +127,7 @@
             <g class="shaft-flow-label">
                 <rect x="378" y="82" width="114" height="44" rx="6"/>
                 <text x="388" y="101">TOP GAS</text>
-                <text x="388" y="117" class="shaft-label-secondary">OUTLET</text>
+                <text x="388" y="117" class="shaft-label-secondary">TO SCRUBBER</text>
             </g>
             <path class="shaft-flow-line shaft-flow-top" d="M334 176 H362 V142 H378" marker-end="url(#shaftArrowTop)"/>
             <circle class="shaft-flow-particle shaft-top-particle" r="4">
@@ -135,15 +163,30 @@
             <circle class="shaft-flow-particle shaft-dri-particle" r="3.8">
                 <animateMotion dur="2.2s" repeatCount="indefinite" path="M250 970 V991"/>
             </circle>
+            <g class="shaft-dri-pellets">
+                <circle r="4.3" cx="239" cy="944"><animateMotion dur="2.6s" repeatCount="indefinite" path="M0 0 L0 38"/></circle>
+                <circle r="3.7" cx="251" cy="947"><animateMotion dur="2.4s" begin="-1s" repeatCount="indefinite" path="M0 0 L0 35"/></circle>
+                <circle r="4" cx="262" cy="944"><animateMotion dur="2.8s" begin="-1.8s" repeatCount="indefinite" path="M0 0 L0 39"/></circle>
+            </g>
         </g>
         <path d="M166 62 V520 Q166 550 146 596 M334 62 V520 Q334 550 354 596" fill="none" stroke="#c8a45d" stroke-opacity=".55" stroke-width="1"/>
+        <g class="shaft-reaction-key">
+            <rect x="371" y="260" width="122" height="126" rx="9"/>
+            <text class="shaft-reaction-title" x="382" y="281">REDUCTION PATH</text>
+            <circle cx="384" cy="302" r="4.5" class="shaft-stage-oxide"/>
+            <text x="395" y="306">Fe₂O₃ → Fe₃O₄</text>
+            <circle cx="384" cy="326" r="4.5" class="shaft-stage-magnetite"/>
+            <text x="395" y="330">Fe₃O₄ → FeO</text>
+            <circle cx="384" cy="350" r="4.5" class="shaft-stage-wustite"/>
+            <text x="395" y="354">FeO → Fe</text>
+            <text class="shaft-reaction-note" x="382" y="374">O removed by H₂ / CO</text>
+        </g>
 
         <path d="M230 938 V970 H270 V938" fill="none" stroke="#7f9db4" stroke-opacity=".5" stroke-width="2"/>
-        <g fill="#54d5e4" opacity=".8">
-            <circle class="shaft-gas-dot g1" cx="180" cy="850" r="3"/><circle class="shaft-gas-dot g2" cx="310" cy="780" r="2.5"/>
-            <circle class="shaft-gas-dot g3" cx="230" cy="690" r="3"/><circle class="shaft-gas-dot g4" cx="285" cy="560" r="2.5"/>
-            <circle class="shaft-gas-dot g5" cx="195" cy="440" r="3"/><circle class="shaft-gas-dot g6" cx="300" cy="330" r="2.5"/>
-            <circle class="shaft-gas-dot g7" cx="245" cy="220" r="3"/>
+        <g class="shaft-offgas-traces" fill="#b8eef2" opacity=".78">
+            <circle cx="205" cy="196" r="2.8"><animateMotion dur="4.8s" repeatCount="indefinite" path="M0 0 L-7 -82"/></circle>
+            <circle cx="290" cy="210" r="2.6"><animateMotion dur="4.2s" begin="-1.7s" repeatCount="indefinite" path="M0 0 L8 -92"/></circle>
+            <circle cx="250" cy="176" r="2.4"><animateMotion dur="5.1s" begin="-2.6s" repeatCount="indefinite" path="M0 0 L0 -74"/></circle>
         </g>
     `;
     stage.insertBefore(shaftGraphic, canvas);
