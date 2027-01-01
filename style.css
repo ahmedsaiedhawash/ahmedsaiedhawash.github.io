@@ -2747,6 +2747,74 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 }
 
 
+/* Flat, animated shaft furnace reference style for the Ezzsteel hero. */
+.shaft-furnace-2d {
+    position: absolute;
+    z-index: 2;
+    width: min(48vw, 590px);
+    height: 94%;
+    right: 5%;
+    top: 3%;
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .45s ease;
+}
+.hero.is-ezzsteel-2d .shaft-furnace-2d { opacity: .96; }
+.hero.is-ezzsteel-2d .hero-scene-stage canvas { opacity: 0; }
+.shaft-furnace-2d .shaft-pellet {
+    fill: #b9bfc3;
+    stroke: #e5c58a;
+    stroke-width: 2;
+    filter: drop-shadow(0 0 7px rgba(231, 142, 73, .58));
+    animation: shaftPelletFall 12s linear infinite;
+}
+.shaft-furnace-2d .p2 { animation-delay: -2.1s; }
+.shaft-furnace-2d .p3 { animation-delay: -4.2s; }
+.shaft-furnace-2d .p4 { animation-delay: -6.3s; }
+.shaft-furnace-2d .p5 { animation-delay: -8.4s; }
+.shaft-furnace-2d .p6 { animation-delay: -10.5s; }
+.shaft-furnace-2d .p7 { animation-delay: -1.4s; }
+.shaft-furnace-2d .p8 { animation-delay: -5.6s; }
+.shaft-furnace-2d .shaft-gas-flow circle,
+.shaft-furnace-2d .shaft-gas-dot {
+    fill: #50d5e5;
+    filter: drop-shadow(0 0 6px rgba(80, 213, 229, .85));
+    animation: shaftGasRise 8s linear infinite;
+}
+.shaft-furnace-2d .shaft-gas-flow circle:nth-child(2n),
+.shaft-furnace-2d .g2, .shaft-furnace-2d .g4, .shaft-furnace-2d .g6 {
+    animation-delay: -3.5s;
+}
+@keyframes shaftPelletFall {
+    0% { transform: translateY(-120px); opacity: 0; }
+    10% { opacity: .95; }
+    88% { opacity: .9; }
+    100% { transform: translateY(880px); opacity: 0; }
+}
+@keyframes shaftGasRise {
+    0% { transform: translateY(100px); opacity: 0; }
+    12% { opacity: .8; }
+    88% { opacity: .8; }
+    100% { transform: translateY(-760px); opacity: 0; }
+}
+@media (max-width: 700px) {
+    .shaft-furnace-2d {
+        width: min(86vw, 420px);
+        height: 96%;
+        right: 7%;
+        top: 2%;
+        opacity: 0;
+    }
+    .hero.is-ezzsteel-2d .shaft-furnace-2d { opacity: .9; }
+    .hero.is-ezzsteel-2d .hero-scene-stage canvas { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .shaft-furnace-2d .shaft-pellet,
+    .shaft-furnace-2d .shaft-gas-flow circle,
+    .shaft-furnace-2d .shaft-gas-dot { animation: none; }
+}
+ 
 /* Interactive three-company 3D hero scenes. */
 .hero.hero-engineering {
     position: relative;

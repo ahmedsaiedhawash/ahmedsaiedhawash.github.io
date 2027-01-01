@@ -12,6 +12,67 @@
 
     const sceneInfo = { ezzsteel: true, abuqir: true, iicp: true };
 
+    // Flat front-view MIDREX shaft furnace illustration for the Ezzsteel hero.
+    const shaftGraphic = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    shaftGraphic.setAttribute('class', 'shaft-furnace-2d');
+    shaftGraphic.setAttribute('viewBox', '0 0 500 1000');
+    shaftGraphic.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    shaftGraphic.setAttribute('role', 'img');
+    shaftGraphic.setAttribute('aria-label', 'Animated front-view shaft furnace showing descending iron ore pellets and rising reducing gas');
+    shaftGraphic.innerHTML = `
+        <defs>
+            <linearGradient id="shaftHeat" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10233a" stop-opacity=".72"/>
+                <stop offset="42%" stop-color="#713b2c" stop-opacity=".64"/>
+                <stop offset="76%" stop-color="#a64b24" stop-opacity=".76"/>
+                <stop offset="100%" stop-color="#14263d" stop-opacity=".84"/>
+            </linearGradient>
+            <linearGradient id="shaftGlow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e47737" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#f18a42" stop-opacity=".38"/>
+                <stop offset="100%" stop-color="#e47737" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="shaftInterior">
+                <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z"/>
+            </clipPath>
+            <filter id="shaftBlur"><feGaussianBlur stdDeviation="12"/></filter>
+        </defs>
+        <path class="shaft-halo" d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="#c8a45d" opacity=".12" filter="url(#shaftBlur)"/>
+        <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="url(#shaftHeat)" stroke="#7f9db4" stroke-opacity=".72" stroke-width="2.4"/>
+        <g clip-path="url(#shaftInterior)">
+            <rect x="135" y="60" width="230" height="880" fill="url(#shaftGlow)"/>
+            <path d="M150 220 H350 M150 430 H350 M150 625 H350" stroke="#c8a45d" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="5 9"/>
+            <g class="shaft-ore-flow">
+                <circle class="shaft-pellet p1" cx="210" cy="110" r="13"/>
+                <circle class="shaft-pellet p2" cx="282" cy="185" r="11"/>
+                <circle class="shaft-pellet p3" cx="235" cy="280" r="14"/>
+                <circle class="shaft-pellet p4" cx="300" cy="375" r="12"/>
+                <circle class="shaft-pellet p5" cx="195" cy="480" r="11"/>
+                <circle class="shaft-pellet p6" cx="265" cy="570" r="14"/>
+                <circle class="shaft-pellet p7" cx="220" cy="690" r="12"/>
+                <circle class="shaft-pellet p8" cx="292" cy="790" r="10"/>
+            </g>
+            <g class="shaft-gas-flow">
+                <circle cx="188" cy="760" r="4"/><circle cx="255" cy="850" r="3"/>
+                <circle cx="310" cy="700" r="4"/><circle cx="225" cy="610" r="3"/>
+                <circle cx="290" cy="520" r="4"/><circle cx="180" cy="420" r="3"/>
+                <circle cx="260" cy="330" r="4"/><circle cx="315" cy="240" r="3"/>
+                <circle cx="205" cy="150" r="4"/>
+            </g>
+        </g>
+        <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="none" stroke="#9bb5c8" stroke-opacity=".8" stroke-width="2.2"/>
+        <path d="M166 62 V520 Q166 550 146 596 M334 62 V520 Q334 550 354 596" fill="none" stroke="#c8a45d" stroke-opacity=".55" stroke-width="1"/>
+        <path d="M365 600 H448 M365 600 l14 -9 M365 600 l14 9" fill="none" stroke="#42c7d7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M230 938 V970 H270 V938" fill="none" stroke="#7f9db4" stroke-opacity=".5" stroke-width="2"/>
+        <g fill="#54d5e4" opacity=".8">
+            <circle class="shaft-gas-dot g1" cx="180" cy="850" r="3"/><circle class="shaft-gas-dot g2" cx="310" cy="780" r="2.5"/>
+            <circle class="shaft-gas-dot g3" cx="230" cy="690" r="3"/><circle class="shaft-gas-dot g4" cx="285" cy="560" r="2.5"/>
+            <circle class="shaft-gas-dot g5" cx="195" cy="440" r="3"/><circle class="shaft-gas-dot g6" cx="300" cy="330" r="2.5"/>
+            <circle class="shaft-gas-dot g7" cx="245" cy="220" r="3"/>
+        </g>
+    `;
+    stage.insertBefore(shaftGraphic, canvas);
+
     let activeKey = 'ezzsteel';
     let renderer = null;
     let scene = null;
@@ -57,6 +118,7 @@
         if (!sceneInfo[key]) return;
         activeKey = key;
         updateSceneLabels(key);
+        hero.classList.toggle('is-ezzsteel-2d', key === 'ezzsteel');
         if (!models[key]) return;
 
         Object.keys(models).forEach(function (name) {
