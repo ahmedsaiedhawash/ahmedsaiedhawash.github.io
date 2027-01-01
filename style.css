@@ -3231,6 +3231,20 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
     stroke-dasharray: 7 7;
     animation: shaftProcessFlowDash 1.8s linear infinite;
 }
+/* Solid process pipes replace directional arrows at all furnace inlets and outlets. */
+.shaft-furnace-2d .shaft-process-pipe path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+.shaft-furnace-2d .shaft-pipe-shell { stroke: #9aafbf; stroke-width: 11; }
+.shaft-furnace-2d .shaft-pipe-shadow { stroke: #243e56; stroke-width: 7; }
+.shaft-furnace-2d .shaft-pipe-fluid { stroke-width: 2.4; opacity: .96; }
+.shaft-furnace-2d .shaft-pipe-ore .shaft-pipe-fluid { stroke: #d6b66f; }
+.shaft-furnace-2d .shaft-pipe-hot .shaft-pipe-fluid { stroke: #ef9a52; }
+.shaft-furnace-2d .shaft-pipe-top .shaft-pipe-fluid { stroke: #9de8ed; }
+.shaft-furnace-2d .shaft-pipe-cool .shaft-pipe-fluid { stroke: #49bfd2; }
 .shaft-furnace-2d .shaft-flow-ore { stroke: #c8a45d; }
 .shaft-furnace-2d .shaft-flow-hot { stroke: #ef9a52; }
 .shaft-furnace-2d .shaft-flow-top { stroke: #9de8ed; }
