@@ -2066,7 +2066,8 @@ html[dir="rtl"] .contact-form .btn {
 @media (max-width: 700px) {
  .hero.hero-engineering .hero-buttons{width:min(220px,100%);display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:22px 0 0;direction:ltr}
  .hero.hero-engineering .hero-buttons .btn{min-height:50px;width:100%;padding-inline:12px;margin:0 auto 0 0}
- .hero.hero-engineering .hero-buttons .btn:nth-child(2){width:75%}
+ .hero.hero-engineering .hero-buttons .btn:first-child{width:75%}
+ .hero.hero-engineering .hero-buttons .btn:nth-child(2){width:100%}
  .hero.hero-engineering .hero-links{justify-content:flex-start;align-items:center;gap:10px;margin-top:18px;direction:ltr}
  .hero.hero-engineering .hero-links>span{display:none}
  .hero.hero-engineering .hero-links a{display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid rgba(200,164,93,.48);border-radius:9px;background:rgba(8,27,47,.82);color:#fff;transition:transform .2s ease,border-color .2s ease,background .2s ease}
