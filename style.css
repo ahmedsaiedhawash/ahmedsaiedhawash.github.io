@@ -2803,7 +2803,7 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
         width: min(86vw, 420px);
         height: 96%;
         right: 7%;
-        top: 2%;
+        top: -4%;
         opacity: 0;
     }
     .hero.is-ezzsteel-2d .shaft-furnace-2d { opacity: .9; }
