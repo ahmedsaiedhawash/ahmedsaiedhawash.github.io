@@ -199,14 +199,25 @@
             cylinder(root, 0.19, 0.22, 2.25 + i * 0.15, -2.3 + i * 0.43, 1.2 + i * 0.08, -0.48, darkSteel, 18);
             ring(root, 0.2, 0.025, -2.3 + i * 0.43, 2.34 + i * 0.08, -0.48, gold);
         }
-        // Shaft furnace shell and its structural rings.
-        const shaft = cylinder(root, 0.68, 1.06, 3.35, 0.95, 0.02, 0, steel, 36);
-        shaft.material = material(0x526d86, { metalness: 0.82, roughness: 0.32, side: THREE.DoubleSide, transparent: true, opacity: 0.84 });
-        cylinder(root, 0.54, 0.79, 3.08, 0.95, 0.02, 0, hot, 32);
+        // Cutaway shaft furnace: the open front reveals the moving burden and counter-current gas.
+        const shaftGeometry = new THREE.CylinderGeometry(0.68, 1.06, 3.35, 48, 1, true, 0.95, 4.38);
+        const shaftShell = new THREE.Mesh(shaftGeometry, material(0x526d86, {
+            metalness: 0.82, roughness: 0.32, side: THREE.DoubleSide, transparent: true, opacity: 0.34
+        }));
+        shaftShell.position.set(0.95, 0.02, 0);
+        shaftShell.renderOrder = 2;
+        root.add(shaftShell);
+        const furnaceGlow = cylinder(root, 0.62, 0.91, 3.02, 0.95, 0.02, 0, material(0xef8a42, {
+            transparent: true, opacity: 0.12, emissive: 0x8d310b, emissiveIntensity: 0.5,
+            side: THREE.DoubleSide, depthWrite: false
+        }), 40);
+        furnaceGlow.renderOrder = 1;
         ring(root, 0.83, 0.085, 0.95, -1.12, 0, darkSteel);
         ring(root, 0.75, 0.055, 0.95, 1.62, 0, gold);
         ring(root, 0.72, 0.04, 0.95, 0.8, 0, darkSteel);
         ring(root, 0.88, 0.035, 0.95, -0.12, 0, gold);
+        ring(root, 0.77, 0.025, 0.95, 1.12, 0, cyan);
+        ring(root, 0.91, 0.025, 0.95, -0.58, 0, cyan);
         cylinder(root, 0.47, 0.62, 0.52, 0.95, 1.98, 0, darkSteel, 28);
         cylinder(root, 0.62, 0.62, 0.14, 0.95, 2.31, 0, gold, 28);
         cylinder(root, 0.42, 0.52, 0.45, 0.95, -1.87, 0, darkSteel, 24);
@@ -233,20 +244,72 @@
         const flows = [];
         flows.push(addFlow(root, [[-1.8, 1.15, 1.55], [-1.3, 1.15, 1.2], [-0.2, 1.35, 0.6], [0.72, 1.45, 0.25]], 0x59d7e7, 11, 0.052, 0.12));
         flows.push(addFlow(root, [[0.45, -0.65, 0.2], [-0.2, -0.9, 0.25], [-1.0, -0.75, 0.6], [-1.6, -0.45, 1.2]], 0xc8a45d, 8, 0.045, 0.1));
+        // Pellets descend through visible reduction stages: oxide, wustite, then metallic DRI.
         const pellets = [];
-        const pelletMaterial = material(0xa8b6c3, { metalness: 0.32, roughness: 0.72 });
-        for (let i = 0; i < 13; i++) {
+        const pelletPalette = [0x9b6a58, 0x786d66, 0x515b62, 0xc8a45d];
+        for (let i = 0; i < 36; i++) {
             const angle = i * 2.399;
-            const pellet = new THREE.Mesh(new THREE.IcosahedronGeometry(0.075, 1), pelletMaterial);
-            pellet.position.set(0.95 + Math.cos(angle) * 0.37, -1.05 + (i * 0.27) % 2.35, Math.sin(angle) * 0.37);
+            const radius = 0.18 + (i % 3) * 0.105;
+            const pelletMat = material(pelletPalette[0], { metalness: 0.42, roughness: 0.66 });
+            const pellet = new THREE.Mesh(new THREE.IcosahedronGeometry(0.068 + (i % 3) * 0.008, 1), pelletMat);
+            pellet.position.set(0.95 + Math.cos(angle) * radius, -1.4 + (i * 0.41) % 2.85, Math.sin(angle) * radius);
+            pellet.rotation.set(i * 0.31, i * 0.53, i * 0.19);
             pellet.userData.noBlueprint = true;
             root.add(pellet);
-            pellets.push({ mesh: pellet, phase: i / 13 });
+            pellets.push({ mesh: pellet, material: pelletMat, phase: i / 36, angle: angle, radius: radius });
         }
+
+        // Reducing gas rises against the descending solid burden.
+        const gasParticles = [];
+        const gasMaterial = new THREE.MeshBasicMaterial({ color: 0x54d7e8 });
+        for (let i = 0; i < 24; i++) {
+            const particle = new THREE.Mesh(new THREE.SphereGeometry(0.035 + (i % 3) * 0.009, 8, 8), gasMaterial);
+            particle.userData.noBlueprint = true;
+            root.add(particle);
+            gasParticles.push({ mesh: particle, phase: i / 24, angle: i * 2.17, radius: 0.2 + (i % 4) * 0.075 });
+        }
+
+        // Fine steam particles leave the furnace through the top gas outlet.
+        const steamParticles = [];
+        const steamMaterial = new THREE.MeshBasicMaterial({ color: 0x9de8ed, transparent: true, opacity: 0.48 });
+        for (let i = 0; i < 10; i++) {
+            const particle = new THREE.Mesh(new THREE.SphereGeometry(0.045 + (i % 2) * 0.018, 8, 8), steamMaterial.clone());
+            particle.userData.noBlueprint = true;
+            root.add(particle);
+            steamParticles.push({ mesh: particle, phase: i / 10, angle: i * 2.4 });
+        }
+
         root.userData.update = function (time) {
             flows.forEach(function (update) { update(time); });
             pellets.forEach(function (item) {
-                item.mesh.position.y = 1.25 - ((time * 0.52 + item.phase) % 1) * 2.35;
+                const progress = (time * 0.115 + item.phase) % 1;
+                const y = 1.42 - progress * 2.82;
+                item.mesh.position.y = y;
+                item.mesh.position.x = 0.95 + Math.cos(item.angle + progress * 0.65) * item.radius;
+                item.mesh.position.z = Math.sin(item.angle + progress * 0.65) * item.radius;
+                const stageIndex = y > 0.48 ? 0 : (y > -0.48 ? 1 : (y > -1.02 ? 2 : 3));
+                item.material.color.setHex(pelletPalette[stageIndex]);
+                item.mesh.rotation.x += 0.012;
+                item.mesh.rotation.z += 0.009;
+            });
+            gasParticles.forEach(function (item) {
+                const progress = (item.phase + time * 0.16) % 1;
+                item.mesh.position.set(
+                    0.95 + Math.cos(item.angle + time * 0.22) * item.radius,
+                    -1.42 + progress * 2.78,
+                    Math.sin(item.angle + time * 0.22) * item.radius
+                );
+            });
+            steamParticles.forEach(function (item) {
+                const progress = (item.phase + time * 0.12) % 1;
+                item.mesh.position.set(
+                    0.95 + Math.cos(item.angle) * (0.18 + progress * 0.16),
+                    2.38 + progress * 0.72,
+                    Math.sin(item.angle) * (0.18 + progress * 0.16)
+                );
+                item.mesh.material.opacity = 0.5 * (1 - progress);
+                const scale = 0.65 + progress * 1.4;
+                item.mesh.scale.setScalar(scale);
             });
         };
         return root;
