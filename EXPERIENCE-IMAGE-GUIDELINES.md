@@ -7,7 +7,7 @@ This guide defines the image dimensions for the three career background images. 
 Create three WebP versions for each experience background:
 
 | Experience | Desktop image | Tablet image | Mobile image |
-|---|---|---|
+|---|---|---|---|
 | Ezzsteel / DRI | 2400 × 900 px | 1600 × 1000 px | 1200 × 1200 px |
 | Abu Qir Petroleum / Offshore | 2400 × 900 px | 1600 × 1000 px | 1200 × 1200 px |
 | IICP / Chemical Processing | 2400 × 900 px | 1600 × 1000 px | 1200 × 1200 px |
