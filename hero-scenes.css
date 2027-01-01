@@ -950,3 +950,26 @@
     }
     .shaft-furnace-2d .shaft-gas-jets animateMotion { display: none; }
 }
+
+/* Shared flat process-scene language: matching MIDREX's SVG engineering aesthetic. */
+.hero .process-scene-2d { opacity: 0; transition: opacity .4s ease; }
+.hero.is-abuqir-2d .process-scene-abuqir,
+.hero.is-iicp-2d .process-scene-iicp { opacity: .96; }
+.hero.is-abuqir-2d .hero-scene-stage canvas,
+.hero.is-iicp-2d .hero-scene-stage canvas { opacity: 0; }
+.process-scene-2d .process-equipment { stroke-linejoin: round; }
+.process-scene-2d .process-pipe { fill: none; stroke: #9bb5c8; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.process-scene-2d .process-flow { fill: none; stroke-width: 3.5; stroke-dasharray: 9 13; animation: processFlowTravel 2.8s linear infinite; stroke-linecap: round; }
+.process-scene-2d .flow-cyan { stroke: #50d5e5; filter: drop-shadow(0 0 5px rgba(80,213,229,.7)); }
+.process-scene-2d .flow-gold { stroke: #e4bd70; filter: drop-shadow(0 0 5px rgba(228,189,112,.6)); }
+.process-scene-2d .process-label rect { fill: rgba(8,27,46,.94); stroke: #c8a45d; stroke-width: 1.5; }
+.process-scene-2d .process-label text, .process-scene-2d .process-pipe-group text { fill: #f0dfbd; font: 700 14px Manrope, sans-serif; letter-spacing: .5px; }
+.process-scene-2d .process-bubbles circle { fill: #65d6e5; stroke: #d5faff; stroke-width: 1; filter: drop-shadow(0 0 5px rgba(80,213,229,.8)); animation: processBubbleRise 5s ease-in-out infinite; }
+.process-scene-2d .process-bubbles circle:nth-child(2n) { animation-delay: -2.2s; }
+.process-scene-2d .process-bubbles circle:nth-child(3n) { animation-delay: -3.6s; }
+@keyframes processFlowTravel { to { stroke-dashoffset: -44; } }
+@keyframes processBubbleRise { 0%,100% { transform: translateY(18px); opacity: .25; } 50% { transform: translateY(-42px); opacity: 1; } }
+@media (max-width:700px) {
+ .hero.is-abuqir-2d .process-scene-abuqir, .hero.is-iicp-2d .process-scene-iicp { width:min(86vw,420px); height:96%; right:7%; top:-18%; opacity:.9; }
+}
+@media (prefers-reduced-motion:reduce) { .process-scene-2d .process-flow, .process-scene-2d .process-bubbles circle { animation:none!important; } }
