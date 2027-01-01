@@ -379,7 +379,7 @@
                 powerPreference: 'low-power'
             });
             renderer.setClearColor(0x000000, 0);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 700 ? 1.15 : 1.55));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 700 ? 1.25 : 1.55));
             if (THREE.ACESFilmicToneMapping) {
                 renderer.toneMapping = THREE.ACESFilmicToneMapping;
                 renderer.toneMappingExposure = 1.16;
@@ -388,7 +388,7 @@
 
             scene = new THREE.Scene();
             camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
-            camera.position.set(0.25, 2.05, 11.8);
+            camera.position.set(0.15, 1.72, 9.4);
             camera.lookAt(0, 0.15, 0);
 
             scene.add(new THREE.HemisphereLight(0xb9d8eb, 0x081a2d, 1.9));
@@ -414,8 +414,8 @@
 
             Object.keys(models).forEach(function (key) {
                 const model = models[key];
-                model.position.set(window.innerWidth <= 700 ? 0.05 : 1.55, 0.02, 0);
-                model.userData.baseScale = window.innerWidth <= 700 ? 0.7 : (window.innerWidth <= 1024 ? 0.88 : 1);
+                model.position.set(window.innerWidth <= 700 ? 0 : 1.55, 0.02, 0);
+                model.userData.baseScale = window.innerWidth <= 700 ? 0.84 : (window.innerWidth <= 1024 ? 0.88 : 1);
                 model.scale.setScalar(model.userData.baseScale);
                 addBlueprintEdges(model);
                 model.visible = false;
@@ -456,17 +456,17 @@
         const width = Math.max(1, stage.clientWidth);
         const height = Math.max(1, stage.clientHeight);
         camera.aspect = width / height;
-        camera.fov = window.innerWidth <= 700 ? 45 : 38;
-        camera.position.z = window.innerWidth <= 700 ? 13.2 : (window.innerWidth <= 1024 ? 12.4 : 11.8);
+        camera.fov = window.innerWidth <= 700 ? 42 : 38;
+        camera.position.z = window.innerWidth <= 700 ? 9.4 : (window.innerWidth <= 1024 ? 12.4 : 11.8);
         camera.updateProjectionMatrix();
         renderer.setSize(width, height, false);
 
         Object.keys(models).forEach(function (key) {
             const model = models[key];
-            const scale = window.innerWidth <= 700 ? 0.7 : (window.innerWidth <= 1024 ? 0.88 : 1);
+            const scale = window.innerWidth <= 700 ? 0.84 : (window.innerWidth <= 1024 ? 0.88 : 1);
             model.userData.baseScale = scale;
             if (model === activeModel && !transitionStarted) model.scale.setScalar(scale);
-            model.position.x = window.innerWidth <= 700 ? 0.05 : (window.innerWidth <= 1024 ? 0.95 : 1.55);
+            model.position.x = window.innerWidth <= 700 ? 0 : (window.innerWidth <= 1024 ? 0.95 : 1.55);
         });
         if (renderer && scene && camera) renderer.render(scene, camera);
     }
@@ -530,7 +530,7 @@
             }
 
             if (goldLight) goldLight.intensity += ((hovered ? 1.6 : 0.3) - goldLight.intensity) * Math.min(1, delta * 4);
-            const targetZ = hovered ? 10.75 : (window.innerWidth <= 700 ? 13.2 : (window.innerWidth <= 1024 ? 12.4 : 11.8));
+            const targetZ = hovered ? 10.75 : (window.innerWidth <= 700 ? 9.4 : (window.innerWidth <= 1024 ? 12.4 : 11.8));
             camera.position.z += (targetZ - camera.position.z) * Math.min(1, delta * 3.5);
             camera.lookAt(0.25 + (hovered ? pointerX * 0.12 : 0), 0.15 + (hovered ? pointerY * 0.08 : 0), 0);
             renderer.render(scene, camera);
