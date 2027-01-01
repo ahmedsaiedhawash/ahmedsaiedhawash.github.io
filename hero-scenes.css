@@ -993,3 +993,16 @@
 .hero-scene-control { display: none !important; }
 .hero.is-abuqir-2d .process-scene-abuqir,
 .hero.is-iicp-2d .process-scene-iicp { opacity: 0 !important; visibility: hidden !important; }
+
+
+/* Raise the MIDREX furnace to reclaim the space left by the hidden scene selector. */
+@media (min-width: 701px) {
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        top: -4%;
+    }
+}
+@media (max-width: 700px) {
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        top: -25%;
+    }
+}
