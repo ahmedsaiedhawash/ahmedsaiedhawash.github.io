@@ -7,26 +7,10 @@
     if (!hero || !canvas) return;
 
     const stage = hero.querySelector('.hero-scene-stage');
-    const titleEl = hero.querySelector('[data-scene-title]');
-    const detailEl = hero.querySelector('[data-scene-detail]');
     const buttons = Array.from(hero.querySelectorAll('[data-scene-select]'));
     const spotlight = hero.querySelector('.hero-scene-spotlight');
-    const lang = (document.documentElement.lang || 'en').toLowerCase().startsWith('ar') ? 'ar' : 'en';
 
-    const sceneInfo = {
-        ezzsteel: {
-            title: { en: 'Ezzsteel · DRI Operations', ar: 'حديد عز · عمليات الاختزال المباشر' },
-            detail: { en: 'MIDREX Technology · ABB System 800xA DCS', ar: 'تقنية MIDREX · نظام ABB System 800xA DCS' }
-        },
-        abuqir: {
-            title: { en: 'Abu Qir Petroleum · Offshore Production', ar: 'أبو قير للبترول · تشغيل الإنتاج البحري' },
-            detail: { en: 'Master Platform · DeltaV DCS/ICSS · Subsea Control', ar: 'المنصة الرئيسية · DeltaV DCS/ICSS · التحكم تحت سطح البحر' }
-        },
-        iicp: {
-            title: { en: 'IICP · Chemical Processing', ar: 'IICP · تشغيل المعالجة الكيميائية' },
-            detail: { en: 'HLP Chlorination · Absorption · Off-gas Treatment', ar: 'كلورة HLP · الامتصاص · معالجة الغازات' }
-        }
-    };
+    const sceneInfo = { ezzsteel: true, abuqir: true, iicp: true };
 
     let activeKey = 'ezzsteel';
     let renderer = null;
@@ -45,15 +29,28 @@
     const clock = { start: performance.now(), last: 0 };
 
     function updateSceneLabels(key) {
-        const data = sceneInfo[key] || sceneInfo.ezzsteel;
-        if (titleEl) titleEl.textContent = data.title[lang];
-        if (detailEl) detailEl.textContent = data.detail[lang];
         buttons.forEach(function (button) {
             const selected = button.getAttribute('data-scene-select') === key;
             button.classList.toggle('is-active', selected);
             button.setAttribute('aria-pressed', selected ? 'true' : 'false');
         });
         hero.setAttribute('data-active-scene', key);
+    }
+
+    function applySceneScale(model, multiplier) {
+        const factor = multiplier || 1;
+        const base = model.userData.baseScale || 1;
+        const portrait = window.innerWidth <= 700 ? model.userData.mobilePortraitScale : null;
+
+        if (portrait) {
+            model.scale.set(
+                base * portrait.x * factor,
+                base * portrait.y * factor,
+                base * factor
+            );
+        } else {
+            model.scale.setScalar(base * factor);
+        }
     }
 
     function selectScene(key, immediate) {
@@ -66,8 +63,7 @@
             models[name].visible = name === key;
         });
         activeModel = models[key];
-        const baseScale = activeModel.userData.baseScale || 1;
-        activeModel.scale.setScalar(immediate ? baseScale : baseScale * 0.92);
+        applySceneScale(activeModel, immediate ? 1 : 0.92);
         transitionStarted = immediate ? 0 : performance.now();
         if (renderer && scene && camera) renderer.render(scene, camera);
     }
@@ -412,11 +408,19 @@
             models.abuqir = buildAbuQir();
             models.iicp = buildIICP();
 
+            const mobilePortraitScale = {
+                ezzsteel: { x: 0.37, y: 1.05 },
+                abuqir: { x: 0.33, y: 0.98 },
+                iicp: { x: 0.34, y: 1.22 }
+            };
+
             Object.keys(models).forEach(function (key) {
                 const model = models[key];
-                model.position.set(window.innerWidth <= 700 ? 0 : 1.55, 0.02, 0);
-                model.userData.baseScale = window.innerWidth <= 700 ? 0.84 : (window.innerWidth <= 1024 ? 0.88 : 1);
-                model.scale.setScalar(model.userData.baseScale);
+                const isMobile = window.innerWidth <= 700;
+                model.position.set(isMobile ? 0 : 1.55, 0.02, 0);
+                model.userData.baseScale = isMobile ? 1 : (window.innerWidth <= 1024 ? 0.88 : 1);
+                model.userData.mobilePortraitScale = mobilePortraitScale[key];
+                applySceneScale(model);
                 addBlueprintEdges(model);
                 model.visible = false;
                 scene.add(model);
@@ -455,18 +459,19 @@
         if (!renderer || !camera || !stage) return;
         const width = Math.max(1, stage.clientWidth);
         const height = Math.max(1, stage.clientHeight);
+        const isMobile = window.innerWidth <= 700;
         camera.aspect = width / height;
-        camera.fov = window.innerWidth <= 700 ? 42 : 38;
-        camera.position.z = window.innerWidth <= 700 ? 9.4 : (window.innerWidth <= 1024 ? 12.4 : 11.8);
+        camera.fov = isMobile ? 46 : 38;
+        camera.position.z = isMobile ? 9.4 : (window.innerWidth <= 1024 ? 12.4 : 11.8);
+        camera.lookAt(isMobile ? 0 : 0.25, 0.15, 0);
         camera.updateProjectionMatrix();
         renderer.setSize(width, height, false);
 
         Object.keys(models).forEach(function (key) {
             const model = models[key];
-            const scale = window.innerWidth <= 700 ? 0.84 : (window.innerWidth <= 1024 ? 0.88 : 1);
-            model.userData.baseScale = scale;
-            if (model === activeModel && !transitionStarted) model.scale.setScalar(scale);
-            model.position.x = window.innerWidth <= 700 ? 0 : (window.innerWidth <= 1024 ? 0.95 : 1.55);
+            model.userData.baseScale = isMobile ? 1 : (window.innerWidth <= 1024 ? 0.88 : 1);
+            if (model === activeModel && !transitionStarted) applySceneScale(model);
+            model.position.x = isMobile ? 0 : (window.innerWidth <= 1024 ? 0.95 : 1.55);
         });
         if (renderer && scene && camera) renderer.render(scene, camera);
     }
@@ -512,11 +517,10 @@
             clock.last = now;
 
             if (activeModel) {
-                const base = activeModel.userData.baseScale || 1;
                 if (transitionStarted) {
                     const p = Math.min(1, (now - transitionStarted) / 560);
                     const eased = 1 - Math.pow(1 - p, 3);
-                    activeModel.scale.setScalar(base * (0.92 + 0.08 * eased));
+                    applySceneScale(activeModel, 0.92 + 0.08 * eased);
                     if (p >= 1) transitionStarted = 0;
                 }
                 activeModel.rotation.y = Math.sin(elapsed * 0.22) * 0.055 + (hovered ? pointerX * 0.11 : 0);
@@ -532,7 +536,7 @@
             if (goldLight) goldLight.intensity += ((hovered ? 1.6 : 0.3) - goldLight.intensity) * Math.min(1, delta * 4);
             const targetZ = hovered ? 10.75 : (window.innerWidth <= 700 ? 9.4 : (window.innerWidth <= 1024 ? 12.4 : 11.8));
             camera.position.z += (targetZ - camera.position.z) * Math.min(1, delta * 3.5);
-            camera.lookAt(0.25 + (hovered ? pointerX * 0.12 : 0), 0.15 + (hovered ? pointerY * 0.08 : 0), 0);
+            camera.lookAt((window.innerWidth <= 700 ? 0 : 0.25) + (hovered ? pointerX * 0.12 : 0), 0.15 + (hovered ? pointerY * 0.08 : 0), 0);
             renderer.render(scene, camera);
             rafId = requestAnimationFrame(renderFrame);
         };
