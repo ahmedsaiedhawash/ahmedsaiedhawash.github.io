@@ -60,15 +60,31 @@
                 <rect class="shaft-zone-cooling" x="135" y="626" width="230" height="312"/>
                 <path d="M145 236 H355 M145 518 H355 M145 626 H355" class="shaft-zone-divider"/>
             </g>
-            <g class="shaft-ore-flow">
-                <circle class="shaft-pellet p1" cx="210" cy="91" r="13"/>
-                <circle class="shaft-pellet p2" cx="282" cy="88" r="11"/>
-                <circle class="shaft-pellet p3" cx="235" cy="101" r="14"/>
-                <circle class="shaft-pellet p4" cx="300" cy="94" r="12"/>
-                <circle class="shaft-pellet p5" cx="195" cy="105" r="11"/>
-                <circle class="shaft-pellet p6" cx="265" cy="92" r="14"/>
-                <circle class="shaft-pellet p7" cx="220" cy="110" r="12"/>
-                <circle class="shaft-pellet p8" cx="292" cy="104" r="10"/>
+            <g class="shaft-ore-flow" aria-label="Descending iron-oxide pellet clusters, progressively reduced to metallic DRI">
+                <g class="shaft-pellet-cluster">
+                    <circle class="shaft-pellet p1" cx="205" cy="91" r="5.8"/><circle class="shaft-pellet p1" cx="215" cy="88" r="5.2"/><circle class="shaft-pellet p1" cx="211" cy="99" r="5.4"/><circle class="shaft-pellet p1" cx="200" cy="101" r="4.6"/>
+                </g>
+                <g class="shaft-pellet-cluster">
+                    <circle class="shaft-pellet p2" cx="277" cy="87" r="5.4"/><circle class="shaft-pellet p2" cx="287" cy="91" r="5.8"/><circle class="shaft-pellet p2" cx="280" cy="99" r="5.1"/><circle class="shaft-pellet p2" cx="271" cy="96" r="4.6"/>
+                </g>
+                <g class="shaft-pellet-cluster">
+                    <circle class="shaft-pellet p3" cx="231" cy="105" r="5.8"/><circle class="shaft-pellet p3" cx="242" cy="101" r="5.1"/><circle class="shaft-pellet p3" cx="239" cy="112" r="5.5"/><circle class="shaft-pellet p3" cx="228" cy="115" r="4.5"/>
+                </g>
+                <g class="shaft-pellet-cluster">
+                    <circle class="shaft-pellet p4" cx="298" cy="98" r="5.7"/><circle class="shaft-pellet p4" cx="308" cy="94" r="4.8"/><circle class="shaft-pellet p4" cx="305" cy="105" r="5.4"/><circle class="shaft-pellet p4" cx="294" cy="109" r="4.5"/>
+                </g>
+                <g class="shaft-pellet-cluster">
+                    <circle class="shaft-pellet p5" cx="191" cy="111" r="5.2"/><circle class="shaft-pellet p5" cx="201" cy="108" r="5.5"/><circle class="shaft-pellet p5" cx="198" cy="119" r="4.8"/><circle class="shaft-pellet p5" cx="188" cy="121" r="4.4"/>
+                </g>
+                <g class="shaft-pellet-cluster">
+                    <circle class="shaft-pellet p6" cx="261" cy="91" r="5.8"/><circle class="shaft-pellet p6" cx="272" cy="88" r="5.1"/><circle class="shaft-pellet p6" cx="269" cy="100" r="5.6"/><circle class="shaft-pellet p6" cx="258" cy="102" r="4.5"/>
+                </g>
+                <g class="shaft-pellet-cluster">
+                    <circle class="shaft-pellet p7" cx="216" cy="120" r="5.2"/><circle class="shaft-pellet p7" cx="226" cy="116" r="5.6"/><circle class="shaft-pellet p7" cx="223" cy="127" r="4.8"/><circle class="shaft-pellet p7" cx="212" cy="130" r="4.4"/>
+                </g>
+                <g class="shaft-pellet-cluster">
+                    <circle class="shaft-pellet p8" cx="290" cy="111" r="5.4"/><circle class="shaft-pellet p8" cx="300" cy="108" r="4.8"/><circle class="shaft-pellet p8" cx="297" cy="119" r="5.2"/><circle class="shaft-pellet p8" cx="287" cy="122" r="4.4"/>
+                </g>
             </g>
             <g class="shaft-gas-flow shaft-reducing-gas-particles">
                 <circle cx="188" cy="485" r="4"/><circle cx="255" cy="455" r="3.3"/>
