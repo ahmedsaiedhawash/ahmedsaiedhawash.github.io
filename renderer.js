@@ -157,7 +157,10 @@
         const container = document.querySelector('[data-career-items]');
         if (!container || !Array.isArray(c.items)) return;
 
-        container.innerHTML = c.items.map(item => {
+        const readMoreLabel = LANG === 'ar' ? 'عرض التفاصيل' : 'View details';
+        const closeLabel = LANG === 'ar' ? 'إغلاق' : 'Close';
+
+        container.innerHTML = c.items.map((item, index) => {
             const listHtml = (Array.isArray(item.list) && item.list.length)
                 ? `<ul class="experience-list">${item.list.map(li => `<li>${escapeHtml(li)}</li>`).join('')}</ul>`
                 : '';
@@ -166,9 +169,16 @@
                 ? `<div class="tags">${item.tags.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>`
                 : '';
 
+            const dialogId = `experience-dialog-${index}`;
+            const titleId = `experience-dialog-title-${index}`;
+            const desktopImage = escapeHtml(item.bg || '');
+            const mobileImage = escapeHtml(item.bg_mobile || item.bg || '');
+            const description = escapeHtml(item.description);
+
             return `
-                <article class="timeline-item reveal experience-bg" style="--bg-img: url('images/${escapeHtml(item.bg)}');">
-                    <div class="timeline-dot"></div>
+                <article class="timeline-item reveal experience-bg"
+                    style="--bg-img: url('images/${desktopImage}'); --bg-img-desktop: url('images/${desktopImage}'); --bg-img-mobile: url('images/${mobileImage}');">
+                    <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
                             <div>
@@ -178,13 +188,63 @@
                             </div>
                             <img src="images/${escapeHtml(item.logo)}" alt="${escapeHtml(item.logo_alt)}" class="company-logo" loading="lazy">
                         </div>
-                        <p>${escapeHtml(item.description)}</p>
-                        ${listHtml}
-                        ${tagsHtml}
+                        <p class="experience-summary">${description}</p>
+                        <button class="experience-details-trigger" type="button"
+                            aria-haspopup="dialog" aria-controls="${dialogId}">
+                            <span>${readMoreLabel}</span>
+                            <span class="experience-details-arrow" aria-hidden="true">↗</span>
+                        </button>
                     </div>
+                    <dialog class="experience-dialog" id="${dialogId}" aria-labelledby="${titleId}">
+                        <div class="experience-dialog-content">
+                            <button class="experience-dialog-close" type="button" aria-label="${closeLabel}">×</button>
+                            <div class="experience-dialog-header">
+                                <div class="timeline-date">${escapeHtml(item.date)}</div>
+                                <h3 id="${titleId}">${escapeHtml(item.job_title)}</h3>
+                                <h4>${escapeHtml(item.company)}</h4>
+                            </div>
+                            <p class="experience-dialog-description">${description}</p>
+                            ${listHtml}
+                            ${tagsHtml}
+                        </div>
+                    </dialog>
                 </article>
             `;
         }).join('');
+
+        reinitExperienceDialogs(container);
+    }
+
+    // Accessible full-detail dialogs keep every collapsed experience card the same size.
+    function reinitExperienceDialogs(container) {
+        container.querySelectorAll('.experience-details-trigger').forEach(trigger => {
+            const dialogId = trigger.getAttribute('aria-controls');
+            const dialog = document.getElementById(dialogId);
+            if (!dialog) return;
+
+            const closeButton = dialog.querySelector('.experience-dialog-close');
+            const closeDialog = () => {
+                if (typeof dialog.close === 'function') {
+                    dialog.close();
+                } else {
+                    dialog.removeAttribute('open');
+                }
+            };
+
+            trigger.addEventListener('click', () => {
+                if (typeof dialog.showModal === 'function') {
+                    dialog.showModal();
+                } else {
+                    dialog.setAttribute('open', '');
+                }
+            });
+
+            if (closeButton) closeButton.addEventListener('click', closeDialog);
+
+            dialog.addEventListener('click', event => {
+                if (event.target === dialog) closeDialog();
+            });
+        });
     }
 
     // Certification cards.
