@@ -3393,3 +3393,39 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
         animation: none !important;
     }
 }
+
+
+/* Hero furnace visibility: keep the process illustration clear of the profile card. */
+@media (min-width: 701px) {
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        width: min(44vw, 560px);
+        height: 92%;
+        right: 29%;
+        top: 4%;
+    }
+
+    .hero.is-ezzsteel-2d .hero-card {
+        max-width: 270px;
+        justify-self: end;
+        background: rgba(10, 31, 53, 0.9);
+    }
+}
+
+@media (min-width: 701px) and (max-width: 960px) {
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        width: min(47vw, 500px);
+        right: 30%;
+    }
+
+    .hero.is-ezzsteel-2d .hero-card {
+        max-width: 235px;
+    }
+}
+
+/* Lift the furnace drawing on phones without changing the text/card order. */
+@media (max-width: 700px) {
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        top: -17%;
+        height: 100%;
+    }
+}
