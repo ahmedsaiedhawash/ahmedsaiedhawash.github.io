@@ -3602,11 +3602,13 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
     stroke-width: 1.25;
     filter: drop-shadow(0 0 3px rgba(231, 92, 54, .42));
     animation: midrexReductionOnly 22s linear infinite;
+    animation-delay: inherit;
 }
 .shaft-furnace-2d .pellet-highlight {
     fill: rgba(255, 222, 199, .82);
     stroke: none;
     animation: midrexPelletSurface 22s linear infinite;
+    animation-delay: inherit;
 }
 .shaft-furnace-2d .pellet-grain {
     fill: #783e32;
@@ -3622,14 +3624,14 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 }
 /* Oxide remains red through preheating; reduction occurs only between y=236 and y=518. */
 @keyframes midrexReductionOnly {
-    0%, 22% { fill: #b84f38; stroke: #e8a184; }
-    32% { fill: #78858b; stroke: #c6d0d4; }
-    42% { fill: #a17d65; stroke: #e0c2a8; }
+    0%, 25% { fill: #b84f38; stroke: #e8a184; }
+    34% { fill: #78858b; stroke: #c6d0d4; }
+    44% { fill: #a17d65; stroke: #e0c2a8; }
     53%, 100% { fill: #e4e9e8; stroke: #ffffff; }
 }
 @keyframes midrexPelletSurface {
-    0%, 22% { opacity: 1; }
-    32% { opacity: .82; }
+    0%, 25% { opacity: 1; }
+    34% { opacity: .82; }
     53%, 100% { opacity: .96; }
 }
 .shaft-furnace-2d .shaft-gas-distributor .distributor-main {
