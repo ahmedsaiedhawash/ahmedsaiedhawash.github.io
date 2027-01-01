@@ -68,7 +68,7 @@
         href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=20270101-single-experience-image-1">
+    <link rel="stylesheet" href="style.css?v=20270101-three-company-scenes-1">
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -198,6 +198,12 @@
     <main>
         <!-- Hero section -->
         <section class="hero hero-engineering" id="home">
+        <!-- Company-specific 3D scenes are rendered into one shared canvas. -->
+        <div class="hero-scene-stage" aria-hidden="true">
+            <canvas id="companySceneCanvas"></canvas>
+        </div>
+        <div class="hero-scene-wash" aria-hidden="true"></div>
+        <div class="hero-scene-spotlight" aria-hidden="true"></div>
             <div class="container hero-content">
                 <div class="hero-text">
                     <p class="eyebrow reveal" data-i18n="hero.eyebrow">تصنيع الصلب • مصنع الاختزال المباشر (DRI) • Offshore Oil & Gas • Petrochemicals</p>
@@ -217,6 +223,24 @@
                         <span>•</span>
                         <a href="https://github.com/ahmedsaiedhawash" target="_blank" rel="noopener noreferrer"
                             data-i18n="hero.links.github">GitHub</a>
+                    </div>
+                    <div class="hero-scene-control reveal" data-scene-control>
+                        <div class="hero-scene-label">
+                            <span class="hero-scene-kicker">رحلة مهنية تفاعلية · 3 قطاعات</span>
+                            <strong data-scene-title>حديد عز · عمليات الاختزال المباشر</strong>
+                            <span data-scene-detail>MIDREX Technology · ABB System 800xA DCS</span>
+                        </div>
+                        <div class="hero-scene-tabs" role="group" aria-label="اختيار الشركة">
+                            <button type="button" class="hero-scene-tab is-active" data-scene-select="ezzsteel" aria-pressed="true">
+                                <span>01</span><strong>Ezzsteel</strong>
+                            </button>
+                            <button type="button" class="hero-scene-tab" data-scene-select="abuqir" aria-pressed="false">
+                                <span>02</span><strong>Abu Qir</strong>
+                            </button>
+                            <button type="button" class="hero-scene-tab" data-scene-select="iicp" aria-pressed="false">
+                                <span>03</span><strong>IICP</strong>
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <div class="hero-card reveal">
@@ -414,6 +438,8 @@
 
     <script src="script.js"></script>
     <script src="renderer.js?v=20270101-single-experience-image-1"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script defer src="hero-scenes.js?v=20270101-three-company-scenes-1"></script>
 </body>
 
 </html>
