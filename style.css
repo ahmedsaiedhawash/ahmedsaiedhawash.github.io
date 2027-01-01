@@ -2617,3 +2617,147 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
         background-position: center center !important;
     }
 }
+
+
+/* Desktop and tablet experience cards: square image with a technical detail panel.
+   The existing phone layout below 769px is intentionally left unchanged. */
+@media (min-width: 769px) {
+    .experience-bg .timeline-content {
+        position: relative;
+        isolation: isolate;
+        padding: 20px 24px;
+        background:
+            linear-gradient(112deg, rgba(8, 24, 42, 0.98), rgba(16, 43, 73, 0.98));
+        border: 1px solid rgba(200, 164, 93, 0.34);
+    }
+
+    .experience-bg .timeline-content::before {
+        inset-block-start: 50%;
+        inset-block-end: auto;
+        inset-inline-start: 20px;
+        inset-inline-end: auto;
+        width: clamp(210px, 34%, 330px);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        transform: translateY(-50%);
+        border: 1px solid rgba(200, 164, 93, 0.56);
+        border-radius: 12px;
+        background-image: var(--bg-img-desktop, var(--bg-img)) !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        filter: brightness(0.78) saturate(0.92) !important;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+        transition: filter 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        z-index: 0;
+    }
+
+    .experience-bg .timeline-content::after {
+        content: "";
+        position: absolute;
+        inset-block: 18px;
+        inset-inline-start: calc(clamp(210px, 34%, 330px) + 42px);
+        inset-inline-end: 18px;
+        z-index: 0;
+        pointer-events: none;
+        border-inline-start: 1px solid rgba(200, 164, 93, 0.22);
+        background:
+            radial-gradient(circle at 86% 18%, rgba(200, 164, 93, 0.14), transparent 34%),
+            repeating-linear-gradient(
+                0deg,
+                transparent 0,
+                transparent 27px,
+                rgba(155, 190, 218, 0.055) 28px,
+                transparent 29px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                transparent 0,
+                transparent 27px,
+                rgba(155, 190, 218, 0.045) 28px,
+                transparent 29px
+            );
+        mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35), #000 32%);
+        opacity: 0.9;
+    }
+
+    .experience-bg .timeline-header,
+    .experience-bg .experience-summary,
+    .experience-bg .experience-details-trigger {
+        margin-inline-start: calc(clamp(210px, 34%, 330px) + 42px);
+    }
+
+    .experience-bg .timeline-header {
+        min-height: 146px;
+        margin-bottom: 12px;
+        gap: 12px;
+    }
+
+    .experience-bg .timeline-content h3 {
+        color: #FFFFFF;
+    }
+
+    .experience-bg .timeline-content h4 {
+        color: #E0C889;
+    }
+
+    .experience-bg .timeline-date {
+        color: #E0C889;
+    }
+
+    .experience-bg .experience-summary {
+        color: #D6DFE9;
+    }
+
+    .experience-bg .timeline-content:hover::before {
+        filter: brightness(0.88) saturate(1.02) !important;
+        transform: translateY(-50%) scale(1.018);
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38), 0 0 0 3px rgba(200, 164, 93, 0.09);
+    }
+
+    .experience-bg .timeline-content:hover::after {
+        opacity: 1;
+        border-inline-start-color: rgba(200, 164, 93, 0.42);
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .experience-bg .timeline-content {
+        padding: 18px;
+    }
+
+    .experience-bg .timeline-content::before {
+        inset-inline-start: 16px;
+        width: clamp(210px, 33%, 270px);
+    }
+
+    .experience-bg .timeline-content::after {
+        inset-inline-start: calc(clamp(210px, 33%, 270px) + 34px);
+        inset-inline-end: 14px;
+    }
+
+    .experience-bg .timeline-header,
+    .experience-bg .experience-summary,
+    .experience-bg .experience-details-trigger {
+        margin-inline-start: calc(clamp(210px, 33%, 270px) + 34px);
+    }
+
+    .experience-bg .timeline-header {
+        min-height: 146px;
+        gap: 8px;
+    }
+
+    .experience-bg .company-logo {
+        max-width: 82px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .experience-bg .timeline-content::before {
+        transition: none;
+    }
+
+    .experience-bg .timeline-content:hover::before {
+        transform: translateY(-50%);
+    }
+}
