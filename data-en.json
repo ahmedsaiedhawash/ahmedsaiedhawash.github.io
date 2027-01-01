@@ -4,7 +4,7 @@
         "dir": "ltr",
         "title": "Ahmed Saied Hawash | DRI Operations Technician at Ezzsteel",
         "description": "DRI Operations Technician at Ezzsteel | ABB 800xA DCS | MIDREX | Offshore Production | Emerson DeltaV | Technip Subsea Control Systems | Excel VBA.",
-        "theme_color": "#0b63ce"
+        "theme_color": "#0A2342"
     },
     "nav": {
         "brand": "AH",
@@ -17,7 +17,8 @@
         "cv": "CV",
         "contact": "Contact",
         "switch_lang": "العربية",
-        "switch_lang_label": "Switch to Arabic"
+        "switch_lang_label": "Switch to Arabic",
+        "projects": "Projects"
     },
     "hero": {
         "eyebrow": "DRI & STEEL • OFFSHORE OIL & GAS • PETROCHEMICALS",
@@ -44,24 +45,6 @@
         "paragraphs": [
             "DRI Operations Technician at Ezzsteel, working with MIDREX technology and ABB System 800xA DCS.",
             "Previous offshore production experience at Abu Qir Petroleum, including DeltaV DCS/ICSS, TechnipFMC subsea controls and Excel VBA reporting automation."
-        ],
-        "info": [
-            {
-                "label": "Current Role",
-                "value": "DRI Operations Technician"
-            },
-            {
-                "label": "Company",
-                "value": "Ezzsteel"
-            },
-            {
-                "label": "Industries",
-                "value": "Iron & Steel | Oil & Gas | Petrochemicals"
-            },
-            {
-                "label": "Location",
-                "value": "Alexandria, Egypt"
-            }
         ]
     },
     "career": {
@@ -286,7 +269,7 @@
         ],
         "whatsapp": {
             "title": "Chat on WhatsApp",
-            "description": "Fastest way to reach me — usually reply within minutes.",
+            "description": "Send me a message directly through WhatsApp.",
             "button": "Open Chat",
             "href": "https://wa.me/201091570288?text=Hello%20Ahmed%2C%20I%20found%20your%20website%20and%20would%20like%20to%20connect.",
             "tooltip": "Chat with me"
@@ -302,5 +285,33 @@
     "footer": {
         "copyright": "Ahmed Saied Hawash",
         "tagline": "DRI Operations Technician at Ezzsteel"
+    },
+    "projects": {
+        "label": "SELECTED PROJECTS",
+        "title": "Selected Projects",
+        "subtext": "A small selection of practical automation work and technical visualization.",
+        "items": [
+            {
+                "context": "Abu Qir Petroleum · Production Reporting",
+                "title": "Production Reporting Automation",
+                "description": "Developed an Excel VBA reporting workflow integrated with a Telegram bot to reduce repetitive manual production-reporting work.",
+                "highlights": [
+                    "Excel VBA reporting automation",
+                    "Telegram bot integration",
+                    "Approximately 8 working hours saved per week"
+                ]
+            },
+            {
+                "context": "Independent portfolio visualization",
+                "title": "MIDREX Shaft Furnace Process Visualizer",
+                "description": "An educational, interactive illustration of the MIDREX shaft furnace showing burden descent, bustle-gas distribution, process zones, cooling-gas flow and DRI discharge.",
+                "highlights": [
+                    "Animated material and gas paths",
+                    "Reduction, transition and cooling zones",
+                    "Educational illustration — not CFD, process simulation or an operating P&ID"
+                ],
+                "note": "Built as a portfolio visualization to explain process flow; it does not calculate process conditions or chemical kinetics."
+            }
+        ]
     }
 }
