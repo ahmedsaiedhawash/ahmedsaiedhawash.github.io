@@ -3004,29 +3004,23 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 }
 
 
-/* Mobile Hero correction: reserve a visible scene area above the profile content. */
+/* Mobile Hero: keep the industrial scene behind the content, as on desktop. */
 @media (max-width: 700px) {
     .hero.hero-engineering {
         display: flex;
-        flex-direction: column;
         align-items: stretch;
         min-height: 0;
     }
 
     .hero-scene-stage {
-        position: relative;
-        inset: auto;
-        flex: 0 0 auto;
+        position: absolute;
+        inset: 0;
         display: block;
         width: 100%;
-        height: clamp(260px, 74vw, 340px);
-        min-height: 260px;
-        margin: 0 auto -8px;
-        opacity: 1;
-        overflow: visible;
-        background:
-            radial-gradient(ellipse at 52% 52%, rgba(34, 93, 125, 0.2), transparent 64%),
-            linear-gradient(180deg, rgba(7, 24, 43, 0.08), rgba(7, 24, 43, 0));
+        height: 100%;
+        min-height: 100%;
+        opacity: 0.82;
+        overflow: hidden;
     }
 
     .hero-scene-stage canvas {
@@ -3035,25 +3029,61 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
     }
 
     .hero-scene-wash {
-        background: linear-gradient(
-            180deg,
-            rgba(7, 22, 40, 0.015) 0%,
-            rgba(7, 22, 40, 0.025) 66%,
-            rgba(7, 22, 40, 0.68) 100%
-        );
+        background:
+            linear-gradient(
+                180deg,
+                rgba(7, 22, 40, 0.56) 0%,
+                rgba(7, 22, 40, 0.66) 42%,
+                rgba(7, 22, 40, 0.88) 100%
+            ),
+            linear-gradient(90deg, rgba(7, 22, 40, 0.16), rgba(7, 22, 40, 0.06));
     }
 
     .hero-content {
         width: min(calc(100% - 36px), 560px);
-        padding: 18px 0 62px;
+        padding: 172px 0 62px;
         gap: 28px;
     }
 
+    /* The selector is lifted above the hero copy while the copy stays in front of the 3D scene. */
+    .hero-text {
+        position: static;
+    }
+
     .hero-scene-control {
-        margin-top: 22px;
-        background: rgba(7, 24, 43, 0.88);
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px);
+        position: absolute;
+        z-index: 4;
+        top: 12px;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column-reverse;
+        width: 100%;
+        max-width: 690px;
+        margin: 0 auto;
+        padding: 10px 12px;
+        gap: 8px;
+        background: rgba(7, 24, 43, 0.9);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+    }
+
+    .hero-scene-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .hero-scene-tab {
+        min-width: 0;
+        min-height: 40px;
+        gap: 5px;
+        padding: 7px 6px;
+        font-size: 0.7rem;
+    }
+
+    .hero-scene-tab > span {
+        font-size: 0.58rem;
     }
 
     .hero-scene-label strong {
@@ -3061,6 +3091,11 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
     }
 
     .hero-scene-label > span:last-child {
+        font-size: 0.7rem;
         overflow-wrap: anywhere;
+    }
+
+    .hero-scene-spotlight {
+        display: none;
     }
 }
