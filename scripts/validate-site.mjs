@@ -105,7 +105,7 @@ for (const [name, html, lang] of pages) {
   for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
     const value = match[1];
     if (!value || value.startsWith("#") || value.includes("${") ||
-        /^(https?:|mailto:|tel:|\\/\\/|data:|javascript:)/i.test(value)) continue;
+        value.startsWith("//") || /^(https?:|mailto:|tel:|data:|javascript:)/i.test(value)) continue;
     const raw = value.split("#")[0].split("?")[0];
     const local = raw.startsWith("/") ? raw.slice(1) : raw;
     const target = local === "" ? "index.html" : local;
