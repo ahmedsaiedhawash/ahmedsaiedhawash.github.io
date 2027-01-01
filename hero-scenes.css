@@ -217,7 +217,10 @@
     color: rgba(8, 27, 49, 0.72);
 }
 .hero-scene-fallback .hero-scene-stage {
-    display: none;
+    display: block;
+}
+.hero-scene-fallback .hero-scene-stage canvas {
+    display: none !important;
 }
 .hero-scene-fallback .hero-scene-wash {
     background: linear-gradient(90deg, rgba(7, 22, 40, 0.94), rgba(7, 22, 40, 0.76) 58%, rgba(7, 22, 40, 0.58));
