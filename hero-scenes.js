@@ -187,7 +187,7 @@
         </g>
         <path d="M166 62 V520 Q166 550 146 596 M334 62 V520 Q334 550 354 596" fill="none" stroke="#c8a45d" stroke-opacity=".55" stroke-width="1"/>
         <g class="shaft-reaction-key">
-            <rect x="371" y="260" width="122" height="126" rx="9"/>
+            <rect x="371" y="260" width="122" height="151" rx="9"/>
             <text class="shaft-reaction-title" x="382" y="281">REDUCTION PATH</text>
             <circle cx="384" cy="302" r="4.5" class="shaft-stage-oxide"/>
             <text x="395" y="306">Fe₂O₃ → Fe₃O₄</text>
@@ -195,7 +195,9 @@
             <text x="395" y="330">Fe₃O₄ → FeO</text>
             <circle cx="384" cy="350" r="4.5" class="shaft-stage-wustite"/>
             <text x="395" y="354">FeO → Fe</text>
-            <text class="shaft-reaction-note" x="382" y="374">O removed by H₂ / CO</text>
+            <circle cx="384" cy="374" r="4.5" class="shaft-stage-metallic"/>
+            <text x="395" y="378">METALLIC DRI</text>
+            <text class="shaft-reaction-note" x="382" y="398">O removed by H₂ / CO</text>
         </g>
 
         <path d="M230 938 V970 H270 V938" fill="none" stroke="#7f9db4" stroke-opacity=".5" stroke-width="2"/>
