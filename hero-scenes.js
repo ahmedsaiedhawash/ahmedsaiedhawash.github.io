@@ -61,14 +61,14 @@
                 <path d="M145 236 H355 M145 518 H355 M145 626 H355" class="shaft-zone-divider"/>
             </g>
             <g class="shaft-ore-flow">
-                <circle class="shaft-pellet p1" cx="210" cy="110" r="13"/>
-                <circle class="shaft-pellet p2" cx="282" cy="185" r="11"/>
-                <circle class="shaft-pellet p3" cx="235" cy="280" r="14"/>
-                <circle class="shaft-pellet p4" cx="300" cy="375" r="12"/>
-                <circle class="shaft-pellet p5" cx="195" cy="480" r="11"/>
-                <circle class="shaft-pellet p6" cx="265" cy="570" r="14"/>
-                <circle class="shaft-pellet p7" cx="220" cy="690" r="12"/>
-                <circle class="shaft-pellet p8" cx="292" cy="790" r="10"/>
+                <circle class="shaft-pellet p1" cx="210" cy="91" r="13"/>
+                <circle class="shaft-pellet p2" cx="282" cy="88" r="11"/>
+                <circle class="shaft-pellet p3" cx="235" cy="101" r="14"/>
+                <circle class="shaft-pellet p4" cx="300" cy="94" r="12"/>
+                <circle class="shaft-pellet p5" cx="195" cy="105" r="11"/>
+                <circle class="shaft-pellet p6" cx="265" cy="92" r="14"/>
+                <circle class="shaft-pellet p7" cx="220" cy="110" r="12"/>
+                <circle class="shaft-pellet p8" cx="292" cy="104" r="10"/>
             </g>
             <g class="shaft-gas-flow shaft-reducing-gas-particles">
                 <circle cx="188" cy="485" r="4"/><circle cx="255" cy="455" r="3.3"/>
