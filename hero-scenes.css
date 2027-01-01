@@ -1011,7 +1011,7 @@
 /* Place the mobile hero content directly below the header; no space is reserved for hidden scene controls. */
 @media (max-width: 700px) {
     .hero.hero-engineering .hero-content {
-        padding-top: 12px;
+        padding-top: 4px;
         padding-bottom: 32px;
         gap: 18px;
     }
