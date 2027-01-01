@@ -605,61 +605,79 @@
         const dark = material(0x1a3853, { metalness: 0.72, roughness: 0.42 });
         const gold = material(0xc8a45d, { metalness: 0.72, roughness: 0.3 });
         const cyan = material(0x39b9d2, { metalness: 0.38, roughness: 0.26, emissive: 0x0d5267, emissiveIntensity: 0.28 });
-        const water = new THREE.Mesh(new THREE.PlaneGeometry(8.5, 5.4), new THREE.MeshStandardMaterial({
-            color: 0x0b4867, transparent: true, opacity: 0.58, metalness: 0.24, roughness: 0.24, side: THREE.DoubleSide
+        const sea = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 5.8), new THREE.MeshStandardMaterial({
+            color: 0x0b4867, transparent: true, opacity: 0.34, metalness: 0.2, roughness: 0.26, side: THREE.DoubleSide
         }));
-        water.rotation.x = -Math.PI / 2;
-        water.position.y = -1.34;
-        root.add(water);
-        createFoundation(root, 3.8);
-        box(root, -0.1, 0.96, 0, 2.7, 0.22, 1.9, gold);
-        box(root, -0.1, 1.31, 0, 2.48, 0.48, 1.72, dark);
-        for (let x of [-1.05, 0.85]) {
-            for (let z of [-0.7, 0.7]) {
-                cylinder(root, 0.09, 0.12, 2.48, x, -0.25, z, steel, 16);
-                cylinder(root, 0.15, 0.15, 0.12, x, 0.92, z, gold, 16);
-                pipe(root, [[x, -1.18, z], [x, -0.4, z], [x, 0.45, z]], 0.035, dark);
+        sea.rotation.x = -Math.PI / 2;
+        sea.position.y = -0.35;
+        root.add(sea);
+
+        // Seabed cutaway: the four subsea Christmas-tree wellheads sit on the seabed.
+        const seabed = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.22, 3.7), material(0x344b58, { roughness: 0.94, metalness: 0.04 }));
+        seabed.position.set(0, -1.68, -0.05);
+        root.add(seabed);
+        box(root, 0, -1.53, -0.05, 8.15, 0.045, 3.65, material(0x6c6555, { roughness: 1, metalness: 0 }));
+
+        // Main offshore production platform, clearly above the waterline.
+        box(root, -0.55, 0.94, 0, 2.55, 0.2, 1.85, gold);
+        box(root, -0.55, 1.27, 0, 2.36, 0.48, 1.68, dark);
+        for (const x of [-1.48, 0.38]) {
+            for (const z of [-0.68, 0.68]) {
+                cylinder(root, 0.075, 0.105, 2.55, x, -0.31, z, steel, 16);
+                cylinder(root, 0.13, 0.13, 0.13, x, 0.92, z, gold, 16);
             }
         }
-        // Main processing modules and separators.
-        box(root, -0.55, 1.78, -0.28, 0.95, 0.72, 0.82, steel);
-        box(root, 0.55, 1.67, 0.28, 0.82, 0.55, 0.72, dark);
-        horizontalTank(root, 0.28, 1.35, -0.15, 2.12, 0.58, steel);
-        ring(root, 0.29, 0.035, -0.15, 2.12, -0.1, gold);
-        cylinder(root, 0.14, 0.18, 1.28, 0.93, 2.07, -0.5, steel, 18);
-        cylinder(root, 0.14, 0.18, 1.55, 1.04, 2.0, 0.45, dark, 18);
-        // Flare stack and crane silhouette.
-        cylinder(root, 0.045, 0.075, 2.1, 1.12, 2.05, 0.84, steel, 14);
-        pipe(root, [[1.12, 3.08, 0.84], [1.52, 3.26, 0.84], [1.66, 3.55, 0.84]], 0.035, gold);
-        box(root, -1.08, 2.05, -0.72, 0.08, 1.45, 0.08, gold, 0, 0, 0.3);
-        box(root, -0.7, 2.65, -0.72, 0.9, 0.055, 0.055, gold);
-        // Two remote unmanned platforms.
-        [-2.7, 2.62].forEach(function (x, index) {
-            box(root, x, 0.48, 0.15, 1.05, 0.14, 0.85, gold);
-            box(root, x, 0.76, 0.15, 0.68, 0.42, 0.55, index ? steel : dark);
-            for (let z of [-0.16, 0.46]) {
-                cylinder(root, 0.055, 0.075, 1.68, x - 0.36, -0.45, z, steel, 12);
-                cylinder(root, 0.055, 0.075, 1.68, x + 0.36, -0.45, z, steel, 12);
-            }
-            cylinder(root, 0.09, 0.11, 0.7, x + 0.13, 1.28, 0.15, gold, 12);
-        });
-        // Four subsea wellheads and their flowlines.
-        const wellXs = [-1.75, -0.65, 0.55, 1.65];
-        wellXs.forEach(function (x, index) {
-            cylinder(root, 0.18, 0.24, 0.42, x, -1.17, -1.25, dark, 14);
-            box(root, x, -0.88, -1.25, 0.34, 0.18, 0.34, gold);
-            cylinder(root, 0.055, 0.055, 0.38, x, -0.59, -1.25, steel, 12);
-            ring(root, 0.15, 0.025, x, -0.74, -1.25, cyan);
-            pipe(root, [[x, -1.15, -1.25], [x, -1.2, -0.65], [x * 0.65, -1.18, -0.1], [-0.1, -0.8, 0.3]], 0.045, cyan);
-        });
-        pipe(root, [[-2.7, -0.95, -0.1], [-1.9, -1.05, 0.35], [-0.5, -0.93, 0.3], [0.25, -0.55, 0.1], [0.25, 0.9, 0.1]], 0.065, gold);
-        pipe(root, [[2.62, -0.95, -0.1], [1.8, -1.05, 0.6], [0.85, -0.82, 0.6], [0.8, 0.9, 0.2]], 0.055, cyan);
+        // Production modules, separator and flare.
+        box(root, -0.98, 1.78, -0.28, 0.84, 0.7, 0.72, steel);
+        box(root, -0.05, 1.7, 0.28, 0.76, 0.56, 0.68, dark);
+        horizontalTank(root, 0.18, 1.47, -0.18, 1.92, 0.48, steel);
+        ring(root, 0.25, 0.03, -0.18, 1.92, -0.18, gold);
+        cylinder(root, 0.12, 0.15, 1.15, 0.72, 2.04, -0.48, steel, 18);
+        pipe(root, [[0.72, 2.62, -0.48], [1.08, 2.82, -0.48], [1.22, 3.12, -0.48]], 0.032, gold);
+        box(root, -1.35, 2.0, -0.72, 0.07, 1.25, 0.07, gold);
+        box(root, -0.98, 2.58, -0.72, 0.82, 0.05, 0.05, gold);
+
+        // Four separate subsea Christmas trees and flowlines below the seabed.
+        const wellXs = [-2.7, -1.55, -0.4, 0.75];
+        const wellZ = -0.82;
+        const manifold = [];
         const flows = [];
-        flows.push(addFlow(root, [[-1.75, -0.88, -1.25], [-1.55, -1.18, -0.65], [-0.6, -1.05, 0.1], [0.1, -0.48, 0.2], [0.1, 0.95, 0.2]], 0x48d1e2, 12, 0.05, 0.09));
-        flows.push(addFlow(root, [[1.65, -0.88, -1.25], [1.45, -1.15, -0.5], [0.85, -0.82, 0.15], [0.85, 0.96, 0.15]], 0xc8a45d, 8, 0.045, 0.1));
+        wellXs.forEach(function (x, index) {
+            // Tree base, vertical valve body, bonnet and cross-shaped valve handles.
+            box(root, x, -1.43, wellZ, 0.42, 0.12, 0.42, dark);
+            cylinder(root, 0.105, 0.12, 0.42, x, -1.16, wellZ, gold, 16);
+            cylinder(root, 0.075, 0.09, 0.3, x, -0.91, wellZ, steel, 14);
+            box(root, x, -1.02, wellZ, 0.34, 0.075, 0.11, gold);
+            cylinder(root, 0.045, 0.055, 0.18, x, -0.76, wellZ, gold, 12);
+            pipe(root, [[x, -1.2, wellZ], [x, -1.2, -0.15], [x, -1.18, 0.35]], 0.038, cyan);
+            manifold.push([x, -1.18, 0.35]);
+            // Individual flowline joins the common subsea production header.
+            flows.push(addFlow(root, [[x, -1.18, wellZ], [x, -1.18, -0.15], [x, -1.18, 0.35]], 0x48d1e2, 3, 0.032, 0.12));
+        });
+
+        // Common subsea header gathers all four wells and feeds one production riser.
+        pipe(root, [[-2.7, -1.18, 0.35], [-1.55, -1.18, 0.35], [-0.4, -1.18, 0.35], [0.75, -1.18, 0.35]], 0.075, cyan);
+        pipe(root, [[-0.98, -1.18, 0.35], [-0.98, -0.85, 0.35], [-0.98, -0.25, 0.35], [-0.98, 0.42, 0.35], [-0.98, 0.96, 0.35]], 0.085, gold);
+        flows.push(addFlow(root, [[-0.98, -1.18, 0.35], [-0.98, -0.85, 0.35], [-0.98, -0.25, 0.35], [-0.98, 0.42, 0.35], [-0.98, 0.96, 0.35], [-0.72, 1.1, 0.2]], 0x48d1e2, 13, 0.045, 0.105));
+
+        // Platform production export line runs toward a clearly separate onshore plant.
+        const shore = material(0x687b83, { roughness: 0.92, metalness: 0.08 });
+        box(root, 3.05, -1.42, 0.12, 2.25, 0.32, 2.6, shore);
+        box(root, 3.05, -1.2, 0.12, 1.85, 0.12, 2.18, gold);
+        box(root, 3.0, -0.62, 0.05, 1.0, 1.05, 0.82, steel);
+        box(root, 3.55, -0.72, -0.42, 0.55, 0.85, 0.52, dark);
+        cylinder(root, 0.13, 0.16, 1.05, 2.72, -0.55, 0.45, steel, 18);
+        cylinder(root, 0.1, 0.12, 0.82, 3.36, -0.64, 0.42, gold, 16);
+        // Export pipeline is elevated above the water and visibly terminates at the shore facility.
+        pipe(root, [[0.72, 1.02, 0.55], [1.35, 0.58, 0.55], [2.05, 0.18, 0.55], [2.55, -0.55, 0.55], [2.78, -0.62, 0.55]], 0.065, gold);
+        flows.push(addFlow(root, [[0.72, 1.02, 0.55], [1.35, 0.58, 0.55], [2.05, 0.18, 0.55], [2.55, -0.55, 0.55], [2.78, -0.62, 0.55]], 0xc8a45d, 10, 0.043, 0.1));
+
+        // Small labels are 3D plaques, kept close to their corresponding equipment.
+        box(root, -0.55, 2.22, 0.9, 1.35, 0.18, 0.06, dark);
+        box(root, 3.02, 0.08, 1.18, 1.52, 0.18, 0.06, dark);
         root.userData.update = function (time) {
             flows.forEach(function (update) { update(time); });
-            water.position.y = -1.34 + (reducedMotion ? 0 : Math.sin(time * 0.8) * 0.018);
+            sea.position.y = -0.35 + (reducedMotion ? 0 : Math.sin(time * 0.8) * 0.012);
         };
         return root;
     }
@@ -670,45 +688,70 @@
         const dark = material(0x1b3853, { metalness: 0.74, roughness: 0.42 });
         const gold = material(0xc8a45d, { metalness: 0.75, roughness: 0.29 });
         const cyan = material(0x46c8c0, { metalness: 0.35, roughness: 0.28, emissive: 0x0c5c59, emissiveIntensity: 0.32 });
-        const fluid = material(0x31aeb4, { transparent: true, opacity: 0.28, side: THREE.DoubleSide, metalness: 0.1, roughness: 0.28 });
+        const hlp = material(0x9a7860, { metalness: 0.38, roughness: 0.58 });
+        const product = material(0x45b9a6, { transparent: true, opacity: 0.34, side: THREE.DoubleSide, metalness: 0.08, roughness: 0.3 });
         createFoundation(root, 3.7);
         box(root, 0, -1.36, 0, 5.8, 0.22, 2.45, dark);
-        // Chlorination reactor and connected absorption columns.
-        cylinder(root, 0.52, 0.64, 2.45, -0.65, -0.12, 0.1, steel, 30);
-        cylinder(root, 0.43, 0.52, 1.55, -0.65, -0.15, 0.1, fluid, 28);
-        ring(root, 0.57, 0.055, -0.65, -1.02, 0.1, gold);
-        ring(root, 0.51, 0.045, -0.65, 0.95, 0.1, gold);
-        cylinder(root, 0.38, 0.45, 2.85, 1.35, 0.08, -0.25, dark, 28);
-        cylinder(root, 0.31, 0.34, 1.5, 1.35, -0.05, -0.25, fluid, 24);
-        ring(root, 0.42, 0.05, 1.35, -1.24, -0.25, gold);
-        ring(root, 0.4, 0.04, 1.35, 1.48, -0.25, gold);
-        cylinder(root, 0.28, 0.32, 2.35, -2.05, -0.12, -0.42, steel, 26);
-        ring(root, 0.33, 0.04, -2.05, -1.18, -0.42, gold);
-        ring(root, 0.31, 0.04, -2.05, 0.94, -0.42, gold);
-        // Storage tanks, pumps and transfer skids.
-        cylinder(root, 0.56, 0.56, 1.12, 2.45, -0.72, 0.68, steel, 28);
-        cylinder(root, 0.56, 0.56, 0.12, 2.45, -0.1, 0.68, gold, 28);
-        cylinder(root, 0.43, 0.43, 0.92, 2.4, -0.78, -0.85, dark, 28);
-        cylinder(root, 0.43, 0.43, 0.1, 2.4, -0.27, -0.85, gold, 28);
-        box(root, -0.15, -1.12, 1.12, 1.4, 0.42, 0.55, dark);
-        for (let i = 0; i < 3; i++) {
-            cylinder(root, 0.2, 0.2, 0.24, -0.55 + i * 0.42, -0.79, 1.15, gold, 18);
-            cylinder(root, 0.07, 0.07, 0.38, -0.55 + i * 0.42, -0.49, 1.15, steel, 14);
+
+        // HLP chlorination reactor: visible vessel, internal liquid level and gas sparger.
+        cylinder(root, 0.58, 0.66, 2.55, -0.72, -0.08, 0.1, steel, 32);
+        cylinder(root, 0.49, 0.56, 1.62, -0.72, -0.2, 0.1, product, 30);
+        ring(root, 0.63, 0.055, -0.72, -1.2, 0.1, gold);
+        ring(root, 0.6, 0.045, -0.72, 1.195, 0.1, gold);
+        // HLP feed enters the reactor; chlorine feed is a separate gas line into the sparger.
+        pipe(root, [[-2.9, -0.82, 0.1], [-2.05, -0.82, 0.1], [-1.42, -0.82, 0.1], [-1.25, -0.72, 0.1]], 0.06, gold);
+        const hlpFlow = addFlow(root, [[-2.9, -0.82, 0.1], [-2.05, -0.82, 0.1], [-1.42, -0.82, 0.1], [-1.25, -0.72, 0.1]], 0xc8a45d, 9, 0.043, 0.1);
+        pipe(root, [[-0.72, 1.85, 0.1], [-0.72, 1.48, 0.1], [-0.72, 0.82, 0.1], [-0.72, 0.12, 0.1]], 0.052, cyan);
+        const chlorineFlow = addFlow(root, [[-0.72, 1.85, 0.1], [-0.72, 1.48, 0.1], [-0.72, 0.82, 0.1], [-0.72, 0.12, 0.1]], 0x66dce8, 10, 0.038, 0.14);
+        // Distributor ring and rising chlorine bubbles make gas injection into the liquid visible.
+        pipe(root, [[-1.02, -0.68, 0.1], [-0.42, -0.68, 0.1]], 0.035, cyan);
+        const bubbles = [];
+        const bubbleMat = new THREE.MeshBasicMaterial({ color: 0x8be9ef, transparent: true, opacity: 0.8 });
+        for (let i = 0; i < 13; i++) {
+            const bubble = new THREE.Mesh(new THREE.SphereGeometry(0.035 + (i % 3) * 0.009, 8, 8), bubbleMat.clone());
+            bubble.userData.noBlueprint = true;
+            root.add(bubble);
+            bubbles.push({ mesh: bubble, phase: i / 13, angle: i * 2.4 });
         }
-        // Pipe rack and process connections.
-        for (let x of [-1.9, -0.7, 0.6, 1.8]) {
-            box(root, x, 0.85, 1.2, 0.065, 1.7, 0.065, gold);
-        }
+        // HLP chlorination product is routed from the reactor to the CPs product line.
+        pipe(root, [[-0.15, -0.55, 0.1], [0.35, -0.55, 0.1], [0.85, -0.62, 0.1], [1.52, -0.62, 0.1]], 0.07, gold);
+        const cpFlow = addFlow(root, [[-0.15, -0.55, 0.1], [0.35, -0.55, 0.1], [0.85, -0.62, 0.1], [1.52, -0.62, 0.1]], 0x45b9a6, 12, 0.047, 0.11);
+
+        // Downstream process equipment and product collection vessels.
+        cylinder(root, 0.38, 0.44, 2.55, 1.55, 0.12, -0.25, dark, 28);
+        cylinder(root, 0.31, 0.34, 1.5, 1.55, 0.0, -0.25, product, 24);
+        ring(root, 0.43, 0.05, 1.55, -1.16, -0.25, gold);
+        ring(root, 0.4, 0.04, 1.55, 1.4, -0.25, gold);
+        cylinder(root, 0.28, 0.32, 2.25, 2.52, -0.16, -0.48, steel, 26);
+        ring(root, 0.33, 0.04, 2.52, -1.28, -0.48, gold);
+        ring(root, 0.31, 0.04, 2.52, 0.96, -0.48, gold);
+        cylinder(root, 0.5, 0.5, 1.0, 2.5, -0.76, 0.72, steel, 28);
+        ring(root, 0.52, 0.04, 2.5, -0.24, 0.72, gold);
+        // Product transfer pipe links reactor outlet to downstream separator/storage.
+        pipe(root, [[1.52, -0.62, 0.1], [1.8, -0.62, 0.1], [2.05, -0.42, -0.12], [2.05, -0.18, -0.3]], 0.065, cyan);
+        const productFlow = addFlow(root, [[1.52, -0.62, 0.1], [1.8, -0.62, 0.1], [2.05, -0.42, -0.12], [2.05, -0.18, -0.3]], 0x45b9a6, 9, 0.043, 0.1);
+
+        // Pipe rack, supports and simplified process connections.
+        for (const x of [-1.9, -0.7, 0.6, 1.8]) box(root, x, 0.85, 1.2, 0.065, 1.7, 0.065, gold);
         box(root, 0, 1.66, 1.2, 4.25, 0.08, 0.08, dark);
-        pipe(root, [[-0.65, 1.1, 0.1], [-0.65, 1.38, 0.1], [0.4, 1.38, 0.1], [1.05, 1.35, -0.2]], 0.065, gold);
-        pipe(root, [[1.35, 1.5, -0.25], [1.95, 1.5, -0.25], [2.15, 0.25, 0.35], [2.45, -0.15, 0.65]], 0.055, cyan);
-        pipe(root, [[-2.05, 1.05, -0.42], [-2.05, 1.45, -0.42], [-1.35, 1.45, -0.1], [-0.7, 1.15, 0.1]], 0.05, steel);
-        pipe(root, [[-0.55, -1.0, 0.2], [0.2, -1.0, 0.35], [1.25, -0.85, 0.45], [2.4, -0.65, 0.68]], 0.055, gold);
-        const flows = [];
-        flows.push(addFlow(root, [[-2.05, 1.05, -0.42], [-1.85, 1.4, -0.3], [-1.1, 1.35, 0.05], [-0.6, 1.1, 0.1]], 0x55d9e5, 9, 0.047, 0.1));
-        flows.push(addFlow(root, [[-0.65, -0.9, 0.15], [0.15, -0.96, 0.3], [1.2, -0.82, 0.45], [2.35, -0.65, 0.68]], 0xc8a45d, 10, 0.045, 0.095));
+        box(root, -0.72, 2.12, 0.86, 1.48, 0.18, 0.06, dark);
+        box(root, -2.35, -0.35, 0.82, 1.2, 0.18, 0.06, dark);
+        box(root, 1.9, -0.9, 0.95, 1.35, 0.18, 0.06, dark);
+
         root.userData.update = function (time) {
-            flows.forEach(function (update) { update(time); });
+            hlpFlow(time);
+            chlorineFlow(time);
+            cpFlow(time);
+            productFlow(time);
+            bubbles.forEach(function (item) {
+                const progress = (item.phase + time * 0.18) % 1;
+                item.mesh.position.set(
+                    -0.72 + Math.cos(item.angle + time * 0.35) * (0.08 + progress * 0.18),
+                    -0.88 + progress * 1.45,
+                    0.1 + Math.sin(item.angle + time * 0.35) * 0.12
+                );
+                item.mesh.material.opacity = 0.78 * (1 - progress * 0.45);
+            });
         };
         return root;
     }
