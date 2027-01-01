@@ -4,8 +4,6 @@
     'use strict';
 
     // Remove the no-JavaScript state once enhancements are active.
-    document.documentElement.classList.remove("no-js");
-
     // Persist the active locale.
     (function saveLangPreference() {
         try {
