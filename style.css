@@ -3323,10 +3323,10 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 .shaft-furnace-2d .shaft-stage-magnetite { fill: #657783; }
 .shaft-furnace-2d .shaft-stage-wustite { fill: #a17d65; }
 .shaft-furnace-2d .shaft-pellet {
-    fill: #a65b45;
-    stroke: #f0d3a0;
-    stroke-width: 2;
-    filter: drop-shadow(0 0 7px rgba(231, 142, 73, .52));
+    fill: #b84f38;
+    stroke: #f4b18a;
+    stroke-width: 1.15;
+    filter: drop-shadow(0 0 5px rgba(231, 92, 54, .58));
     animation: shaftPelletFall 18s linear infinite;
 }
 .shaft-furnace-2d .shaft-pellet.p2 { animation-delay: -2.1s; }
@@ -3338,13 +3338,13 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 .shaft-furnace-2d .shaft-pellet.p8 { animation-delay: -14.5s; }
 
 @keyframes shaftPelletFall {
-    0% { transform: translateY(-12px); opacity: 0; fill: #a65b45; }
-    7% { transform: translateY(0); opacity: .98; fill: #a65b45; }
-    24% { fill: #657783; }
-    40% { fill: #a17d65; }
-    54% { fill: #c8a45d; }
-    88% { opacity: .92; fill: #c8a45d; }
-    100% { transform: translateY(780px); opacity: 0; fill: #c8a45d; }
+    0% { transform: translateY(-12px); opacity: 0; fill: #b84f38; stroke: #f4b18a; }
+    7% { transform: translateY(0); opacity: .98; fill: #b84f38; stroke: #f4b18a; }
+    22% { fill: #78858b; stroke: #c6d0d4; }
+    33% { fill: #b7a092; stroke: #e0d1c4; }
+    46% { fill: #f1f5f5; stroke: #ffffff; }
+    88% { opacity: .98; fill: #f1f5f5; stroke: #ffffff; }
+    100% { transform: translateY(780px); opacity: 0; fill: #f1f5f5; stroke: #ffffff; }
 }
 .shaft-furnace-2d .shaft-gas-flow circle {
     fill: #ef9a52;
