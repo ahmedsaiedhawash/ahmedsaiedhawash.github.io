@@ -3168,3 +3168,21 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
         display: none;
     }
 }
+
+
+/* Keep the hero name on one line after all responsive and theme rules. */
+.hero h1[data-hero-name] {
+    white-space: nowrap !important;
+    font-size: clamp(1.35rem, 5.2vw, 4.8rem) !important;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+}
+.hero h1[data-hero-name] span {
+    display: inline !important;
+}
+@media (max-width: 600px) {
+    .hero h1[data-hero-name] {
+        font-size: clamp(1.15rem, 6.2vw, 1.85rem) !important;
+        letter-spacing: -0.045em;
+    }
+}
