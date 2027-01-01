@@ -1,6 +1,6 @@
 # Experience Card Image Specifications
 
-This guide defines one consistent square background image for each career experience. The mobile card design remains unchanged; on desktop and tablet, the same image is displayed as a square visual panel beside the experience information.
+Each experience uses exactly one square image file across desktop, tablet, and mobile. Upload one image per experience only; the website automatically adapts its presentation to the current screen size.
 
 ## Required image size
 
@@ -15,29 +15,29 @@ Create one WebP image for each experience:
 - Format: WebP.
 - Quality: 80–85.
 - Recommended maximum file size: 350 KB per image.
-- Use one image per experience across desktop, tablet, and mobile. Do not create separate device-specific crops unless a future design review specifically requires them.
+- Do not prepare separate desktop, tablet, or mobile versions.
 
-## File names
+## Exact file names
 
-Keep the existing filenames:
+Upload only these three files into the repository's `images/` folder:
 
 - `Ahmed-Saied-Hawash_ezz-bg.webp`
 - `Ahmed-Saied-Hawash_abuqir-bg.webp`
 - `Ahmed-Saied-Hawash_iicp-bg.webp`
 
-The renderer continues to support optional `bg_tablet` and `bg_mobile` values for backward compatibility, but they are not required for this design.
+The same filename is used by both the English and Arabic pages through the shared career data. Each experience item uses only its `bg` field as the single image source.
+
+## How the website displays the image
+
+- Desktop and tablet (769 px and wider): the square image is displayed in a dedicated square panel beside the experience details.
+- Mobile (768 px and below): the existing mobile card layout is preserved and uses the exact same image as its card background.
+- Responsive CSS changes only the image's display size, placement, and crop. It does not request or require another image file.
+- The image is never stretched out of its proportions; `background-size: cover` fills its assigned image area while maintaining the source aspect ratio.
 
 ## Composition
 
-- Prepare a true square crop (1:1), not a wide image placed inside a square frame.
+- Prepare a true square crop (1:1), not a wide image placed inside a square canvas with empty margins.
 - Keep the main industrial subject near the centre, with a little breathing room around it.
-- Keep the outer 10% free of essential details because the desktop card uses a subtle border and the mobile layout crops the image to fill the existing card background.
-- Avoid text, logos, watermarks, labels, and borders baked into the photograph; the site adds company logos and text separately.
+- Leave the outer 10% free of essential details because the mobile layout crops the square image to fill the card background.
+- Avoid text, logos, watermarks, labels, and borders baked into the photograph; the site renders the company logo and text separately.
 - Prefer genuine industrial photography: DRI/steelmaking for Ezzsteel, offshore production facilities for Abu Qir, and chemical processing equipment for IICP.
-
-## On-screen presentation
-
-- Desktop and tablet (769 px and wider): square image panel beside the information and technical visual effects. Its displayed size scales with the card width while preserving a 1:1 ratio.
-- Mobile (768 px and below): keep the current full-card background treatment and existing text placement. No mobile layout or interaction change is included in this update.
-- Keep all experience cards at the same 370 px height and preserve the existing details dialog.
-
