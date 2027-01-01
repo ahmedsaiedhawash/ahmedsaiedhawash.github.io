@@ -52,7 +52,7 @@
             </marker>
         </defs>
         <path class="shaft-halo" d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="#c8a45d" opacity=".12" filter="url(#shaftBlur)"/>
-        <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="url(#shaftHeat)" stroke="none"/>\n        <path d="M166 62 V520 Q166 550 146 596 L230 938 H270 L354 596 Q334 550 334 520 V62" fill="none" stroke="#7f9db4" stroke-opacity=".82" stroke-width="2.4"/>
+        <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="url(#shaftHeat)" stroke="none"/>\n        <path d="M166 62 V520 Q166 550 146 596 L230 938 M270 938 L354 596 Q334 550 334 520 V62" fill="none" stroke="#7f9db4" stroke-opacity=".82" stroke-width="2.4"/>
         <g clip-path="url(#shaftInterior)">
             <rect x="135" y="60" width="230" height="880" fill="url(#shaftGlow)"/>
             <g class="shaft-zone-bands">
@@ -115,7 +115,7 @@
         </g>
         <path d="M166 62 H334 V520 Q334 550 354 596 L270 938 H230 L146 596 Q166 550 166 520 Z" fill="none" stroke="#9bb5c8" stroke-opacity=".8" stroke-width="2.2"/>
         <g class="shaft-feed-equipment">
-            <path d="M190 10 H310 V34 L276 62 M224 62 L190 34 Z" fill="#142b43" fill-opacity=".96" stroke="#c8a45d" stroke-width="2.6"/>
+            <path d="M190 10 H310 V34 L276 62 H224 L190 34 Z" fill="#142b43" fill-opacity=".96" stroke="none"/>\n            <path d="M190 10 H310 V34 L276 62 M224 62 L190 34" fill="none" stroke="#c8a45d" stroke-width="2.6"/>
             <path d="M198 18 H302 M207 31 H293" fill="none" stroke="#8fa9bd" stroke-opacity=".46" stroke-width="1.2"/>
             <path d="M221 49 L234 62 H266 L279 49" fill="#c8a45d" fill-opacity=".14" stroke="#c8a45d" stroke-opacity=".62" stroke-width="1.2"/>
             <text class="shaft-bin-label" x="250" y="45" text-anchor="middle">FEED BIN</text>
@@ -189,7 +189,7 @@
             <text class="shaft-reaction-note" x="382" y="398">O removed by H₂ / CO</text>
         </g>
 
-        <path d="M230 938 V970 H270 V938" fill="none" stroke="#7f9db4" stroke-opacity=".5" stroke-width="2"/>
+        <path d="M230 938 V1000 M270 938 V1000" fill="none" stroke="#7f9db4" stroke-opacity=".5" stroke-width="2"/>
         <g class="shaft-offgas-traces" fill="#b8eef2" opacity=".78">
             <circle cx="205" cy="196" r="2.8"><animateMotion dur="4.8s" repeatCount="indefinite" path="M0 0 L-7 -82"/></circle>
             <circle cx="290" cy="210" r="2.6"><animateMotion dur="4.2s" begin="-1.7s" repeatCount="indefinite" path="M0 0 L8 -92"/></circle>
