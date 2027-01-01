@@ -165,14 +165,14 @@ assert.ok(files.renderer.includes("populateProjects(dict)"), "Project content is
 assert.ok(!files.renderer.includes("data-about-info"), "Obsolete About card rendering remains");
 assert.ok(files.renderer.includes("mailto:|tel:"), "Contact URL allow-list is missing");
 assert.ok(files.renderer.includes("hasDetails"), "Empty experience details buttons are still rendered");
-assert.ok(files.hero.includes("HLP chlorination reactor"), "IICP HLP chlorination reactor is missing");
-assert.ok(files.hero.includes("Chlorine feed") || files.hero.includes("chlorineFlow"), "IICP chlorine injection flow is missing");
-assert.ok(files.hero.includes("CPs product line"), "IICP CPs outlet line is missing");
-assert.ok(files.hero.includes("const wellXs = [-2.7, -1.55, -0.4, 0.75]"), "Abu Qir four subsea Christmas-tree wells are missing");
-assert.ok(files.hero.includes("Common subsea header gathers all four wells"), "Abu Qir subsea well gathering header is missing");
-assert.ok(files.hero.includes("production export line runs toward a clearly separate onshore plant"), "Abu Qir onshore export pipeline is missing");
-assert.ok(files.hero.includes("script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js'"), "Three.js is not lazy-loaded");
-assert.ok(!/\n\s*initialize\(\);\s*\n/.test(files.hero), "WebGL is initialized during initial page load");
+assert.ok(files.hero.includes("makeProcessGraphic('iicp'"), "IICP SVG process illustration is missing");
+assert.ok(files.hero.includes("makeProcessGraphic('abuqir'"), "Abu Qir SVG process illustration is missing");
+assert.ok(files.hero.includes("CHLORINE GAS") && files.hero.includes("CPs PRODUCT"), "IICP process streams are missing");
+assert.ok(files.hero.includes("MASTER PLATFORM") && files.hero.includes("UNMANNED"), "Abu Qir platform layout is missing");
+assert.ok(files.hero.includes("4 SUBSEA WELLS") && files.hero.includes("PRODUCTION RISER") && files.hero.includes("EXPORT"), "Abu Qir subsea gathering or export route is missing");
+assert.ok(files.hero.includes("hero.classList.toggle('is-abuqir-2d'") && files.hero.includes("hero.classList.toggle('is-iicp-2d'"), "SVG scene switching is incomplete");
+assert.ok(files.scenesCss.includes(".hero.is-abuqir-2d .process-scene-abuqir") && files.scenesCss.includes(".hero.is-iicp-2d .process-scene-iicp"), "SVG scene visibility styles are missing");
+assert.ok(files.scenesCss.includes("@media (prefers-reduced-motion:reduce)"), "Reduced-motion support is missing");
 assert.equal((files.hero.match(/class="shaft-cooling-gas-particles"/g) || []).length, 1, "Duplicated cooling particles remain");
 assert.ok(!files.hero.includes("shaftArrow"), "Obsolete SVG arrow markers remain");
 
