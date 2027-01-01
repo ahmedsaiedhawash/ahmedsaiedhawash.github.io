@@ -2143,7 +2143,7 @@ html[lang="ar"] body,html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Ma
 .header-actions{gap:12px}.lang-toggle{color:#F4F6FA;background:rgba(255,255,255,.06);border:1px solid rgba(200,164,93,.42);border-radius:999px;box-shadow:none}
 .lang-toggle:hover{color:#E3C987;background:rgba(200,164,93,.1)}.menu-toggle{color:#F4F6FA;border:1px solid rgba(200,164,93,.35);border-radius:10px;width:42px;height:42px;font-size:1.35rem}
 .hero{min-height:min(790px,calc(100svh - 76px));background:var(--hero-bg);isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,22,40,.94),rgba(7,22,40,.82) 48%,rgba(7,22,40,.42)),linear-gradient(0deg,rgba(10,35,66,.55),rgba(10,35,66,.55)),url("images/Ahmed-Saied-Hawash_ezz-bg.webp") center 48%/cover no-repeat;opacity:.76}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,#07182b 0%,#0a2342 55%,#102b49 100%);opacity:1}
 .hero::after{content:"";position:absolute;z-index:-1;width:min(48vw,620px);aspect-ratio:1;right:-13%;top:8%;border:1px solid rgba(200,164,93,.16);border-radius:50%;box-shadow:0 0 0 34px rgba(200,164,93,.025),0 0 0 72px rgba(200,164,93,.02);pointer-events:none}
 .hero-content{grid-template-columns:minmax(0,1.2fr) minmax(280px,.72fr);gap:clamp(42px,7vw,100px);padding:clamp(78px,9vw,124px) 0}
 .eyebrow{color:#E2C783;font-size:.72rem;letter-spacing:.13em;line-height:1.7}
@@ -2191,7 +2191,7 @@ html[lang="ar"] body,html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Ma
  .container{width:min(calc(100% - 36px),560px)}.section{padding:68px 0}
  .hero-content{grid-template-columns:1fr;gap:34px;padding:62px 0 70px}.hero-text{order:1}.hero-card{order:2;justify-self:center;max-width:min(100%,340px);padding:12px}
  .hero h1{font-size:clamp(1.75rem,7.4vw,2.35rem);letter-spacing:-.045em;white-space:nowrap;line-height:1.12;margin-bottom:20px}.hero h1 span{display:inline}.hero-description{font-size:.94rem}
- .hero::before{background:linear-gradient(180deg,rgba(7,22,40,.9),rgba(7,22,40,.78)),url("images/Ahmed-Saied-Hawash_ezz-bg.webp") center/cover no-repeat}
+ .hero::before{background:linear-gradient(180deg,rgba(7,22,40,.94),rgba(7,22,40,.82))}
  .hero::after{width:82vw;right:-35%;top:35%}.hero-buttons{flex-direction:column;align-items:stretch}.hero-buttons .btn{width:100%}.hero-links{justify-content:center}
  .about-grid{grid-template-columns:1fr;gap:28px}.about-side{min-width:0}.about-photo{max-height:280px}
  .timeline{padding-inline:0}.timeline::before{display:block!important;left:7px!important;right:auto!important;top:5px;bottom:4px}
