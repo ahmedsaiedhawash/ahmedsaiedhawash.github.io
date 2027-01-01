@@ -171,14 +171,12 @@
 
             const dialogId = `experience-dialog-${index}`;
             const titleId = `experience-dialog-title-${index}`;
-            const desktopImage = escapeHtml(item.bg || '');
-            const tabletImage = escapeHtml(item.bg_tablet || item.bg || '');
-            const mobileImage = escapeHtml(item.bg_mobile || item.bg || '');
+            const backgroundImage = escapeHtml(item.bg || '');
             const description = escapeHtml(item.description);
 
             return `
                 <article class="timeline-item reveal experience-bg"
-                    style="--bg-img: url('images/${desktopImage}'); --bg-img-desktop: url('images/${desktopImage}'); --bg-img-tablet: url('images/${tabletImage}'); --bg-img-mobile: url('images/${mobileImage}');">
+                    style="--bg-img: url('images/${backgroundImage}');">
                     <div class="timeline-dot" aria-hidden="true"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
