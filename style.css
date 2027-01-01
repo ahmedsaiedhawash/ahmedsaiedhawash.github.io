@@ -3431,27 +3431,29 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 }
 
 
-/* Desktop hero composition: profile card left, MIDREX furnace visual right. */
+/* Desktop hero composition: one left content stack, furnace visual on the right. */
 @media (min-width: 961px) {
     .hero.hero-engineering .hero-content {
-        grid-template-columns: minmax(245px, 0.72fr) minmax(0, 1.45fr);
-        gap: clamp(34px, 5vw, 76px);
-    }
-
-    .hero.hero-engineering .hero-card {
-        grid-column: 1;
-        grid-row: 1;
-        justify-self: start;
-        align-self: center;
-        max-width: 270px;
-        width: 100%;
+        display: block;
+        position: relative;
+        min-height: 650px;
     }
 
     .hero.hero-engineering .hero-text {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: start;
-        width: min(100%, 570px);
+        width: min(52%, 620px);
+        max-width: 620px;
+        margin: 0;
+    }
+
+    .hero.hero-engineering .hero-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: min(52%, 300px);
+        max-width: 300px;
+        margin: 28px 0 0;
+        justify-self: auto;
+        background: rgba(10, 31, 53, 0.9);
     }
 
     .hero.is-ezzsteel-2d .shaft-furnace-2d {
