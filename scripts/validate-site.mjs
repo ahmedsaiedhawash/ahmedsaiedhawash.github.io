@@ -1,0 +1,187 @@
+import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = file => readFile(path.join(root, file), "utf8");
+const exists = async file => { try { await access(path.join(root, file)); return true; } catch { return false; } };
+
+const files = {
+  index: await read("index.html"),
+  ar: await read("ar.html"),
+  error: await read("404.html"),
+  sitemapPage: await read("sitemap.html"),
+  privacy: await read("privacy.html"),
+  privacyAr: await read("privacy-ar.html"),
+  css: await read("style.css"),
+  portfolioCss: await read("style-portfolio.css"),
+  scenesCss: await read("hero-scenes.css"),
+  script: await read("script.js"),
+  renderer: await read("renderer.js"),
+  hero: await read("hero-scenes.js"),
+  manifest: JSON.parse(await read("manifest.json")),
+  en: JSON.parse(await read("data-en.json")),
+  ar: JSON.parse(await read("data-ar.json")),
+  sitemap: await read("sitemap.xml"),
+  robots: await read("robots.txt")
+};
+
+function sameShape(a, b, at = "root") {
+  if (Array.isArray(a) || Array.isArray(b)) {
+    assert.ok(Array.isArray(a) && Array.isArray(b), `Array/object mismatch at ${at}`);
+    assert.equal(a.length, b.length, `Array length mismatch at ${at}`);
+    a.forEach((value, index) => sameShape(value, b[index], `${at}[${index}]`));
+    return;
+  }
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    const ak = Object.keys(a).sort(), bk = Object.keys(b).sort();
+    assert.deepEqual(ak, bk, `Translation keys differ at ${at}`);
+    ak.forEach(key => sameShape(a[key], b[key], `${at}.${key}`));
+    return;
+  }
+  assert.equal(typeof a, typeof b, `Value type differs at ${at}`);
+}
+
+function countIdDuplicates(html) {
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+  return ids.filter((id, i) => ids.indexOf(id) !== i);
+}
+
+function checkCssBraces(source, name) {
+  let depth = 0, quote = "", comment = false, escaped = false;
+  for (let i = 0; i < source.length; i++) {
+    const ch = source[i], next = source[i + 1];
+    if (comment) { if (ch === "*" && next === "/") { comment = false; i++; } continue; }
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (ch === "\\") { escaped = true; continue; }
+      if (ch === quote) quote = "";
+      continue;
+    }
+    if (ch === "/" && next === "*") { comment = true; i++; continue; }
+    if (ch === '"' || ch === "'") { quote = ch; continue; }
+    if (ch === "{") depth++;
+    if (ch === "}") { depth--; assert.ok(depth >= 0, `Unexpected closing brace in ${name}`); }
+  }
+  assert.equal(depth, 0, `Unclosed CSS block in ${name}`);
+  assert.equal(comment, false, `Unclosed CSS comment in ${name}`);
+}
+
+sameShape(files.en, files.ar);
+assert.equal(files.en.meta.theme_color, "#0A2342");
+assert.equal(files.ar.meta.theme_color, "#0A2342");
+assert.equal(files.manifest.theme_color, "#0A2342");
+assert.equal(files.manifest.background_color, "#0A2342");
+assert.ok(!JSON.stringify(files.manifest).includes("EZDK"), "PWA metadata contains stale EZDK naming");
+assert.ok(!("info" in files.en.about) && !("info" in files.ar.about), "Deleted About info card data remains");
+assert.equal(files.en.projects.items.length, 2);
+assert.equal(files.ar.projects.items.length, 2);
+assert.ok(files.en.projects.items[1].note.includes("not calculate process conditions"));
+assert.ok(files.ar.projects.items[1].note.includes("لا يحسب ظروف التشغيل"));
+
+const pages = [
+  ["index.html", files.index, "en"],
+  ["ar.html", files.ar, "ar"],
+  ["404.html", files.error, "en"],
+  ["sitemap.html", files.sitemapPage, "en"],
+  ["privacy.html", files.privacy, "en"],
+  ["privacy-ar.html", files.privacyAr, "ar"]
+];
+
+for (const [name, html, lang] of pages) {
+  assert.match(html, new RegExp(`<html[^>]*lang=["']${lang}["']`), `${name} has the wrong language`);
+  assert.deepEqual([...new Set(countIdDuplicates(html))], [], `${name} has duplicate IDs`);
+  const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));
+  for (const match of html.matchAll(/\bhref=["']#([^"']+)["']/g)) {
+    assert.ok(ids.has(match[1]), `${name} points to missing #${match[1]}`);
+  }
+  for (const img of html.matchAll(/<img\b[^>]*>/gi)) {
+    assert.match(img[0], /\balt=["'][^"']*["']/, `${name} contains an image without alt text`);
+  }
+  for (const link of html.matchAll(/<a\b[^>]*target=["']_blank["'][^>]*>/gi)) {
+    assert.match(link[0], /\brel=["'][^"']*noopener[^"']*["']/, `${name} has a _blank link without noopener`);
+  }
+  for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
+    const value = match[1];
+    if (!value || value.startsWith("#") || value.includes("${") ||
+        /^(https?:|mailto:|tel:|//|data:|javascript:)/i.test(value)) continue;
+    const raw = value.split("#")[0].split("?")[0];
+    const local = raw.startsWith("/") ? raw.slice(1) : raw;
+    const target = local === "" ? "index.html" : local;
+    assert.ok(await exists(target), `${name} references missing local file: ${value}`);
+  }
+}
+
+const requiredSections = ["home","about","career","education","certifications","cv","skills","projects","contact"];
+for (const [name, html] of [["index.html",files.index],["ar.html",files.ar]]) {
+  const sections = [...html.matchAll(/<section\b[^>]*\bid=["']([^"']+)["']/g)].map(match => match[1]);
+  assert.deepEqual(sections, requiredSections, `${name} section order/IDs differ`);
+  const nav = [...html.matchAll(/<a\b[^>]*href=["']#([^"']+)["'][^>]*data-i18n=["']nav\./g)].map(match => match[1]);
+  assert.deepEqual(nav, requiredSections, `${name} navigation order does not match page sections`);
+  assert.match(html, /data-career-items[^>]*>[\s\S]*?<article/, `${name} lacks static experience fallback`);
+  assert.match(html, /data-cert-items[^>]*>[\s\S]*?<article/, `${name} lacks static certification fallback`);
+  assert.match(html, /data-skills-grid[^>]*>[\s\S]*?<article/, `${name} lacks static skills fallback`);
+  assert.match(html, /data-project-items[^>]*>[\s\S]*?<article/, `${name} lacks static project fallback`);
+  assert.match(html, /class="no-js"/, `${name} does not start in no-js fallback state`);
+  assert.match(html, /method="POST" action="https:\/\/api\.web3forms\.com\/submit"/, `${name} contact form lacks native POST fallback`);
+  assert.match(html, /aria-modal="true"/, `${name} certificate preview is not marked modal`);
+  assert.ok(!html.includes("three.min.js"), `${name} eagerly loads Three.js`);
+  assert.ok(html.includes("style-portfolio.css") && html.includes("hero-scenes.css"), `${name} is missing split stylesheet layers`);
+  assert.ok(html.includes(name === "ar.html" ? "privacy-ar.html" : "privacy.html"), `${name} is missing a privacy link`);
+}
+
+for (const [filename, data] of [["data-en.json",files.en],["data-ar.json",files.ar]]) {
+  for (const experience of data.career.items) {
+    for (const image of [experience.logo, experience.bg]) assert.ok(await exists(path.join("images", image)), `${filename} references missing image ${image}`);
+  }
+  for (const certificate of data.certifications.items) {
+    for (const image of [certificate.logo, certificate.image]) assert.ok(await exists(path.join("images", image)), `${filename} references missing image ${image}`);
+  }
+  for (const contact of data.contact.items) {
+    assert.match(contact.href, /^(https?:\/\/|mailto:|tel:)/i, `${filename} contains an unsupported contact URL scheme`);
+  }
+}
+
+for (const page of [files.index, files.ar]) {
+  const blocks = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.ok(blocks.length > 0, "Structured data is missing");
+  for (const block of blocks) JSON.parse(block[1]);
+}
+
+for (const [name, css] of [["style.css",files.css],["style-portfolio.css",files.portfolioCss],["hero-scenes.css",files.scenesCss]]) {
+  checkCssBraces(css, name);
+}
+assert.ok(!files.css.includes(".theme-toggle"), "Unused theme toggle styles remain");
+assert.ok(!files.css.includes(".info-card") && !files.portfolioCss.includes(".info-card"), "Removed About info-card styles remain");
+assert.ok(!files.scenesCss.includes(".hero-scene-fallback .hero-scene-stage {\n    display: none;"), "Fallback still hides the complete scene stage");
+assert.match(files.scenesCss, /hero-scene-fallback \.hero-scene-stage canvas/);
+assert.match(files.scenesCss, /hero-no-js-furnace/);
+
+assert.ok(!files.script.includes("themeToggle"), "Unused theme toggle JavaScript remains");
+assert.ok(!files.script.includes('classList.remove("no-js")'), "no-js state is removed before content has rendered");
+assert.ok(files.renderer.includes("classList.remove('no-js')"), "Renderer does not activate enhanced state after successful content load");
+assert.ok(files.renderer.includes("populateProjects(dict)"), "Project content is not rendered from JSON");
+assert.ok(!files.renderer.includes("data-about-info"), "Obsolete About card rendering remains");
+assert.ok(files.renderer.includes("mailto:|tel:"), "Contact URL allow-list is missing");
+assert.ok(files.renderer.includes("hasDetails"), "Empty experience details buttons are still rendered");
+assert.ok(files.hero.includes("script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js'"), "Three.js is not lazy-loaded");
+assert.ok(!/\n\s*initialize\(\);\s*\n/.test(files.hero), "WebGL is initialized during initial page load");
+assert.equal((files.hero.match(/class="shaft-cooling-gas-particles"/g) || []).length, 1, "Duplicated cooling particles remain");
+assert.ok(!files.hero.includes("shaftArrow"), "Obsolete SVG arrow markers remain");
+
+assert.ok(files.sitemap.includes("2027-01-01"), "Sitemap lastmod values are stale");
+assert.ok(files.sitemap.includes("privacy.html") && files.sitemap.includes("privacy-ar.html"), "Privacy pages are missing from XML sitemap");
+assert.match(files.robots, /Sitemap: https:\/\/ahmedsaiedhawash\.github\.io\/sitemap\.xml/);
+assert.ok(await exists("cv/Ahmed-Saied-Hawash-CV.pdf"), "Published CV PDF is missing");
+
+const counts = {
+  cssBytes: files.css.length + files.portfolioCss.length + files.scenesCss.length,
+  cssImportant: (files.css + files.portfolioCss + files.scenesCss).match(/!important/g)?.length || 0,
+  mainSections: requiredSections.length,
+  experienceEntries: files.en.career.items.length,
+  certificates: files.en.certifications.items.length,
+  projects: files.en.projects.items.length
+};
+console.log("Portfolio validation passed.");
+console.log(JSON.stringify(counts, null, 2));
