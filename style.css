@@ -2129,9 +2129,9 @@ html[dir="rtl"] .contact-form .btn {
 }
 html{scroll-padding-top:92px}body{font-family:"Manrope","IBM Plex Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;overflow-x:clip}
 html[lang="ar"] body,html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Manrope",Arial,sans-serif}
-.container{width:min(1160px,calc(100% - 48px))}.section{padding:clamp(72px,8vw,112px) 0;background:#0D1D33}
+.container{width:min(1160px,calc(100% - 48px))}.section{padding:clamp(58px,5.2vw,84px) 0;background:#0D1D33}
 #about,#skills,#certifications,#contact{background:#0A2342}#career,#education,#cv{background:#102744}
-.section-light,.section-dark{color:var(--text)}.section-heading{max-width:760px;margin-bottom:clamp(32px,5vw,54px)}
+.section-light,.section-dark{color:var(--text)}.section-heading{max-width:760px;margin-bottom:clamp(24px,3.2vw,38px)}
 .section-label,.section-dark .section-label{color:var(--primary);letter-spacing:.16em;font-size:.72rem}
 .section-heading h2{color:#F7F8FB;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.035em;line-height:1.2}
 .section-subtext{color:var(--muted)}:focus-visible{outline-color:var(--primary);outline-offset:4px}
@@ -2157,7 +2157,7 @@ html[lang="ar"] body,html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Ma
 .btn-primary{color:#0A2342;background:linear-gradient(135deg,#D9BB7C,#C8A45D);box-shadow:0 10px 24px rgba(200,164,93,.17)}
 .btn-primary:hover{background:#E0C486;color:#081B31}.btn-secondary{color:#F5F6F8;background:rgba(255,255,255,.06);border:1px solid rgba(200,164,93,.42)}
 .btn-secondary:hover{color:#E7CB8F;border-color:#C8A45D;background:rgba(200,164,93,.08)}.hero-links{color:#C3CDDA}.hero-links a:hover{color:#E3C987}
-.about-grid{gap:clamp(32px,5vw,68px);align-items:center}.about-text .large-text{color:#F2F4F8;font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.55}.about-text p:not(.large-text){color:#BAC6D5}
+.about-grid{width:100%;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:clamp(28px,4vw,56px);align-items:start}.about-text{min-width:0;padding-top:0}.about-text .large-text{color:#F2F4F8;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.5}.about-text p:not(.large-text){color:#BAC6D5}.about-side{width:100%;max-width:420px;justify-self:end;gap:18px}.about-photo{max-height:320px}
 .about-photo{width:100%;max-height:360px;object-fit:cover;border-radius:18px;border:1px solid rgba(200,164,93,.24)}
 .info-card,.education-card,.cert-card,.skill-group,.contact-card,.contact-form{background:linear-gradient(145deg,rgba(22,48,78,.98),rgba(16,39,68,.98));border:1px solid rgba(200,164,93,.2);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.16);color:#F0F3F7}
 .info-card{padding:22px;margin-top:18px}.info-card p,.info-card span{color:#C0CBD9}
