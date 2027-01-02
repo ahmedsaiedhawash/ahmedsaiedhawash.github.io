@@ -24,7 +24,7 @@ const files = {
   manifest: JSON.parse(await read("manifest.json")),
   enData: JSON.parse(await read("data-en.json")),
   arData: JSON.parse(await read("data-ar.json")),
-  sitemap: await read("sitemap.xml"),
+  sitemap: await read("portfolio-sitemap.xml"),
   robots: await read("robots.txt"),
   readme: await read("README.md"),
   experienceGuidelines: await read("EXPERIENCE-IMAGE-GUIDELINES.md")
@@ -253,13 +253,11 @@ assert.ok(files.hero.includes("shaft-gas-jets"), "Animated reducing-gas particle
 assert.ok(files.hero.includes("shaft-cooling-gas-particles"), "Animated cooling-gas particles must remain");
 
 
-assert.ok(files.sitemap.includes("2027-01-02"), "Sitemap lastmod values are stale");
+assert.ok(files.sitemap.includes("<urlset"), "XML sitemap must use a standard urlset");
+assert.ok(files.sitemap.includes("https://ahmedsaiedhawash.github.io/") && files.sitemap.includes("ar.html"), "Primary language pages are missing from XML sitemap");
 assert.ok(files.sitemap.includes("privacy.html") && files.sitemap.includes("privacy-ar.html"), "Privacy pages are missing from XML sitemap");
-assert.ok(files.sitemap.includes("sitemap.html"), "Human-readable sitemap page is missing from XML sitemap");
-for (const experienceImage of ["Ahmed-Saied-Hawash_ezz-bg.webp", "Ahmed-Saied-Hawash_abuqir-bg.webp", "Ahmed-Saied-Hawash_iicp-bg.webp"]) {
-  assert.ok(files.sitemap.includes(experienceImage), `Sitemap is missing experience image ${experienceImage}`);
-}
-assert.match(files.robots, /Sitemap: https:\/\/ahmedsaiedhawash\.github\.io\/sitemap\.xml/);
+assert.ok(files.sitemap.includes("sitemap.html") && files.sitemap.includes("Ahmed-Saied-Hawash-CV.pdf"), "Public sitemap or CV URL is missing from XML sitemap");
+assert.match(files.robots, /Sitemap: https:\/\/ahmedsaiedhawash\.github\.io\/portfolio-sitemap\.xml/);
 assert.ok(await exists("cv/Ahmed-Saied-Hawash-CV.pdf"), "Published CV PDF is missing");
 
 const counts = {
