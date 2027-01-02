@@ -1,0 +1,892 @@
+/* Dedicated MIDREX shaft-furnace styles and motion. */
+
+/* Flat, animated shaft furnace reference style for the Ezzsteel hero. */
+.shaft-furnace-2d {
+    position: absolute;
+    z-index: 2;
+    width: min(48vw, 590px);
+    height: 79.9%;
+    right: 5%;
+    top: 3%;
+    transform: scaleY(.85);
+    transform-origin: center center;
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .45s ease;
+}
+
+.hero.is-ezzsteel-2d .shaft-furnace-2d { opacity: .96; }
+
+.shaft-furnace-2d .shaft-pellet {
+    fill: #b9bfc3;
+    stroke: #e5c58a;
+    stroke-width: 2;
+    filter: drop-shadow(0 0 7px rgba(231, 142, 73, .58));
+    animation: shaftPelletFall 12s linear infinite;
+}
+
+.shaft-furnace-2d .p2 { animation-delay: -2.1s; }
+
+.shaft-furnace-2d .p3 { animation-delay: -4.2s; }
+
+.shaft-furnace-2d .p4 { animation-delay: -6.3s; }
+
+.shaft-furnace-2d .p5 { animation-delay: -8.4s; }
+
+.shaft-furnace-2d .p6 { animation-delay: -10.5s; }
+
+.shaft-furnace-2d .p7 { animation-delay: -1.4s; }
+
+.shaft-furnace-2d .p8 { animation-delay: -5.6s; }
+
+.shaft-furnace-2d .shaft-gas-flow circle,
+.shaft-furnace-2d .shaft-gas-dot {
+    fill: #50d5e5;
+    filter: drop-shadow(0 0 6px rgba(80, 213, 229, .85));
+    animation: shaftGasRise 8s linear infinite;
+}
+
+.shaft-furnace-2d .shaft-gas-flow circle:nth-child(2n),
+.shaft-furnace-2d .g2, .shaft-furnace-2d .g4, .shaft-furnace-2d .g6 {
+    animation-delay: -3.5s;
+}
+
+@keyframes shaftPelletFall {
+    0% { transform: translateY(-120px); opacity: 0; }
+    10% { opacity: .95; }
+    88% { opacity: .9; }
+    100% { transform: translateY(880px); opacity: 0; }
+}
+
+@keyframes shaftGasRise {
+    0% { transform: translateY(100px); opacity: 0; }
+    12% { opacity: .8; }
+    88% { opacity: .8; }
+    100% { transform: translateY(-760px); opacity: 0; }
+}
+
+@media (max-width: 700px) {
+
+    .shaft-furnace-2d {
+        width: min(86vw, 420px);
+        height: 96%;
+        right: 7%;
+        top: -18%;
+        opacity: 0;
+    }
+
+    .hero.is-ezzsteel-2d .shaft-furnace-2d { opacity: .9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shaft-furnace-2d .shaft-pellet,
+    .shaft-furnace-2d .shaft-gas-flow circle,
+    .shaft-furnace-2d .shaft-gas-dot { animation: none; }
+}
+
+
+
+/* MIDREX shaft-furnace process streams and equipment labels. */
+.shaft-furnace-2d .shaft-feed-equipment,
+.shaft-furnace-2d .shaft-process-flows {
+    pointer-events: none;
+}
+
+.shaft-furnace-2d .shaft-bin-label {
+    fill: #e8d3a7;
+    font-family: Manrope, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.shaft-furnace-2d .shaft-flow-label rect {
+    fill: #071b30;
+    fill-opacity: .92;
+    stroke: #c8a45d;
+    stroke-opacity: .58;
+    stroke-width: 1.2;
+}
+
+.shaft-furnace-2d .shaft-flow-label text {
+    fill: #edf3f7;
+    font-family: Manrope, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    paint-order: stroke;
+    stroke: #071b30;
+    stroke-width: 1px;
+}
+
+.shaft-furnace-2d .shaft-flow-label .shaft-label-secondary {
+    fill: #c7d5df;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.05px;
+}
+
+.shaft-furnace-2d .shaft-flow-line {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 7 7;
+    animation: shaftProcessFlowDash 1.8s linear infinite;
+}
+
+/* Solid process pipes replace directional arrows at all furnace inlets and outlets. */
+.shaft-furnace-2d .shaft-process-pipe path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.shaft-furnace-2d .shaft-pipe-shell { stroke: #9aafbf; stroke-width: 11; }
+
+.shaft-furnace-2d .shaft-pipe-shadow { stroke: #243e56; stroke-width: 7; }
+
+.shaft-furnace-2d .shaft-pipe-fluid { stroke-width: 2.4; opacity: .96; }
+
+.shaft-furnace-2d .shaft-pipe-ore .shaft-pipe-fluid { stroke: #d6b66f; }
+
+.shaft-furnace-2d .shaft-pipe-hot .shaft-pipe-fluid { stroke: #ef9a52; }
+
+.shaft-furnace-2d .shaft-pipe-top .shaft-pipe-fluid { stroke: #9de8ed; }
+
+.shaft-furnace-2d .shaft-pipe-cool .shaft-pipe-fluid { stroke: #49bfd2; }
+
+.shaft-furnace-2d .shaft-flow-ore { stroke: #c8a45d; }
+
+.shaft-furnace-2d .shaft-flow-hot { stroke: #ef9a52; }
+
+.shaft-furnace-2d .shaft-flow-top { stroke: #9de8ed; }
+
+.shaft-furnace-2d .shaft-flow-cool { stroke: #49bfd2; }
+
+.shaft-furnace-2d .shaft-feed-pellets circle {
+    fill: #d8c29a;
+    stroke: #f0d8a4;
+    stroke-width: 1.2;
+    filter: drop-shadow(0 0 4px rgba(200, 164, 93, .55));
+}
+
+.shaft-furnace-2d .shaft-flow-particle {
+    fill: #eaf7fa;
+    filter: drop-shadow(0 0 5px currentColor);
+}
+
+.shaft-furnace-2d .shaft-hot-particle { fill: #ffd0a0; }
+
+.shaft-furnace-2d .shaft-top-particle { fill: #c7fbff; }
+
+.shaft-furnace-2d .shaft-cool-particle { fill: #8ce8f2; }
+
+.shaft-furnace-2d .shaft-dri-particle { fill: #e3bd74; }
+
+@keyframes shaftProcessFlowDash {
+    to { stroke-dashoffset: -28; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shaft-furnace-2d .shaft-flow-line { animation: none; }
+
+    .shaft-furnace-2d animateMotion { display: none; }
+}
+
+
+
+/* MIDREX shaft-furnace zone map and material / gas-flow simulation. */
+.shaft-furnace-2d .shaft-zone-bands rect {
+    stroke: none;
+}
+
+.shaft-furnace-2d .shaft-zone-preheat { fill: #6cb7ca; fill-opacity: .075; }
+
+.shaft-furnace-2d .shaft-zone-reduction { fill: #e9783f; fill-opacity: .09; }
+
+.shaft-furnace-2d .shaft-zone-transition { fill: #c8a45d; fill-opacity: .15; }
+
+.shaft-furnace-2d .shaft-zone-cooling { fill: #42bfd4; fill-opacity: .11; }
+
+.shaft-furnace-2d .shaft-zone-divider {
+    fill: none;
+    stroke: #d6c08f;
+    stroke-opacity: .56;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 6;
+}
+
+.shaft-furnace-2d .shaft-zone-tag rect {
+    fill: #071b30;
+    fill-opacity: .87;
+    stroke: #c8a45d;
+    stroke-opacity: .64;
+    stroke-width: 1.15;
+}
+
+.shaft-furnace-2d .shaft-zone-tag text {
+    fill: #f5ead1;
+    font-family: Manrope, sans-serif;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .72px;
+}
+
+.shaft-furnace-2d .shaft-transition-tag rect {
+    stroke: #c8a45d;
+    fill: #342b1d;
+}
+
+.shaft-furnace-2d .shaft-cooling-tag rect {
+    stroke: #49bfd2;
+    fill: #092a3d;
+}
+
+.shaft-furnace-2d .shaft-reaction-key rect {
+    fill: #071b30;
+    fill-opacity: .93;
+    stroke: #c8a45d;
+    stroke-opacity: .68;
+    stroke-width: 1.2;
+}
+
+.shaft-furnace-2d .shaft-reaction-key text {
+    fill: #e5edf4;
+    font-family: Manrope, sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+}
+
+.shaft-furnace-2d .shaft-reaction-key .shaft-reaction-title {
+    fill: #e5c98e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .65px;
+}
+
+.shaft-furnace-2d .shaft-reaction-key .shaft-reaction-note {
+    fill: #9fdbe3;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.shaft-furnace-2d .shaft-stage-oxide { fill: #a65b45; }
+
+.shaft-furnace-2d .shaft-stage-magnetite { fill: #657783; }
+
+.shaft-furnace-2d .shaft-stage-wustite { fill: #a17d65; }
+
+.shaft-furnace-2d .shaft-stage-metallic { fill: #f1f5f5; stroke: #ffffff; stroke-width: 1; }
+
+.shaft-furnace-2d .shaft-pellet {
+    fill: #b84f38;
+    stroke: #f4b18a;
+    stroke-width: 1.15;
+    filter: drop-shadow(0 0 5px rgba(231, 92, 54, .58));
+    animation: shaftPelletFall 18s linear infinite;
+}
+
+.shaft-furnace-2d .shaft-pellet.p2 { animation-delay: -2.1s; }
+
+.shaft-furnace-2d .shaft-pellet.p3 { animation-delay: -4.2s; }
+
+.shaft-furnace-2d .shaft-pellet.p4 { animation-delay: -6.3s; }
+
+.shaft-furnace-2d .shaft-pellet.p5 { animation-delay: -8.4s; }
+
+.shaft-furnace-2d .shaft-pellet.p6 { animation-delay: -10.5s; }
+
+.shaft-furnace-2d .shaft-pellet.p7 { animation-delay: -12s; }
+
+.shaft-furnace-2d .shaft-pellet.p8 { animation-delay: -14.5s; }
+
+
+@keyframes shaftPelletFall {
+    0% { transform: translateY(-12px); opacity: 0; fill: #b84f38; stroke: #f4b18a; }
+    7% { transform: translateY(0); opacity: .98; fill: #b84f38; stroke: #f4b18a; }
+    22% { fill: #78858b; stroke: #c6d0d4; }
+    33% { fill: #b7a092; stroke: #e0d1c4; }
+    46% { fill: #f1f5f5; stroke: #ffffff; }
+    88% { opacity: .98; fill: #f1f5f5; stroke: #ffffff; }
+    100% { transform: translateY(780px); opacity: 0; fill: #f1f5f5; stroke: #ffffff; }
+}
+
+.shaft-furnace-2d .shaft-gas-flow circle {
+    fill: #ef9a52;
+    filter: drop-shadow(0 0 6px rgba(239, 154, 82, .86));
+    animation: shaftReducingGasRise 5.3s linear infinite;
+}
+
+.shaft-furnace-2d .shaft-gas-flow circle:nth-child(2n) { animation-delay: -2.2s; }
+
+.shaft-furnace-2d .shaft-gas-flow circle:nth-child(3n) { animation-delay: -3.6s; }
+
+@keyframes shaftReducingGasRise {
+    0% { transform: translateY(48px); opacity: 0; }
+    15% { opacity: .88; }
+    85% { opacity: .88; }
+    100% { transform: translateY(-118px); opacity: 0; }
+}
+
+.shaft-furnace-2d .shaft-cooling-gas-particles circle {
+    fill: #74e0ed;
+    filter: drop-shadow(0 0 5px rgba(73, 191, 210, .88));
+    animation: shaftCoolingGasRise 4.6s linear infinite;
+}
+
+.shaft-furnace-2d .shaft-cooling-gas-particles circle:nth-child(2n) { animation-delay: -1.8s; }
+
+.shaft-furnace-2d .shaft-cooling-gas-particles circle:nth-child(3n) { animation-delay: -3s; }
+
+@keyframes shaftCoolingGasRise {
+    0% { transform: translateY(28px); opacity: 0; }
+    18% { opacity: .9; }
+    86% { opacity: .9; }
+    100% { transform: translateY(-96px); opacity: 0; }
+}
+
+.shaft-furnace-2d .shaft-feed-pellets circle,
+.shaft-furnace-2d .shaft-dri-pellets circle {
+    fill: #d5bc8d;
+    stroke: #f4dcac;
+    stroke-width: 1.1;
+    filter: drop-shadow(0 0 4px rgba(200, 164, 93, .6));
+}
+
+.shaft-furnace-2d .shaft-offgas-traces circle {
+    filter: drop-shadow(0 0 4px rgba(184, 238, 242, .8));
+}
+
+.shaft-furnace-2d .shaft-flow-hot { stroke: #ef9a52; }
+
+.shaft-furnace-2d .shaft-flow-top { stroke: #9de8ed; }
+
+.shaft-furnace-2d .shaft-flow-cool { stroke: #49bfd2; }
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shaft-furnace-2d .shaft-pellet,
+    .shaft-furnace-2d .shaft-gas-flow circle,
+    .shaft-furnace-2d .shaft-cooling-gas-particles circle,
+    .shaft-furnace-2d .shaft-flow-line {
+        animation: none !important;
+    }
+}
+
+
+
+/* Hero furnace visibility: keep the process illustration clear of the profile card. */
+@media (min-width: 701px) {
+
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        width: min(44vw, 560px);
+        height: 92%;
+        right: 29%;
+        top: 4%;
+    }
+}
+
+
+@media (min-width: 701px) and (max-width: 960px) {
+
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        width: min(47vw, 500px);
+        right: 30%;
+    }
+}
+
+
+/* Lift the furnace drawing on phones without changing the text/card order. */
+@media (max-width: 700px) {
+
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        top: -17%;
+        height: 100%;
+    }
+}
+
+
+
+/* Desktop hero composition: one left content stack, furnace visual on the right. */
+@media (min-width: 961px) {
+
+
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        right: 1.5%;
+        left: auto;
+        width: min(43vw, 540px);
+        height: 94%;
+        top: 3%;
+    }
+}
+
+
+/* Keep the previous tablet/mobile composition unchanged. */
+
+
+/* Deterministic counter-current contact: circular pellets follow a clipped shaft path. */
+.shaft-furnace-2d .shaft-reducing-gas-particles { display: none; }
+
+.shaft-furnace-2d .shaft-pellet-cluster {
+    --pellet-dx: 0px;
+    transform-box: view-box;
+    animation: shaftPelletGuidedFall 14s linear infinite;
+}
+
+.shaft-furnace-2d .pellet-p1 { --pellet-dx: 42px; animation-delay: 0s; }
+
+.shaft-furnace-2d .pellet-p2 { --pellet-dx: -29px; animation-delay: -1.75s; }
+
+.shaft-furnace-2d .pellet-p3 { --pellet-dx: 15px; animation-delay: -3.5s; }
+
+.shaft-furnace-2d .pellet-p4 { --pellet-dx: -51px; animation-delay: -5.25s; }
+
+.shaft-furnace-2d .pellet-p5 { --pellet-dx: 56px; animation-delay: -7s; }
+
+.shaft-furnace-2d .pellet-p6 { --pellet-dx: -15px; animation-delay: -8.75s; }
+
+.shaft-furnace-2d .pellet-p7 { --pellet-dx: 31px; animation-delay: -10.5s; }
+
+.shaft-furnace-2d .pellet-p8 { --pellet-dx: -46px; animation-delay: -12.25s; }
+
+.shaft-furnace-2d .shaft-pellet {
+    fill: #b84f38;
+    stroke: #f4b18a;
+    stroke-width: 1.4;
+    filter: drop-shadow(0 0 5px rgba(231, 92, 54, .58));
+    animation: shaftPelletReduction 14s linear infinite;
+    animation-delay: inherit;
+}
+
+.shaft-furnace-2d .shaft-pellet-grain {
+    fill: #713d32;
+    stroke: rgba(255, 210, 184, .72);
+    stroke-width: .65;
+    pointer-events: none;
+    animation: shaftPelletGrainReduction 14s linear infinite;
+    animation-delay: inherit;
+}
+
+.shaft-furnace-2d .shaft-contact-flash {
+    fill: none;
+    stroke: #a8f4f4;
+    stroke-width: 2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: shaftContactPulse 14s linear infinite;
+    animation-delay: inherit;
+}
+
+.shaft-furnace-2d .shaft-gas-contact-particles circle {
+    --pellet-dx: 0px;
+    fill: #ffd09a;
+    stroke: #fff0d7;
+    stroke-width: 1;
+    filter: drop-shadow(0 0 7px rgba(255, 173, 93, .98));
+    animation: shaftGasMeetPellet 14s linear infinite;
+}
+
+.shaft-furnace-2d .gas-meet-p1 { --pellet-dx: 42px; animation-delay: 0s; }
+
+.shaft-furnace-2d .gas-meet-p2 { --pellet-dx: -29px; animation-delay: -1.75s; }
+
+.shaft-furnace-2d .gas-meet-p3 { --pellet-dx: 15px; animation-delay: -3.5s; }
+
+.shaft-furnace-2d .gas-meet-p4 { --pellet-dx: -51px; animation-delay: -5.25s; }
+
+.shaft-furnace-2d .gas-meet-p5 { --pellet-dx: 56px; animation-delay: -7s; }
+
+.shaft-furnace-2d .gas-meet-p6 { --pellet-dx: -15px; animation-delay: -8.75s; }
+
+.shaft-furnace-2d .gas-meet-p7 { --pellet-dx: 31px; animation-delay: -10.5s; }
+
+.shaft-furnace-2d .gas-meet-p8 { --pellet-dx: -46px; animation-delay: -12.25s; }
+
+
+@keyframes shaftPelletGuidedFall {
+    0% { transform: translate(0, 0); opacity: 0; }
+    7% { opacity: 1; }
+    50% { transform: translate(calc(var(--pellet-dx) * .5), 340px); opacity: 1; }
+    92% { transform: translate(var(--pellet-dx), 680px); opacity: 1; }
+    100% { transform: translate(var(--pellet-dx), 680px); opacity: 0; }
+}
+
+@keyframes shaftPelletReduction {
+    0%, 50% { fill: #b84f38; stroke: #f4b18a; }
+    54% { fill: #78858b; stroke: #c6d0d4; }
+    61% { fill: #b7a092; stroke: #e0d1c4; }
+    69%, 100% { fill: #f1f5f5; stroke: #ffffff; }
+}
+
+@keyframes shaftPelletGrainReduction {
+    0%, 50% { fill: #713d32; }
+    54% { fill: #4e5d65; }
+    61% { fill: #78675b; }
+    69%, 100% { fill: #b7c2c5; }
+}
+
+@keyframes shaftContactPulse {
+    0%, 47% { opacity: 0; transform: scale(.65); }
+    49% { opacity: .95; transform: scale(1.08); }
+    54% { opacity: 0; transform: scale(1.5); }
+    100% { opacity: 0; transform: scale(1.5); }
+}
+
+@keyframes shaftGasMeetPellet {
+    0% { transform: translate(0, 0); opacity: 0; }
+    8% { opacity: .98; }
+    50% { transform: translate(calc(var(--pellet-dx) * .5), -120px); opacity: 1; }
+    92% { transform: translate(var(--pellet-dx), -240px); opacity: .75; }
+    100% { transform: translate(var(--pellet-dx), -240px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shaft-furnace-2d .shaft-pellet-cluster,
+    .shaft-furnace-2d .shaft-pellet,
+    .shaft-furnace-2d .shaft-pellet-grain,
+    .shaft-furnace-2d .shaft-contact-flash,
+    .shaft-furnace-2d .shaft-gas-contact-particles circle {
+        animation: none !important;
+    }
+}
+
+
+
+/* Unified MIDREX material path and bustle-gas distributor simulation. */
+.shaft-furnace-2d .shaft-ore-flow,
+.shaft-furnace-2d .shaft-feed-pellets,
+.shaft-furnace-2d .shaft-dri-pellets,
+.shaft-furnace-2d .shaft-gas-contact-particles,
+.shaft-furnace-2d .shaft-reducing-gas-particles,
+.shaft-furnace-2d .shaft-contact-flash { display: none !important; }
+
+
+.shaft-furnace-2d .shaft-material-flow {
+    pointer-events: none;
+    overflow: visible;
+}
+
+.shaft-furnace-2d .shaft-material-pellet {
+    opacity: 0;
+    transform-box: view-box;
+    animation: midrexPelletTravel 22s linear infinite;
+}
+
+.shaft-furnace-2d .material-p1 { animation-delay: 0s; }
+
+.shaft-furnace-2d .material-p2 { animation-delay: -2.75s; }
+
+.shaft-furnace-2d .material-p3 { animation-delay: -5.5s; }
+
+.shaft-furnace-2d .material-p4 { animation-delay: -8.25s; }
+
+.shaft-furnace-2d .material-p5 { animation-delay: -11s; }
+
+.shaft-furnace-2d .material-p6 { animation-delay: -13.75s; }
+
+.shaft-furnace-2d .material-p7 { animation-delay: -16.5s; }
+
+.shaft-furnace-2d .material-p8 { animation-delay: -19.25s; }
+
+
+.shaft-furnace-2d .pellet-body {
+    fill: #b84f38;
+    stroke: #e8a184;
+    stroke-width: 1.25;
+    filter: drop-shadow(0 0 3px rgba(231, 92, 54, .42));
+    animation: midrexReductionOnly 22s linear infinite;
+    animation-delay: inherit;
+}
+
+.shaft-furnace-2d .pellet-highlight {
+    fill: rgba(255, 222, 199, .82);
+    stroke: none;
+    animation: midrexPelletSurface 22s linear infinite;
+    animation-delay: inherit;
+}
+
+.shaft-furnace-2d .pellet-grain {
+    fill: #783e32;
+    stroke: rgba(255, 218, 194, .65);
+    stroke-width: .55;
+    animation: midrexPelletSurface 22s linear infinite;
+    animation-delay: inherit;
+}
+
+.shaft-furnace-2d .shaft-gas-distributor .distributor-main {
+    fill: none;
+    stroke: #f0a15a;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-opacity: .9;
+    filter: drop-shadow(0 0 4px rgba(239, 154, 82, .45));
+}
+
+.shaft-furnace-2d .shaft-gas-distributor .distributor-nozzle {
+    fill: none;
+    stroke: #ffc17d;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.shaft-furnace-2d .shaft-gas-distributor .distributor-cap {
+    fill: none;
+    stroke: #ffe0b2;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.shaft-furnace-2d .shaft-gas-jets circle {
+    fill: #ffd09a;
+    stroke: #fff0d7;
+    stroke-width: .8;
+    filter: drop-shadow(0 0 6px rgba(255, 173, 93, .92));
+}
+
+.shaft-furnace-2d .shaft-gas-distributor {
+    pointer-events: none;
+}
+
+.shaft-furnace-2d .shaft-zone-reduction {
+    fill: #e9783f;
+    fill-opacity: .13;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shaft-furnace-2d .shaft-material-pellet,
+    .shaft-furnace-2d .pellet-body,
+    .shaft-furnace-2d .pellet-highlight,
+    .shaft-furnace-2d .pellet-grain {
+        animation: none !important;
+        opacity: 1;
+        fill: #b84f38;
+    }
+
+    .shaft-furnace-2d .shaft-gas-jets animateMotion { display: none; }
+}
+
+
+
+/* Raise the MIDREX furnace to reclaim the space left by the hidden scene selector. */
+@media (min-width: 701px) {
+
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        top: -4%;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .hero.is-ezzsteel-2d .shaft-furnace-2d {
+        top: -25%;
+    }
+}
+
+
+
+/* Distributed burden, ten-port bustle injection and upper top-gas collection. */
+.shaft-furnace-2d .shaft-material-flow {
+    pointer-events: none;
+}
+
+.shaft-furnace-2d .shaft-material-pellet {
+    animation-duration: 22s;
+}
+
+.shaft-furnace-2d .material-p1 { animation-delay: 0s; }
+
+.shaft-furnace-2d .material-p2 { animation-delay: -1.375s; }
+
+.shaft-furnace-2d .material-p3 { animation-delay: -2.75s; }
+
+.shaft-furnace-2d .material-p4 { animation-delay: -4.125s; }
+
+.shaft-furnace-2d .material-p5 { animation-delay: -5.5s; }
+
+.shaft-furnace-2d .material-p6 { animation-delay: -6.875s; }
+
+.shaft-furnace-2d .material-p7 { animation-delay: -8.25s; }
+
+.shaft-furnace-2d .material-p8 { animation-delay: -9.625s; }
+
+.shaft-furnace-2d .material-p9 { animation-delay: -11s; }
+
+.shaft-furnace-2d .material-p10 { animation-delay: -12.375s; }
+
+.shaft-furnace-2d .material-p11 { animation-delay: -13.75s; }
+
+.shaft-furnace-2d .material-p12 { animation-delay: -15.125s; }
+
+.shaft-furnace-2d .material-p13 { animation-delay: -16.5s; }
+
+.shaft-furnace-2d .material-p14 { animation-delay: -17.875s; }
+
+.shaft-furnace-2d .material-p15 { animation-delay: -19.25s; }
+
+.shaft-furnace-2d .material-p16 { animation-delay: -20.625s; }
+
+
+.shaft-furnace-2d .shaft-top-gas-collector {
+    pointer-events: none;
+}
+
+.shaft-furnace-2d .shaft-top-gas-collector .collector-main {
+    fill: none;
+    stroke: #9de8ed;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-opacity: .92;
+    filter: drop-shadow(0 0 5px rgba(126, 225, 235, .38));
+}
+
+.shaft-furnace-2d .shaft-top-gas-collector .collector-ports {
+    fill: none;
+    stroke: #b8f4f5;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.shaft-furnace-2d .shaft-top-gas-collector .collector-mouths {
+    fill: none;
+    stroke: #e0ffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.shaft-furnace-2d .shaft-top-gas-collector .collector-label {
+    fill: #b9eef2;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    paint-order: stroke;
+    stroke: rgba(10, 28, 45, .75);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+}
+
+.shaft-furnace-2d .shaft-top-gas-particles {
+    pointer-events: none;
+}
+
+.shaft-furnace-2d .shaft-top-gas-particle {
+    fill: #c7fbff;
+    filter: drop-shadow(0 0 6px rgba(157, 232, 237, .94));
+}
+
+/* Cooling-zone headers mirror the reducing-zone bustle geometry, with a cool-gas palette. */
+.shaft-furnace-2d .shaft-cooling-gas-system {
+    pointer-events: none;
+}
+
+.shaft-furnace-2d .shaft-cooling-gas-distributor .cooling-distributor-main {
+    fill: none;
+    stroke: #49bfd2;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-opacity: .92;
+    filter: drop-shadow(0 0 4px rgba(73, 191, 210, .48));
+}
+
+.shaft-furnace-2d .shaft-cooling-gas-distributor .cooling-distributor-nozzles {
+    fill: none;
+    stroke: #8ce5ef;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.shaft-furnace-2d .shaft-cooling-gas-distributor .cooling-distributor-caps {
+    fill: none;
+    stroke: #d4fbff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.shaft-furnace-2d .shaft-cooling-gas-collector .cooling-collector-main {
+    fill: none;
+    stroke: #49bfd2;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-opacity: .92;
+    filter: drop-shadow(0 0 5px rgba(73, 191, 210, .42));
+}
+
+.shaft-furnace-2d .shaft-cooling-gas-collector .cooling-collector-ports {
+    fill: none;
+    stroke: #8ce5ef;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.shaft-furnace-2d .shaft-cooling-gas-collector .cooling-collector-mouths {
+    fill: none;
+    stroke: #d4fbff;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.shaft-furnace-2d .shaft-cooling-gas-collector .cooling-collector-label {
+    fill: #b9eef2;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    paint-order: stroke;
+    stroke: rgba(10, 28, 45, .75);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+}
+
+.shaft-furnace-2d .shaft-cooling-gas-particles .shaft-cooling-gas-particle {
+    fill: #74e0ed;
+    stroke: #e0ffff;
+    stroke-width: .8;
+    filter: drop-shadow(0 0 6px rgba(73, 191, 210, .9));
+}
+
+.shaft-furnace-2d .shaft-cooling-gas-particles .shaft-cooling-gas-particle {
+    fill: #74e0ed;
+    filter: drop-shadow(0 0 5px rgba(73, 191, 210, .9));
+    animation: none !important;
+}
+
+.shaft-furnace-2d .shaft-reducing-gas-jet {
+    fill: #ffd09a;
+    stroke: #fff0d7;
+    stroke-width: .8;
+    filter: drop-shadow(0 0 6px rgba(255, 173, 93, .92));
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shaft-furnace-2d .shaft-gas-jets animateMotion,
+    .shaft-furnace-2d .shaft-top-gas-particles animateMotion,
+    .shaft-furnace-2d .shaft-cooling-gas-particles animateMotion {
+        display: none;
+    }
+}
+
+
+
+.shaft-furnace-2d .shaft-feed-open-rim {
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shaft-furnace-2d .shaft-reducing-gas-stream,
+    .shaft-furnace-2d .shaft-cooling-gas-stream,
+    .shaft-furnace-2d .shaft-pipe-hot .shaft-pipe-fluid,
+    .shaft-furnace-2d .shaft-pipe-top .shaft-pipe-fluid,
+    .shaft-furnace-2d .shaft-pipe-cool .shaft-pipe-fluid {
+        animation: none !important;
+        opacity: .82;
+    }
+}
