@@ -256,6 +256,14 @@ for (const [index, group] of processPipeGroups.entries()) {
 assert.ok(files.shaftSvg.includes("shaft-gas-jets"), "Animated reducing-gas particles must remain");
 assert.ok(files.shaftSvg.includes("shaft-cooling-gas-particles"), "Animated cooling-gas particles must remain");
 
+assert.ok(files.hero.includes("window.ShaftFurnace.loadGraphic"), "Hero scene must load the dedicated shaft-furnace module");
+assert.ok(!files.hero.includes('class="shaft-furnace-2d"'), "Shaft-furnace SVG markup must stay outside the shared scene script");
+assert.ok(!files.scenesCss.includes(".shaft-furnace-2d"), "Shaft-furnace styles must stay outside the shared scene stylesheet");
+assert.ok(files.shaftGuide.includes("Inkscape") && files.shaftGuide.includes("shaft-furnace.svg"), "Shaft-furnace editing guide is missing");
+assert.match(files.shaftSvg, /<svg[^>]*class="shaft-furnace-2d"/, "Standalone shaft-furnace SVG root is missing");
+assert.match(files.shaftSvg, /<\\/svg>\\s*$/, "Standalone shaft-furnace SVG is not closed");
+assert.ok(files.shaftScript.includes("shaft-furnace.svg") && files.shaftScript.includes("window.ShaftFurnace"), "Shaft-furnace loader is incomplete");
+
 
 assert.ok(files.sitemap.includes("<urlset"), "XML sitemap must use a standard urlset");
 assert.ok(files.sitemap.includes("https://ahmedsaiedhawash.github.io/") && files.sitemap.includes("ar.html"), "Primary language pages are missing from XML sitemap");
@@ -265,16 +273,16 @@ assert.match(files.robots, /Sitemap: https:\/\/ahmedsaiedhawash\.github\.io\/por
 assert.ok(await exists("cv/Ahmed-Saied-Hawash-CV.pdf"), "Published CV PDF is missing");
 
 const counts = {
-  cssBytes: files.css.length + files.portfolioCss.length + files.scenesCss.length,
-  cssImportant: (files.css + files.portfolioCss + files.scenesCss).match(/!important/g)?.length || 0,
+  cssBytes: files.css.length + files.portfolioCss.length + files.scenesCss.length + files.shaftCss.length,
+  cssImportant: (files.css + files.portfolioCss + files.scenesCss + files.shaftCss).match(/!important/g)?.length || 0,
   mainSections: requiredSections.length,
   experienceEntries: files.enData.career.items.length,
   certificates: files.enData.certifications.items.length,
   projects: files.enData.projects.items.length,
-  shaftOxidePellets: (files.hero.match(/class="shaft-material-pellet material-p\d+"/g) || []).length,
-  shaftReducingGasJets: (files.hero.match(/class="shaft-reducing-gas-jet"/g) || []).length,
-  shaftCoolingGasParticles: (files.hero.match(/class="shaft-cooling-gas-particle"/g) || []).length,
-  shaftTopGasCollectionParticles: (files.hero.match(/class="shaft-top-gas-particle"/g) || []).length
+  shaftOxidePellets: (files.shaftSvg.match(/class="shaft-material-pellet material-p\d+"/g) || []).length,
+  shaftReducingGasJets: (files.shaftSvg.match(/class="shaft-reducing-gas-jet"/g) || []).length,
+  shaftCoolingGasParticles: (files.shaftSvg.match(/class="shaft-cooling-gas-particle"/g) || []).length,
+  shaftTopGasCollectionParticles: (files.shaftSvg.match(/class="shaft-top-gas-particle"/g) || []).length
 };
 console.log("Portfolio validation passed.");
 console.log(JSON.stringify(counts, null, 2));
