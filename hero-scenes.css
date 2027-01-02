@@ -1082,6 +1082,66 @@
     fill: #c7fbff;
     filter: drop-shadow(0 0 6px rgba(157, 232, 237, .94));
 }
+/* Cooling-zone headers mirror the reducing-zone bustle geometry, with a cool-gas palette. */
+.shaft-furnace-2d .shaft-cooling-gas-system {
+    pointer-events: none;
+}
+.shaft-furnace-2d .shaft-cooling-gas-distributor .cooling-distributor-main {
+    fill: none;
+    stroke: #49bfd2;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-opacity: .92;
+    filter: drop-shadow(0 0 4px rgba(73, 191, 210, .48));
+}
+.shaft-furnace-2d .shaft-cooling-gas-distributor .cooling-distributor-nozzles {
+    fill: none;
+    stroke: #8ce5ef;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+.shaft-furnace-2d .shaft-cooling-gas-distributor .cooling-distributor-caps {
+    fill: none;
+    stroke: #d4fbff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+.shaft-furnace-2d .shaft-cooling-gas-collector .cooling-collector-main {
+    fill: none;
+    stroke: #49bfd2;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-opacity: .92;
+    filter: drop-shadow(0 0 5px rgba(73, 191, 210, .42));
+}
+.shaft-furnace-2d .shaft-cooling-gas-collector .cooling-collector-ports {
+    fill: none;
+    stroke: #8ce5ef;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+.shaft-furnace-2d .shaft-cooling-gas-collector .cooling-collector-mouths {
+    fill: none;
+    stroke: #d4fbff;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+.shaft-furnace-2d .shaft-cooling-gas-collector .cooling-collector-label {
+    fill: #b9eef2;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    paint-order: stroke;
+    stroke: rgba(10, 28, 45, .75);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+}
+.shaft-furnace-2d .shaft-cooling-gas-particles .shaft-cooling-gas-particle {
+    fill: #74e0ed;
+    stroke: #e0ffff;
+    stroke-width: .8;
+    filter: drop-shadow(0 0 6px rgba(73, 191, 210, .9));
+}
 .shaft-furnace-2d .shaft-cooling-gas-particles .shaft-cooling-gas-particle {
     fill: #74e0ed;
     filter: drop-shadow(0 0 5px rgba(73, 191, 210, .9));
