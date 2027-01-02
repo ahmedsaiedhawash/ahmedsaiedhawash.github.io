@@ -73,15 +73,15 @@
                 <path class="distributor-cap" d="M176 370 H188 M191 370 H203 M206 370 H218 M221 370 H233 M236 370 H248 M251 370 H263 M266 370 H278 M281 370 H293 M296 370 H308 M312 370 H324"/>
                 <g class="shaft-reducing-gas-streams" aria-label="Ten continuous reducing-gas streams rise from the bustle distributor through the reduction zone">
                 <path class="shaft-reducing-gas-stream" d="M182 352 V278"/>
-                <path class="shaft-reducing-gas-stream" d="M197 352 V278"/>
+                <path class="shaft-reducing-gas-stream" d="M197 356 V278"/>
                 <path class="shaft-reducing-gas-stream" d="M212 352 V278"/>
-                <path class="shaft-reducing-gas-stream" d="M227 352 V278"/>
+                <path class="shaft-reducing-gas-stream" d="M227 356 V278"/>
                 <path class="shaft-reducing-gas-stream" d="M242 352 V278"/>
-                <path class="shaft-reducing-gas-stream" d="M257 352 V278"/>
+                <path class="shaft-reducing-gas-stream" d="M257 356 V278"/>
                 <path class="shaft-reducing-gas-stream" d="M272 352 V278"/>
-                <path class="shaft-reducing-gas-stream" d="M287 352 V278"/>
+                <path class="shaft-reducing-gas-stream" d="M287 356 V278"/>
                 <path class="shaft-reducing-gas-stream" d="M302 352 V278"/>
-                <path class="shaft-reducing-gas-stream" d="M318 352 V278"/>
+                <path class="shaft-reducing-gas-stream" d="M318 356 V278"/>
             </g>
             </g>
             <g class="shaft-cooling-gas-system" aria-label="Cooling gas enters a lower five-port distributor, rises continuously through the cooling zone, and is collected by an upper suction header">
