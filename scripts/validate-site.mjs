@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { Script } from "node:vm";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = file => readFile(path.join(root, file), "utf8");
@@ -163,6 +164,12 @@ for (const page of [files.index, files.ar]) {
 for (const [name, css] of [["style.css",files.css],["style-portfolio.css",files.portfolioCss],["hero-scenes.css",files.scenesCss]]) {
   checkCssBraces(css, name);
 }
+
+// Parse the browser scripts without executing DOM-dependent behavior.
+for (const [name, source] of [["script.js",files.script],["renderer.js",files.renderer],["hero-scenes.js",files.hero]]) {
+  assert.doesNotThrow(() => new Script(source, { filename: name }), `${name} contains invalid JavaScript syntax`);
+}
+
 assert.match(files.portfolioCss, /html\[dir="ltr"\]\s*\{\s*direction:\s*ltr;/, "English global direction is not enforced");
 assert.match(files.portfolioCss, /html\[dir="rtl"\]\s*\{\s*direction:\s*rtl;/, "Arabic global direction is not enforced");
 assert.match(files.portfolioCss, /\.company-logo\{[^}]*margin-inline-end:\s*12px/, "Experience company logos are not inset from the card edge");
@@ -210,6 +217,10 @@ for (const wallConnection of [
 ]) assert.ok(files.hero.includes(wallConnection), `Shaft-furnace pipe is not connected to the expected wall point: ${wallConnection}`);
 assert.ok(files.hero.includes('d="M167 680 H130 V650 H126"'), "Cooling-gas outlet pipe misses the sloped furnace wall");
 assert.ok(files.hero.includes('d="M492 840 H294"'), "Cooling-gas inlet pipe misses the sloped furnace wall");
+const leftConeWallAtCoolingOutlet = 146 + (680 - 596) * (84 / 342);
+const rightConeWallAtCoolingInlet = 354 - (840 - 596) * (84 / 342);
+assert.ok(Math.abs(leftConeWallAtCoolingOutlet - 167) < 1, "Cooling-gas outlet coordinate is not on the sloped left furnace shell");
+assert.ok(Math.abs(rightConeWallAtCoolingInlet - 294) < 1, "Cooling-gas inlet coordinate is not on the sloped right furnace shell");
 assert.ok(files.scenesCss.includes(".shaft-top-gas-collector .collector-main"), "Top-gas collector styling is missing");
 assert.ok(files.scenesCss.includes(".shaft-cooling-gas-particles .shaft-cooling-gas-particle"), "Cooling-gas particle animation override is missing");
 assert.ok(!files.hero.includes("shaftArrow"), "Obsolete SVG arrow markers remain");
