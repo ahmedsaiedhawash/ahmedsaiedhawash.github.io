@@ -261,7 +261,7 @@ assert.ok(!files.hero.includes('class="shaft-furnace-2d"'), "Shaft-furnace SVG m
 assert.ok(!files.scenesCss.includes(".shaft-furnace-2d"), "Shaft-furnace styles must stay outside the shared scene stylesheet");
 assert.ok(files.shaftGuide.includes("Inkscape") && files.shaftGuide.includes("shaft-furnace.svg"), "Shaft-furnace editing guide is missing");
 assert.match(files.shaftSvg, /<svg[^>]*class="shaft-furnace-2d"/, "Standalone shaft-furnace SVG root is missing");
-assert.match(files.shaftSvg, /<\\/svg>\\s*$/, "Standalone shaft-furnace SVG is not closed");
+assert.ok(files.shaftSvg.trimEnd().endsWith("</svg>"), "Standalone shaft-furnace SVG is not closed");
 assert.ok(files.shaftScript.includes("shaft-furnace.svg") && files.shaftScript.includes("window.ShaftFurnace"), "Shaft-furnace loader is incomplete");
 
 
