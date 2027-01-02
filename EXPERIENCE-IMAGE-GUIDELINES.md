@@ -41,3 +41,8 @@ The same filename is used by both the English and Arabic pages through the share
 - Leave the outer 10% free of essential details because the mobile layout crops the square image to fill the card background.
 - Avoid text, logos, watermarks, labels, and borders baked into the photograph; the site renders the company logo and text separately.
 - Prefer genuine industrial photography: DRI/steelmaking for Ezzsteel, offshore production facilities for Abu Qir, and chemical processing equipment for IICP.
+
+
+## Company logo placement
+
+Company marks are separate files referenced by the experience records in `data-en.json` and `data-ar.json`; they must not be baked into the square background photographs. The shared `.company-logo` style keeps each mark visually separated from the card's inline edge with a 12 px logical-end inset. The inset follows the page direction automatically: left-to-right on the English page and right-to-left on the Arabic page. This spacing is a layout rule, so do not add extra image versions for different languages or screen sizes.
