@@ -42,7 +42,7 @@
         let dict;
 
         try {
-            const res = await fetch(`${DATA_FILE}?v=20261220-contact-order`, { cache: "no-store" });
+            const res = await fetch(`${DATA_FILE}?v=20270102-full-audit-01`, { cache: "no-store" });
             if (!res.ok) throw new Error(`Failed to load ${DATA_FILE}`);
             dict = await res.json();
         } catch (err) {
@@ -86,6 +86,8 @@
     // Meta
     function applyMeta(dict) {
         if (!dict.meta) return;
+        if (dict.meta.lang) document.documentElement.lang = dict.meta.lang;
+        if (dict.meta.dir) document.documentElement.dir = dict.meta.dir;
         if (dict.meta.title) document.title = dict.meta.title;
 
         const desc = document.querySelector('meta[name="description"]');
