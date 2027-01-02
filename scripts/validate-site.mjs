@@ -239,9 +239,9 @@ assert.ok(files.hero.includes('d="M174 156 H334"'), "Top-gas collector was not r
 assert.ok(files.hero.includes('data-shaft-cooling-distributor="294,840"'), "Cooling-gas distributor is not connected to the inlet");
 assert.ok(files.hero.includes('data-shaft-cooling-collector="167,680"'), "Cooling-gas suction collector is not connected to the outlet");
 const coolingDistributor = files.hero.match(/class="cooling-distributor-nozzles" d="([^"]+)"/);
-assert.ok(coolingDistributor && (coolingDistributor[1].match(/M/g) || []).length === 5, "Cooling-gas distributor must have five nozzles");
+assert.ok(coolingDistributor && (coolingDistributor[1].match(/M/g) || []).length === 10, "Cooling-gas distributor must have ten nozzles");
 const coolingCollector = files.hero.match(/class="cooling-collector-ports" d="([^"]+)"/);
-assert.ok(coolingCollector && (coolingCollector[1].match(/M/g) || []).length === 5, "Cooling-gas collector must have five suction ports");
+assert.ok(coolingCollector && (coolingCollector[1].match(/M/g) || []).length === 10, "Cooling-gas collector must have ten suction ports");
 const processPipeGroups = [...files.hero.matchAll(/<g class="shaft-process-pipe[^"]*"[^>]*>([\s\S]*?)<\/g>/g)];
 assert.equal(processPipeGroups.length, 6, "All six external process pipes must remain present");
 for (const [index, group] of processPipeGroups.entries()) {
