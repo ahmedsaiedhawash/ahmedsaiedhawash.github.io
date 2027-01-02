@@ -222,12 +222,12 @@
 
         <path d="M230 938 V1000 M270 938 V1000" fill="none" stroke="#7f9db4" stroke-opacity=".5" stroke-width="2"/>
         <g class="shaft-top-gas-particles" fill="#b8eef2" opacity=".9" aria-label="Spent reducing gas rises at six distributed positions, enters the upper collector and flows to the top gas outlet">
-            <circle class="shaft-top-gas-particle" cx="184" cy="220" r="3.1"><animateMotion dur="4.2s" begin="0s" repeatCount="indefinite" path="M0 0 V-44 H150 H178 V-78 H194"/></circle>
-            <circle class="shaft-top-gas-particle" cx="212" cy="214" r="3.1"><animateMotion dur="4.5s" begin="-0.8s" repeatCount="indefinite" path="M0 0 V-38 H122 H150 V-72 H166"/></circle>
-            <circle class="shaft-top-gas-particle" cx="240" cy="224" r="3.1"><animateMotion dur="4.8s" begin="-1.6s" repeatCount="indefinite" path="M0 0 V-48 H94 H122 V-82 H138"/></circle>
-            <circle class="shaft-top-gas-particle" cx="268" cy="216" r="3.1"><animateMotion dur="4.3s" begin="-2.4s" repeatCount="indefinite" path="M0 0 V-40 H66 H94 V-74 H110"/></circle>
-            <circle class="shaft-top-gas-particle" cx="296" cy="220" r="3.1"><animateMotion dur="4.6s" begin="-3.2s" repeatCount="indefinite" path="M0 0 V-44 H38 H66 V-78 H82"/></circle>
-            <circle class="shaft-top-gas-particle" cx="320" cy="216" r="3.1"><animateMotion dur="4.9s" begin="-4s" repeatCount="indefinite" path="M0 0 V-40 H14 H42 V-74 H58"/></circle>
+            <circle class="shaft-top-gas-particle" cx="184" cy="220" r="3.1"><animateMotion dur="4.2s" begin="0s" repeatCount="indefinite" path="M0 0 V-44 H150 H178 V-34 H194"/></circle>
+            <circle class="shaft-top-gas-particle" cx="212" cy="214" r="3.1"><animateMotion dur="4.5s" begin="-0.8s" repeatCount="indefinite" path="M0 0 V-38 H122 H150 V-34 H166"/></circle>
+            <circle class="shaft-top-gas-particle" cx="240" cy="224" r="3.1"><animateMotion dur="4.8s" begin="-1.6s" repeatCount="indefinite" path="M0 0 V-48 H94 H122 V-34 H138"/></circle>
+            <circle class="shaft-top-gas-particle" cx="268" cy="216" r="3.1"><animateMotion dur="4.3s" begin="-2.4s" repeatCount="indefinite" path="M0 0 V-40 H66 H94 V-34 H110"/></circle>
+            <circle class="shaft-top-gas-particle" cx="296" cy="220" r="3.1"><animateMotion dur="4.6s" begin="-3.2s" repeatCount="indefinite" path="M0 0 V-44 H38 H66 V-34 H82"/></circle>
+            <circle class="shaft-top-gas-particle" cx="320" cy="216" r="3.1"><animateMotion dur="4.9s" begin="-4s" repeatCount="indefinite" path="M0 0 V-40 H14 H42 V-34 H58"/></circle>
         </g>
     `;
     stage.insertBefore(shaftGraphic, canvas);
