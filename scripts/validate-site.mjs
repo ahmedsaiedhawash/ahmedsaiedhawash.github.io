@@ -167,7 +167,11 @@ for (const [name, css] of [["style.css",files.css],["style-portfolio.css",files.
 
 // Parse the browser scripts without executing DOM-dependent behavior.
 for (const [name, source] of [["script.js",files.script],["renderer.js",files.renderer],["hero-scenes.js",files.hero]]) {
-  assert.doesNotThrow(() => new Script(source, { filename: name }), `${name} contains invalid JavaScript syntax`);
+  try {
+    new Script(source, { filename: name });
+  } catch (error) {
+    assert.fail(`${name} contains invalid JavaScript syntax: ${error.message}`);
+  }
 }
 
 assert.match(files.portfolioCss, /html\[dir="ltr"\]\s*\{\s*direction:\s*ltr;/, "English global direction is not enforced");
