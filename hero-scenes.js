@@ -96,17 +96,17 @@
                     <path class="cooling-distributor-nozzles" d="M214 840 V826 M234 840 V826 M254 840 V826 M274 840 V826 M288 840 V826"/>
                     <path class="cooling-distributor-caps" d="M208 840 H220 M228 840 H240 M248 840 H260 M268 840 H280 M282 840 H294"/>
                 </g>
-                <g class="shaft-cooling-gas-particles" aria-label="Ten cooling-gas particle paths rise through the lower cooling zone from the lower inlet toward the upper cooling-gas outlet">
-                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="4.80s" begin="0s" repeatCount="indefinite" path="M0 0 C-18 -34 -58 -82 -127 -160"/></circle>
-                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="5.02s" begin="-0.47s" repeatCount="indefinite" path="M0 0 C-28 -28 -76 -72 -127 -160"/></circle>
-                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="5.24s" begin="-0.94s" repeatCount="indefinite" path="M0 0 C-42 -42 -90 -96 -127 -160"/></circle>
-                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="5.46s" begin="-1.41s" repeatCount="indefinite" path="M0 0 C-12 -54 -70 -110 -127 -160"/></circle>
-                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="4.80s" begin="-1.88s" repeatCount="indefinite" path="M0 0 C-34 -16 -95 -62 -127 -160"/></circle>
-                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="5.02s" begin="-2.35s" repeatCount="indefinite" path="M0 0 C-52 -30 -100 -82 -127 -160"/></circle>
-                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="5.24s" begin="-2.82s" repeatCount="indefinite" path="M0 0 C-20 -62 -82 -118 -127 -160"/></circle>
-                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="5.46s" begin="-3.29s" repeatCount="indefinite" path="M0 0 C-60 -44 -105 -92 -127 -160"/></circle>
-                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="4.80s" begin="-3.76s" repeatCount="indefinite" path="M0 0 C-38 -60 -88 -116 -127 -160"/></circle>
-                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="5.02s" begin="-4.23s" repeatCount="indefinite" path="M0 0 C-8 -26 -62 -72 -127 -160"/></circle>
+                <g class="shaft-cooling-gas-particles" aria-label="Ten cooling-gas particles rise through the lower cooling zone using the same staggered segmented motion as reducing gas">
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="4.1s" begin="-0.00s" repeatCount="indefinite" path="M0 0 H-12 V-18 L-52 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="4.3s" begin="-0.47s" repeatCount="indefinite" path="M0 0 H-24 V-24 L-62 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="4.5s" begin="-0.94s" repeatCount="indefinite" path="M0 0 H-36 V-18 L-72 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="4.7s" begin="-1.41s" repeatCount="indefinite" path="M0 0 H-48 V-24 L-82 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="4.1s" begin="-1.88s" repeatCount="indefinite" path="M0 0 H-60 V-18 L-92 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="4.3s" begin="-2.35s" repeatCount="indefinite" path="M0 0 H-72 V-24 L-102 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="4.5s" begin="-2.82s" repeatCount="indefinite" path="M0 0 H-84 V-18 L-112 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="4.7s" begin="-3.29s" repeatCount="indefinite" path="M0 0 H-96 V-24 L-122 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="4.1s" begin="-3.76s" repeatCount="indefinite" path="M0 0 H-108 V-18 L-132 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="4.3s" begin="-4.23s" repeatCount="indefinite" path="M0 0 H-120 V-24 L-127 -160"/></circle>
             </g>
             </g>
             <g class="shaft-top-gas-collector" aria-label="Top gas rises from the upper burden into a raised distributed collection header connected to the top gas outlet">
