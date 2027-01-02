@@ -217,8 +217,12 @@ for (const wallConnection of [
   'data-shaft-wall-connection="reducing-gas|166,370"',
   'data-shaft-wall-connection="top-gas|334,176"',
   'data-shaft-wall-connection="cooling-gas-outlet|167,680"',
-  'data-shaft-wall-connection="cooling-gas-inlet|294,840"'
+  'data-shaft-wall-connection="cooling-gas-inlet|294,840"',
+  'data-shaft-wall-connection="dri-discharge|250,938"'
 ]) assert.ok(files.hero.includes(wallConnection), `Shaft-furnace pipe is not connected to the expected wall point: ${wallConnection}`);
+assert.ok(files.hero.includes('data-shaft-feed-connection="190,33"'), "Oxide feed pipe is not connected to the feed bin");
+assert.ok(files.hero.includes('d="M250 938 V991"'), "DRI discharge pipe does not start at the furnace bottom outlet");
+assert.equal((files.hero.match(/class="pellet-body"[^>]*r="6.8"/g) || []).length, 16, "Doubled oxide burden pellets should remain clearly visible");
 assert.ok(files.hero.includes('d="M167 680 H130 V650 H126"'), "Cooling-gas outlet pipe misses the sloped furnace wall");
 assert.ok(files.hero.includes('d="M492 840 H294"'), "Cooling-gas inlet pipe misses the sloped furnace wall");
 const leftConeWallAtCoolingOutlet = 146 + (680 - 596) * (84 / 342);
