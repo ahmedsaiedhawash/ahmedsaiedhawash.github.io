@@ -1016,3 +1016,87 @@
         gap: 18px;
     }
 }
+
+
+/* Distributed burden, ten-port bustle injection and upper top-gas collection. */
+.shaft-furnace-2d .shaft-material-flow {
+    pointer-events: none;
+}
+.shaft-furnace-2d .shaft-material-pellet {
+    animation-duration: 22s;
+}
+.shaft-furnace-2d .material-p1  { animation-delay: 0s; }
+.shaft-furnace-2d .material-p2  { animation-delay: -1.375s; }
+.shaft-furnace-2d .material-p3  { animation-delay: -2.75s; }
+.shaft-furnace-2d .material-p4  { animation-delay: -4.125s; }
+.shaft-furnace-2d .material-p5  { animation-delay: -5.5s; }
+.shaft-furnace-2d .material-p6  { animation-delay: -6.875s; }
+.shaft-furnace-2d .material-p7  { animation-delay: -8.25s; }
+.shaft-furnace-2d .material-p8  { animation-delay: -9.625s; }
+.shaft-furnace-2d .material-p9  { animation-delay: -11s; }
+.shaft-furnace-2d .material-p10 { animation-delay: -12.375s; }
+.shaft-furnace-2d .material-p11 { animation-delay: -13.75s; }
+.shaft-furnace-2d .material-p12 { animation-delay: -15.125s; }
+.shaft-furnace-2d .material-p13 { animation-delay: -16.5s; }
+.shaft-furnace-2d .material-p14 { animation-delay: -17.875s; }
+.shaft-furnace-2d .material-p15 { animation-delay: -19.25s; }
+.shaft-furnace-2d .material-p16 { animation-delay: -20.625s; }
+
+.shaft-furnace-2d .shaft-top-gas-collector {
+    pointer-events: none;
+}
+.shaft-furnace-2d .shaft-top-gas-collector .collector-main {
+    fill: none;
+    stroke: #9de8ed;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-opacity: .92;
+    filter: drop-shadow(0 0 5px rgba(126, 225, 235, .38));
+}
+.shaft-furnace-2d .shaft-top-gas-collector .collector-ports {
+    fill: none;
+    stroke: #b8f4f5;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+.shaft-furnace-2d .shaft-top-gas-collector .collector-mouths {
+    fill: none;
+    stroke: #e0ffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+.shaft-furnace-2d .shaft-top-gas-collector .collector-label {
+    fill: #b9eef2;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    paint-order: stroke;
+    stroke: rgba(10, 28, 45, .75);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+}
+.shaft-furnace-2d .shaft-top-gas-particles {
+    pointer-events: none;
+}
+.shaft-furnace-2d .shaft-top-gas-particle {
+    fill: #c7fbff;
+    filter: drop-shadow(0 0 6px rgba(157, 232, 237, .94));
+}
+.shaft-furnace-2d .shaft-cooling-gas-particles .shaft-cooling-gas-particle {
+    fill: #74e0ed;
+    filter: drop-shadow(0 0 5px rgba(73, 191, 210, .9));
+    animation: none !important;
+}
+.shaft-furnace-2d .shaft-reducing-gas-jet {
+    fill: #ffd09a;
+    stroke: #fff0d7;
+    stroke-width: .8;
+    filter: drop-shadow(0 0 6px rgba(255, 173, 93, .92));
+}
+@media (prefers-reduced-motion: reduce) {
+    .shaft-furnace-2d .shaft-gas-jets animateMotion,
+    .shaft-furnace-2d .shaft-top-gas-particles animateMotion,
+    .shaft-furnace-2d .shaft-cooling-gas-particles animateMotion {
+        display: none;
+    }
+}
