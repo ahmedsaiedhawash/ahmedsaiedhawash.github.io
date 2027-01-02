@@ -289,7 +289,7 @@
     "projects": {
         "label": "SELECTED PROJECTS",
         "title": "Selected Projects",
-        "subtext": "A small selection of practical automation work and technical visualization.",
+        "subtext": "A selected example of practical production-reporting automation.",
         "items": [
             {
                 "context": "Abu Qir Petroleum · Production Reporting",
@@ -300,17 +300,6 @@
                     "Telegram bot integration",
                     "Approximately 8 working hours saved per week"
                 ]
-            },
-            {
-                "context": "Independent portfolio visualization",
-                "title": "MIDREX Shaft Furnace Process Visualizer",
-                "description": "An educational, interactive illustration of the MIDREX shaft furnace showing burden descent, bustle-gas distribution, process zones, cooling-gas flow and DRI discharge.",
-                "highlights": [
-                    "Animated material and gas paths",
-                    "Reduction, transition and cooling zones",
-                    "Educational illustration — not CFD, process simulation or an operating P&ID"
-                ],
-                "note": "Built as a portfolio visualization to explain process flow; it does not calculate process conditions or chemical kinetics."
             }
         ]
     }
