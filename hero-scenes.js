@@ -50,22 +50,22 @@
                 <path d="M145 518 H355 M145 626 H355" class="shaft-zone-divider"/>
             </g>
             <g class="shaft-material-flow" clip-path="url(#shaftInterior)" aria-label="Sixteen iron oxide pellets descend through the feed throat as a denser burden stream">
-                <g class="shaft-material-pellet material-p1"><circle class="pellet-body" cx="226" cy="16" r="5.8"/><circle class="pellet-highlight" cx="224.2" cy="14.2" r="1.45"/><circle class="pellet-grain" cx="228.3" cy="18.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p2"><circle class="pellet-body" cx="242" cy="16" r="5.8"/><circle class="pellet-highlight" cx="240.2" cy="14.2" r="1.45"/><circle class="pellet-grain" cx="244.3" cy="18.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p3"><circle class="pellet-body" cx="258" cy="16" r="5.8"/><circle class="pellet-highlight" cx="256.2" cy="14.2" r="1.45"/><circle class="pellet-grain" cx="260.3" cy="18.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p4"><circle class="pellet-body" cx="274" cy="16" r="5.8"/><circle class="pellet-highlight" cx="272.2" cy="14.2" r="1.45"/><circle class="pellet-grain" cx="276.3" cy="18.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p5"><circle class="pellet-body" cx="225" cy="26" r="5.8"/><circle class="pellet-highlight" cx="223.2" cy="24.2" r="1.45"/><circle class="pellet-grain" cx="227.3" cy="28.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p6"><circle class="pellet-body" cx="241" cy="26" r="5.8"/><circle class="pellet-highlight" cx="239.2" cy="24.2" r="1.45"/><circle class="pellet-grain" cx="243.3" cy="28.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p7"><circle class="pellet-body" cx="259" cy="26" r="5.8"/><circle class="pellet-highlight" cx="257.2" cy="24.2" r="1.45"/><circle class="pellet-grain" cx="261.3" cy="28.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p8"><circle class="pellet-body" cx="275" cy="26" r="5.8"/><circle class="pellet-highlight" cx="273.2" cy="24.2" r="1.45"/><circle class="pellet-grain" cx="277.3" cy="28.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p9"><circle class="pellet-body" cx="224" cy="36" r="5.8"/><circle class="pellet-highlight" cx="222.2" cy="34.2" r="1.45"/><circle class="pellet-grain" cx="226.3" cy="38.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p10"><circle class="pellet-body" cx="240" cy="36" r="5.8"/><circle class="pellet-highlight" cx="238.2" cy="34.2" r="1.45"/><circle class="pellet-grain" cx="242.3" cy="38.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p11"><circle class="pellet-body" cx="260" cy="36" r="5.8"/><circle class="pellet-highlight" cx="258.2" cy="34.2" r="1.45"/><circle class="pellet-grain" cx="262.3" cy="38.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p12"><circle class="pellet-body" cx="276" cy="36" r="5.8"/><circle class="pellet-highlight" cx="274.2" cy="34.2" r="1.45"/><circle class="pellet-grain" cx="278.3" cy="38.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p13"><circle class="pellet-body" cx="225" cy="46" r="5.8"/><circle class="pellet-highlight" cx="223.2" cy="44.2" r="1.45"/><circle class="pellet-grain" cx="227.3" cy="48.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p14"><circle class="pellet-body" cx="242" cy="46" r="5.8"/><circle class="pellet-highlight" cx="240.2" cy="44.2" r="1.45"/><circle class="pellet-grain" cx="244.3" cy="48.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p15"><circle class="pellet-body" cx="258" cy="46" r="5.8"/><circle class="pellet-highlight" cx="256.2" cy="44.2" r="1.45"/><circle class="pellet-grain" cx="260.3" cy="48.3" r="1.05"/></g>
-                <g class="shaft-material-pellet material-p16"><circle class="pellet-body" cx="275" cy="46" r="5.8"/><circle class="pellet-highlight" cx="273.2" cy="44.2" r="1.45"/><circle class="pellet-grain" cx="277.3" cy="48.3" r="1.05"/></g>
+                <g class="shaft-material-pellet material-p1"><circle class="pellet-body" cx="226" cy="16" r="6.8"/><circle class="pellet-highlight" cx="224.2" cy="14.2" r="1.65"/><circle class="pellet-grain" cx="228.3" cy="18.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p2"><circle class="pellet-body" cx="242" cy="16" r="6.8"/><circle class="pellet-highlight" cx="240.2" cy="14.2" r="1.65"/><circle class="pellet-grain" cx="244.3" cy="18.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p3"><circle class="pellet-body" cx="258" cy="16" r="6.8"/><circle class="pellet-highlight" cx="256.2" cy="14.2" r="1.65"/><circle class="pellet-grain" cx="260.3" cy="18.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p4"><circle class="pellet-body" cx="274" cy="16" r="6.8"/><circle class="pellet-highlight" cx="272.2" cy="14.2" r="1.65"/><circle class="pellet-grain" cx="276.3" cy="18.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p5"><circle class="pellet-body" cx="225" cy="26" r="6.8"/><circle class="pellet-highlight" cx="223.2" cy="24.2" r="1.65"/><circle class="pellet-grain" cx="227.3" cy="28.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p6"><circle class="pellet-body" cx="241" cy="26" r="6.8"/><circle class="pellet-highlight" cx="239.2" cy="24.2" r="1.65"/><circle class="pellet-grain" cx="243.3" cy="28.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p7"><circle class="pellet-body" cx="259" cy="26" r="6.8"/><circle class="pellet-highlight" cx="257.2" cy="24.2" r="1.65"/><circle class="pellet-grain" cx="261.3" cy="28.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p8"><circle class="pellet-body" cx="275" cy="26" r="6.8"/><circle class="pellet-highlight" cx="273.2" cy="24.2" r="1.65"/><circle class="pellet-grain" cx="277.3" cy="28.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p9"><circle class="pellet-body" cx="224" cy="36" r="6.8"/><circle class="pellet-highlight" cx="222.2" cy="34.2" r="1.65"/><circle class="pellet-grain" cx="226.3" cy="38.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p10"><circle class="pellet-body" cx="240" cy="36" r="6.8"/><circle class="pellet-highlight" cx="238.2" cy="34.2" r="1.65"/><circle class="pellet-grain" cx="242.3" cy="38.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p11"><circle class="pellet-body" cx="260" cy="36" r="6.8"/><circle class="pellet-highlight" cx="258.2" cy="34.2" r="1.65"/><circle class="pellet-grain" cx="262.3" cy="38.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p12"><circle class="pellet-body" cx="276" cy="36" r="6.8"/><circle class="pellet-highlight" cx="274.2" cy="34.2" r="1.65"/><circle class="pellet-grain" cx="278.3" cy="38.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p13"><circle class="pellet-body" cx="225" cy="46" r="6.8"/><circle class="pellet-highlight" cx="223.2" cy="44.2" r="1.65"/><circle class="pellet-grain" cx="227.3" cy="48.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p14"><circle class="pellet-body" cx="242" cy="46" r="6.8"/><circle class="pellet-highlight" cx="240.2" cy="44.2" r="1.65"/><circle class="pellet-grain" cx="244.3" cy="48.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p15"><circle class="pellet-body" cx="258" cy="46" r="6.8"/><circle class="pellet-highlight" cx="256.2" cy="44.2" r="1.65"/><circle class="pellet-grain" cx="260.3" cy="48.3" r="1.15"/></g>
+                <g class="shaft-material-pellet material-p16"><circle class="pellet-body" cx="275" cy="46" r="6.8"/><circle class="pellet-highlight" cx="273.2" cy="44.2" r="1.65"/><circle class="pellet-grain" cx="277.3" cy="48.3" r="1.15"/></g>
             </g>
             <g class="shaft-gas-distributor" aria-label="Bustle gas enters a circumferential distributor and rises through ten evenly spaced injection nozzles across the reduction zone">
                 <path class="distributor-main" d="M166 370 H334"/>
@@ -123,7 +123,7 @@
             <path d="M198 18 H302 M207 31 H293" fill="none" stroke="#8fa9bd" stroke-opacity=".46" stroke-width="1.2"/>
             <path d="M221 49 L234 62 H266 L279 49" fill="#c8a45d" fill-opacity=".14" stroke="#c8a45d" stroke-opacity=".62" stroke-width="1.2"/>
             <text class="shaft-bin-label" x="250" y="45" text-anchor="middle">FEED BIN</text>
-            <g class="shaft-process-pipe shaft-pipe-ore" aria-hidden="true">
+            <g class="shaft-process-pipe shaft-pipe-ore" data-shaft-feed-connection="190,33" aria-hidden="true">
                 <path class="shaft-pipe-shell" d="M120 33 H190"/>
                 <path class="shaft-pipe-shadow" d="M120 33 H190"/>
                 <path class="shaft-pipe-fluid" d="M120 33 H190"/>
@@ -195,7 +195,7 @@
                 <text x="310" y="956">DRI</text>
                 <text x="310" y="973" class="shaft-label-secondary">DISCHARGE</text>
             </g>
-            <g class="shaft-process-pipe shaft-pipe-ore" aria-hidden="true">
+            <g class="shaft-process-pipe shaft-pipe-ore shaft-dri-discharge-pipe" data-shaft-wall-connection="dri-discharge|250,938" aria-hidden="true">
                 <path class="shaft-pipe-shell" d="M250 938 V991"/>
                 <path class="shaft-pipe-shadow" d="M250 938 V991"/>
                 <path class="shaft-pipe-fluid" d="M250 938 V991"/>
