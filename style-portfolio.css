@@ -46,7 +46,7 @@ html[lang="ar"] body,html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Ma
 .experience-bg .timeline-content{min-height:220px;padding:clamp(22px,3vw,34px);background:rgba(8,25,45,.46);border:1px solid rgba(200,164,93,.26);box-shadow:0 18px 42px rgba(0,0,0,.18)}
 .experience-bg .timeline-content::before{filter:blur(2px) brightness(.22) saturate(.75)}.experience-list{color:#D1D9E3}.experience-list li::marker{color:#C8A45D}
 .tags span{color:#E4D5B3;background:rgba(200,164,93,.1);border:1px solid rgba(200,164,93,.16);border-radius:999px}
-.company-logo{max-width:112px;max-height:54px;object-fit:contain}.cards-grid,.skills-grid{gap:22px}
+.company-logo{max-width:112px;max-height:54px;object-fit:contain;margin-inline-end:12px}.cards-grid,.skills-grid{gap:22px}
 .cert-card,.skill-group{padding:clamp(20px,2.5vw,28px)}.cert-card:hover,.skill-group:hover,.contact-card:hover{border-color:rgba(200,164,93,.56);box-shadow:0 20px 44px rgba(0,0,0,.25)}
 .cert-card h3,.skill-group h3,.education-card h3{color:#F4F6FA}.cert-card p,.skill-group p,.education-card p{color:#BBC7D6}
 .education-card{align-items:center}.education-year{color:#D6B66F}.education-card h4{color:#C2CCDA}
@@ -651,3 +651,11 @@ html[dir="rtl"] .experience-list{margin:20px 20px 20px 0}
 .legal-content p,.legal-content li{color:#C2CDDA;line-height:1.8}
 .legal-content a{color:#E5CA8E;text-decoration:underline}
 @media(max-width:700px){.projects-grid{grid-template-columns:1fr}.legal-content{padding:22px 18px}}
+
+
+/* Enforce the document language direction across text and form controls. */
+html[dir="ltr"] { direction: ltr; }
+html[dir="rtl"] { direction: rtl; }
+html[dir="ltr"] body { direction: ltr; text-align: start; }
+html[dir="rtl"] body { direction: rtl; text-align: start; }
+button, input, select, textarea { direction: inherit; }

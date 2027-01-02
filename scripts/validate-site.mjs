@@ -24,7 +24,9 @@ const files = {
   enData: JSON.parse(await read("data-en.json")),
   arData: JSON.parse(await read("data-ar.json")),
   sitemap: await read("sitemap.xml"),
-  robots: await read("robots.txt")
+  robots: await read("robots.txt"),
+  readme: await read("README.md"),
+  experienceGuidelines: await read("EXPERIENCE-IMAGE-GUIDELINES.md")
 };
 
 function sameShape(a, b, at = "root") {
@@ -73,24 +75,33 @@ assert.equal(files.enData.meta.theme_color, "#0A2342");
 assert.equal(files.arData.meta.theme_color, "#0A2342");
 assert.equal(files.manifest.theme_color, "#0A2342");
 assert.equal(files.manifest.background_color, "#0A2342");
+assert.equal(files.manifest.lang, "en");
+assert.equal(files.manifest.dir, "ltr");
+assert.equal(files.enData.meta.lang, "en");
+assert.equal(files.enData.meta.dir, "ltr");
+assert.equal(files.arData.meta.lang, "ar");
+assert.equal(files.arData.meta.dir, "rtl");
 assert.ok(!JSON.stringify(files.manifest).includes("EZDK"), "PWA metadata contains stale EZDK naming");
 assert.ok(!("info" in files.enData.about) && !("info" in files.arData.about), "Deleted About info card data remains");
-assert.equal(files.enData.projects.items.length, 2);
-assert.equal(files.arData.projects.items.length, 2);
-assert.ok(files.enData.projects.items[1].note.includes("not calculate process conditions"));
-assert.ok(files.arData.projects.items[1].note.includes("لا يحسب ظروف التشغيل"));
+assert.equal(files.enData.projects.items.length, 1, "Retired standalone process visualizer must not return as a project card");
+assert.equal(files.arData.projects.items.length, 1, "Arabic project list must match the current English project list");
+assert.equal(files.enData.projects.items[0].title, "Production Reporting Automation");
+assert.equal(files.arData.projects.items[0].title, "أتمتة تقارير الإنتاج");
+assert.ok(!JSON.stringify(files.enData.projects).includes("MIDREX Shaft Furnace Process Visualizer"));
+assert.ok(!JSON.stringify(files.arData.projects).includes("تصور تفاعلي لفرن MIDREX"));
 
 const pages = [
-  ["index.html", files.index, "en"],
-  ["ar.html", files.ar, "ar"],
-  ["404.html", files.error, "en"],
-  ["sitemap.html", files.sitemapPage, "en"],
-  ["privacy.html", files.privacy, "en"],
-  ["privacy-ar.html", files.privacyAr, "ar"]
+  ["index.html", files.index, "en", "ltr"],
+  ["ar.html", files.ar, "ar", "rtl"],
+  ["404.html", files.error, "en", "ltr"],
+  ["sitemap.html", files.sitemapPage, "en", "ltr"],
+  ["privacy.html", files.privacy, "en", "ltr"],
+  ["privacy-ar.html", files.privacyAr, "ar", "rtl"]
 ];
 
-for (const [name, html, lang] of pages) {
+for (const [name, html, lang, dir] of pages) {
   assert.match(html, new RegExp(`<html[^>]*lang=["']${lang}["']`), `${name} has the wrong language`);
+  assert.match(html, new RegExp(`<html[^>]*dir=["']${dir}["']`), `${name} has the wrong text direction`);
   assert.deepEqual([...new Set(countIdDuplicates(html))], [], `${name} has duplicate IDs`);
   const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));
   for (const match of html.matchAll(/\bhref=["']#([^"']+)["']/g)) {
@@ -152,6 +163,13 @@ for (const page of [files.index, files.ar]) {
 for (const [name, css] of [["style.css",files.css],["style-portfolio.css",files.portfolioCss],["hero-scenes.css",files.scenesCss]]) {
   checkCssBraces(css, name);
 }
+assert.match(files.portfolioCss, /html\[dir="ltr"\]\s*\{\s*direction:\s*ltr;/, "English global direction is not enforced");
+assert.match(files.portfolioCss, /html\[dir="rtl"\]\s*\{\s*direction:\s*rtl;/, "Arabic global direction is not enforced");
+assert.match(files.portfolioCss, /\.company-logo\{[^}]*margin-inline-end:\s*12px/, "Experience company logos are not inset from the card edge");
+assert.match(files.css, /\.hero\.hero-engineering \.hero-buttons\{[^}]*direction:inherit/, "Mobile hero buttons do not inherit page direction");
+assert.match(files.css, /\.hero\.hero-engineering \.hero-links\{[^}]*direction:inherit/, "Mobile social links do not inherit page direction");
+assert.ok(files.readme.includes("Local preview and validation"), "Repository README is missing maintenance instructions");
+assert.ok(files.experienceGuidelines.includes("12 px logical-end inset"), "Experience image guide does not document logo spacing");
 assert.ok(!files.css.includes(".theme-toggle"), "Unused theme toggle styles remain");
 assert.ok(!files.css.includes(".info-card") && !files.portfolioCss.includes(".info-card"), "Removed About info-card styles remain");
 assert.ok(!files.scenesCss.includes(".hero-scene-fallback .hero-scene-stage {\n    display: none;"), "Fallback still hides the complete scene stage");
@@ -176,8 +194,12 @@ assert.ok(files.scenesCss.includes("@media (prefers-reduced-motion:reduce)"), "R
 assert.equal((files.hero.match(/class="shaft-cooling-gas-particles"/g) || []).length, 1, "Duplicated cooling particles remain");
 assert.ok(!files.hero.includes("shaftArrow"), "Obsolete SVG arrow markers remain");
 
-assert.ok(files.sitemap.includes("2027-01-01"), "Sitemap lastmod values are stale");
+assert.ok(files.sitemap.includes("2027-01-02"), "Sitemap lastmod values are stale");
 assert.ok(files.sitemap.includes("privacy.html") && files.sitemap.includes("privacy-ar.html"), "Privacy pages are missing from XML sitemap");
+assert.ok(files.sitemap.includes("sitemap.html"), "Human-readable sitemap page is missing from XML sitemap");
+for (const experienceImage of ["Ahmed-Saied-Hawash_ezz-bg.webp", "Ahmed-Saied-Hawash_abuqir-bg.webp", "Ahmed-Saied-Hawash_iicp-bg.webp"]) {
+  assert.ok(files.sitemap.includes(experienceImage), `Sitemap is missing experience image ${experienceImage}`);
+}
 assert.match(files.robots, /Sitemap: https:\/\/ahmedsaiedhawash\.github\.io\/sitemap\.xml/);
 assert.ok(await exists("cv/Ahmed-Saied-Hawash-CV.pdf"), "Published CV PDF is missing");
 

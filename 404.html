@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
@@ -22,8 +22,8 @@
         href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=20270101-engineering-11">
-    <link rel="stylesheet" href="style-portfolio.css?v=20270101-engineering-11">
+    <link rel="stylesheet" href="style.css?v=20270102-bidi-seo-01">
+    <link rel="stylesheet" href="style-portfolio.css?v=20270102-bidi-seo-01">
 
     <style>
         /* 404 page styles */
@@ -300,10 +300,10 @@
     <footer class="footer">
         <div class="container footer-content">
             <p>© <span id="currentYear"></span> <span id="footerName">Ahmed Saied Hawash</span></p>
-            <p><a href="sitemap.html" style="text-decoration: underline; color: #cbd5e1;">Sitemap</a></p>
-            <p><a href="privacy.html" style="text-decoration: underline; color: #cbd5e1;">Privacy</a></p>
+            <p><a id="footerSitemapLink" href="sitemap.html" style="text-decoration: underline; color: #cbd5e1;">Sitemap</a></p>
+            <p><a id="footerPrivacyLink" href="privacy.html" style="text-decoration: underline; color: #cbd5e1;">Privacy</a></p>
 
-            <p id="footerTagline">Operations Technician • Ezz Steel</p>
+            <p id="footerTagline">Operations Technician • Ezzsteel</p>
         </div>
     </footer>
 
@@ -338,7 +338,10 @@
                         contact: 'Contact'
                     },
                     footerName: 'Ahmed Saied Hawash',
-                    footerTagline: 'Operations Technician • Ezz Steel'
+                    footerTagline: 'Operations Technician • Ezzsteel',
+                    footerSitemap: 'Sitemap',
+                    footerPrivacy: 'Privacy',
+                    privacyHref: 'privacy.html'
                 },
                 ar: {
                     lang: 'ar',
@@ -359,7 +362,10 @@
                         contact: 'تواصل معي'
                     },
                     footerName: 'أحمد سعيد حواش',
-                    footerTagline: 'فني تشغيل • Ezz Steel'
+                    footerTagline: 'فني تشغيل • Ezzsteel',
+                    footerSitemap: 'خريطة الموقع',
+                    footerPrivacy: 'سياسة الخصوصية',
+                    privacyHref: 'privacy-ar.html'
                 }
             };
 
@@ -402,6 +408,10 @@
                 setText('quickLinksTitle', t.quickLinksTitle);
                 setText('footerName', t.footerName);
                 setText('footerTagline', t.footerTagline);
+                setText('footerSitemapLink', t.footerSitemap);
+                setText('footerPrivacyLink', t.footerPrivacy);
+                const footerPrivacyLink = document.getElementById('footerPrivacyLink');
+                if (footerPrivacyLink) footerPrivacyLink.href = t.privacyHref;
 
                 // Update navigation labels and destinations.
                 const linkMap = {

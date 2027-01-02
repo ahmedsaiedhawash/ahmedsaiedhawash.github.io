@@ -133,7 +133,7 @@ select {
 .skip-link {
     position: absolute;
     top: -50px;
-    left: 10px;
+    inset-inline-start: 10px;
     padding: 10px 18px;
     background: var(--dark);
     color: white;
@@ -159,7 +159,7 @@ select {
 .progress-bar {
     position: fixed;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     height: 3px;
     width: 0%;
     background: linear-gradient(90deg, var(--primary), #4ea2ff);
@@ -898,7 +898,7 @@ select {
 
 .cert-zoom {
     position: absolute;
-    right: 14px;
+    inset-inline-end: 14px;
     bottom: 14px;
     width: 36px;
     height: 36px;
@@ -988,11 +988,11 @@ select {
 
 .lightbox-close {
     top: 20px;
-    right: 25px;
+    inset-inline-end: 25px;
 }
 
 .lightbox-prev {
-    left: 20px;
+    inset-inline-start: 20px;
     top: 50%;
     transform: translateY(-50%);
     font-size: 2rem;
@@ -1000,7 +1000,7 @@ select {
 }
 
 .lightbox-next {
-    right: 20px;
+    inset-inline-end: 20px;
     top: 50%;
     transform: translateY(-50%);
     font-size: 2rem;
@@ -1763,16 +1763,16 @@ select {
     }
 
     .lightbox-prev {
-        left: 10px;
+        inset-inline-start: 10px;
     }
 
     .lightbox-next {
-        right: 10px;
+        inset-inline-end: 10px;
     }
 
     .lightbox-close {
         top: 14px;
-        right: 14px;
+        inset-inline-end: 14px;
     }
 
     .back-to-top {
@@ -2064,11 +2064,11 @@ html[dir="rtl"] .contact-form .btn {
 
 /* Mobile hero alignment and compact social icon buttons. */
 @media (max-width: 700px) {
- .hero.hero-engineering .hero-buttons{width:min(220px,100%);display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:22px 0 0;direction:ltr}
- .hero.hero-engineering .hero-buttons .btn{min-height:50px;width:100%;padding-inline:12px;margin:0 auto 0 0}
+ .hero.hero-engineering .hero-buttons{width:min(220px,100%);display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:22px 0 0;direction:inherit}
+ .hero.hero-engineering .hero-buttons .btn{min-height:50px;width:100%;padding-inline:12px;margin:0;direction:inherit}
  .hero.hero-engineering .hero-buttons .btn:first-child{width:75%}
  .hero.hero-engineering .hero-buttons .btn:nth-child(2){width:100%}
- .hero.hero-engineering .hero-links{justify-content:flex-start;align-items:center;gap:10px;margin-top:18px;direction:ltr}
+ .hero.hero-engineering .hero-links{justify-content:flex-start;align-items:center;gap:10px;margin-top:18px;direction:inherit}
  .hero.hero-engineering .hero-links>span{display:none}
  .hero.hero-engineering .hero-links a{display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid rgba(200,164,93,.48);border-radius:9px;background:rgba(8,27,47,.82);color:#fff;transition:transform .2s ease,border-color .2s ease,background .2s ease}
  .hero.hero-engineering .hero-links a:hover{transform:translateY(-2px);border-color:#c8a45d;background:rgba(200,164,93,.18)}

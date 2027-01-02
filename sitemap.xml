@@ -6,7 +6,7 @@
     <!-- English page and associated images -->
     <url>
         <loc>https://ahmedsaiedhawash.github.io/</loc>
-        <lastmod>2027-01-01</lastmod>
+        <lastmod>2027-01-02</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://ahmedsaiedhawash.github.io/" />
         <xhtml:link rel="alternate" hreflang="ar" href="https://ahmedsaiedhawash.github.io/ar.html" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmedsaiedhawash.github.io/" />
@@ -28,6 +28,19 @@
         <image:image><image:loc>https://ahmedsaiedhawash.github.io/images/cert-cybersecurity.webp</image:loc><image:title>Professional Certificate</image:title></image:image>
         <image:image><image:loc>https://ahmedsaiedhawash.github.io/images/cert-osha-essp.webp</image:loc><image:title>Professional Certificate</image:title></image:image>
         <image:image><image:loc>https://ahmedsaiedhawash.github.io/images/cert-petroleum.webp</image:loc><image:title>Professional Certificate</image:title></image:image>
+                <image:image>
+            <image:loc>https://ahmedsaiedhawash.github.io/images/Ahmed-Saied-Hawash_ezz-bg.webp</image:loc>
+            <image:title>Ezzsteel DRI Operations Experience</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://ahmedsaiedhawash.github.io/images/Ahmed-Saied-Hawash_abuqir-bg.webp</image:loc>
+            <image:title>Abu Qir Petroleum Offshore Production Experience</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://ahmedsaiedhawash.github.io/images/Ahmed-Saied-Hawash_iicp-bg.webp</image:loc>
+            <image:title>IICP Chemical Processing Experience</image:title>
+        </image:image>
+
         <!-- Certificate images -->
         <image:image>
             <image:loc>https://ahmedsaiedhawash.github.io/images/cert-bosiet.webp</image:loc>
@@ -46,7 +59,7 @@
     <!-- Arabic page and associated images -->
     <url>
         <loc>https://ahmedsaiedhawash.github.io/ar.html</loc>
-        <lastmod>2027-01-01</lastmod>
+        <lastmod>2027-01-02</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://ahmedsaiedhawash.github.io/" />
         <xhtml:link rel="alternate" hreflang="ar" href="https://ahmedsaiedhawash.github.io/ar.html" />
         <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmedsaiedhawash.github.io/" />
@@ -63,6 +76,19 @@
         <image:image>
             <image:loc>https://ahmedsaiedhawash.github.io/images/Ahmed-Saied-Hawash_og.png</image:loc>
             <image:title>أحمد سعيد حواش — بانر الموقع</image:title>
+        </image:image>
+
+                <image:image>
+            <image:loc>https://ahmedsaiedhawash.github.io/images/Ahmed-Saied-Hawash_ezz-bg.webp</image:loc>
+            <image:title>خبرة تشغيل مصنع الاختزال المباشر في Ezzsteel</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://ahmedsaiedhawash.github.io/images/Ahmed-Saied-Hawash_abuqir-bg.webp</image:loc>
+            <image:title>خبرة تشغيل الإنتاج البحري في أبو قير للبترول</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://ahmedsaiedhawash.github.io/images/Ahmed-Saied-Hawash_iicp-bg.webp</image:loc>
+            <image:title>خبرة تشغيل العمليات الكيميائية في IICP</image:title>
         </image:image>
 
         <!-- Certificate images -->
@@ -83,14 +109,21 @@
 
     <url>
         <loc>https://ahmedsaiedhawash.github.io/privacy.html</loc>
-        <lastmod>2027-01-01</lastmod>
+        <lastmod>2027-01-02</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://ahmedsaiedhawash.github.io/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="https://ahmedsaiedhawash.github.io/privacy-ar.html"/>
     </url>
     <url>
         <loc>https://ahmedsaiedhawash.github.io/privacy-ar.html</loc>
-        <lastmod>2027-01-01</lastmod>
+        <lastmod>2027-01-02</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://ahmedsaiedhawash.github.io/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="https://ahmedsaiedhawash.github.io/privacy-ar.html"/>
+    </url>
+
+
+    <!-- Human-readable sitemap page -->
+    <url>
+        <loc>https://ahmedsaiedhawash.github.io/sitemap.html</loc>
+        <lastmod>2027-01-02</lastmod>
     </url>
 </urlset>
