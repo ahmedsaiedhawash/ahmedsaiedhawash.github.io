@@ -203,7 +203,7 @@ assert.ok(files.hero.includes("hero.classList.toggle('is-abuqir-2d'") && files.h
 assert.ok(files.scenesCss.includes(".hero.is-abuqir-2d .process-scene-abuqir") && files.scenesCss.includes(".hero.is-iicp-2d .process-scene-iicp"), "SVG scene visibility styles are missing");
 assert.ok(files.scenesCss.includes("@media (prefers-reduced-motion:reduce)"), "Reduced-motion support is missing");
 assert.equal((files.hero.match(/class="shaft-cooling-gas-particles"/g) || []).length, 1, "Duplicated cooling particles remain");
-assert.equal((files.hero.match(/class="shaft-material-pellet material-p\\d+"/g) || []).length, 16, "Shaft furnace must show sixteen distributed oxide pellets");
+assert.equal((files.hero.match(/class="shaft-material-pellet material-p\d+"/g) || []).length, 16, "Shaft furnace must show sixteen distributed oxide pellets");
 assert.equal((files.hero.match(/class="shaft-reducing-gas-jet"/g) || []).length, 10, "Bustle distributor must show ten distributed reducing-gas jets");
 assert.equal((files.hero.match(/class="shaft-cooling-gas-particle"/g) || []).length, 10, "Cooling-gas particle count must be doubled and distributed");
 assert.equal((files.hero.match(/class="shaft-top-gas-particle"/g) || []).length, 6, "Top-gas collection must show six distributed extraction paths");
@@ -245,7 +245,7 @@ const counts = {
   experienceEntries: files.enData.career.items.length,
   certificates: files.enData.certifications.items.length,
   projects: files.enData.projects.items.length,
-  shaftOxidePellets: (files.hero.match(/class="shaft-material-pellet material-p\\d+"/g) || []).length,
+  shaftOxidePellets: (files.hero.match(/class="shaft-material-pellet material-p\d+"/g) || []).length,
   shaftReducingGasJets: (files.hero.match(/class="shaft-reducing-gas-jet"/g) || []).length,
   shaftCoolingGasParticles: (files.hero.match(/class="shaft-cooling-gas-particle"/g) || []).length,
   shaftTopGasCollectionParticles: (files.hero.match(/class="shaft-top-gas-particle"/g) || []).length
