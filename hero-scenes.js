@@ -18,7 +18,7 @@
     shaftGraphic.setAttribute('viewBox', '0 0 500 1000');
     shaftGraphic.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     shaftGraphic.setAttribute('role', 'img');
-    shaftGraphic.setAttribute('aria-label', 'Educational MIDREX shaft furnace simulation showing reduction, transition and cooling zones, descending iron oxide pellets, counter-current reducing gas, top gas outlet, cooling gas circulation and DRI discharge');
+    shaftGraphic.setAttribute('aria-label', 'Educational MIDREX shaft furnace simulation showing distributed descending iron oxide burden, ten-port bustle-gas injection, an upper top-gas collection header and outlet, cooling-gas circulation, and DRI discharge');
     shaftGraphic.innerHTML = `
         <defs>
             <linearGradient id="shaftHeat" x1="0" y1="0" x2="0" y2="1">
@@ -49,32 +49,58 @@
                 <rect class="shaft-zone-cooling" x="135" y="626" width="230" height="312"/>
                 <path d="M145 518 H355 M145 626 H355" class="shaft-zone-divider"/>
             </g>
-            <g class="shaft-material-flow" clip-path="url(#shaftInterior)" aria-label="Uniform iron oxide pellets descend from the feed bin through the shaft and leave as metallic DRI">
-                <g class="shaft-material-pellet material-p1"><circle class="pellet-body" cx="239" cy="22" r="8.5"/><circle class="pellet-highlight" cx="236" cy="19" r="2.1"/><circle class="pellet-grain" cx="243" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p2"><circle class="pellet-body" cx="250" cy="22" r="8.5"/><circle class="pellet-highlight" cx="247" cy="19" r="2.1"/><circle class="pellet-grain" cx="254" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p3"><circle class="pellet-body" cx="261" cy="22" r="8.5"/><circle class="pellet-highlight" cx="258" cy="19" r="2.1"/><circle class="pellet-grain" cx="265" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p4"><circle class="pellet-body" cx="244" cy="22" r="8.5"/><circle class="pellet-highlight" cx="241" cy="19" r="2.1"/><circle class="pellet-grain" cx="248" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p5"><circle class="pellet-body" cx="256" cy="22" r="8.5"/><circle class="pellet-highlight" cx="253" cy="19" r="2.1"/><circle class="pellet-grain" cx="260" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p6"><circle class="pellet-body" cx="239" cy="22" r="8.5"/><circle class="pellet-highlight" cx="236" cy="19" r="2.1"/><circle class="pellet-grain" cx="243" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p7"><circle class="pellet-body" cx="250" cy="22" r="8.5"/><circle class="pellet-highlight" cx="247" cy="19" r="2.1"/><circle class="pellet-grain" cx="254" cy="25" r="1.5"/></g>
-                <g class="shaft-material-pellet material-p8"><circle class="pellet-body" cx="261" cy="22" r="8.5"/><circle class="pellet-highlight" cx="258" cy="19" r="2.1"/><circle class="pellet-grain" cx="265" cy="25" r="1.5"/></g>
+            <g class="shaft-material-flow" clip-path="url(#shaftInterior)" aria-label="Sixteen iron oxide pellets descend through the furnace as a distributed burden">
+                <g class="shaft-material-pellet material-p1"><circle class="pellet-body" cx="200" cy="16" r="7.5"/><circle class="pellet-highlight" cx="197.5" cy="13.5" r="1.9"/><circle class="pellet-grain" cx="203" cy="19" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p2"><circle class="pellet-body" cx="235" cy="16" r="7.5"/><circle class="pellet-highlight" cx="232.5" cy="13.5" r="1.9"/><circle class="pellet-grain" cx="238" cy="19" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p3"><circle class="pellet-body" cx="265" cy="16" r="7.5"/><circle class="pellet-highlight" cx="262.5" cy="13.5" r="1.9"/><circle class="pellet-grain" cx="268" cy="19" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p4"><circle class="pellet-body" cx="300" cy="16" r="7.5"/><circle class="pellet-highlight" cx="297.5" cy="13.5" r="1.9"/><circle class="pellet-grain" cx="303" cy="19" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p5"><circle class="pellet-body" cx="207" cy="26" r="7.5"/><circle class="pellet-highlight" cx="204.5" cy="23.5" r="1.9"/><circle class="pellet-grain" cx="210" cy="29" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p6"><circle class="pellet-body" cx="230" cy="26" r="7.5"/><circle class="pellet-highlight" cx="227.5" cy="23.5" r="1.9"/><circle class="pellet-grain" cx="233" cy="29" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p7"><circle class="pellet-body" cx="270" cy="26" r="7.5"/><circle class="pellet-highlight" cx="267.5" cy="23.5" r="1.9"/><circle class="pellet-grain" cx="273" cy="29" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p8"><circle class="pellet-body" cx="293" cy="26" r="7.5"/><circle class="pellet-highlight" cx="290.5" cy="23.5" r="1.9"/><circle class="pellet-grain" cx="296" cy="29" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p9"><circle class="pellet-body" cx="215" cy="36" r="7.5"/><circle class="pellet-highlight" cx="212.5" cy="33.5" r="1.9"/><circle class="pellet-grain" cx="218" cy="39" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p10"><circle class="pellet-body" cx="235" cy="36" r="7.5"/><circle class="pellet-highlight" cx="232.5" cy="33.5" r="1.9"/><circle class="pellet-grain" cx="238" cy="39" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p11"><circle class="pellet-body" cx="265" cy="36" r="7.5"/><circle class="pellet-highlight" cx="262.5" cy="33.5" r="1.9"/><circle class="pellet-grain" cx="268" cy="39" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p12"><circle class="pellet-body" cx="285" cy="36" r="7.5"/><circle class="pellet-highlight" cx="282.5" cy="33.5" r="1.9"/><circle class="pellet-grain" cx="288" cy="39" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p13"><circle class="pellet-body" cx="220" cy="46" r="7.5"/><circle class="pellet-highlight" cx="217.5" cy="43.5" r="1.9"/><circle class="pellet-grain" cx="223" cy="49" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p14"><circle class="pellet-body" cx="240" cy="46" r="7.5"/><circle class="pellet-highlight" cx="237.5" cy="43.5" r="1.9"/><circle class="pellet-grain" cx="243" cy="49" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p15"><circle class="pellet-body" cx="260" cy="46" r="7.5"/><circle class="pellet-highlight" cx="257.5" cy="43.5" r="1.9"/><circle class="pellet-grain" cx="263" cy="49" r="1.3"/></g>
+                <g class="shaft-material-pellet material-p16"><circle class="pellet-body" cx="280" cy="46" r="7.5"/><circle class="pellet-highlight" cx="277.5" cy="43.5" r="1.9"/><circle class="pellet-grain" cx="283" cy="49" r="1.3"/></g>
             </g>
-            <g class="shaft-gas-distributor" aria-label="Bustle gas enters a ring distributor and rises through multiple upward-facing nozzles in the reduction zone">
+            <g class="shaft-gas-distributor" aria-label="Bustle gas enters a circumferential distributor and rises through ten evenly spaced injection nozzles across the reduction zone">
                 <path class="distributor-main" d="M166 370 H334"/>
-                <path class="distributor-nozzle" d="M188 370 V354 M220 370 V348 M250 370 V344 M280 370 V348 M312 370 V354"/>
-                <path class="distributor-cap" d="M181 370 H195 M213 370 H227 M243 370 H257 M273 370 H287 M305 370 H319"/>
+                <path class="distributor-nozzle" d="M182 370 V352 M197 370 V356 M212 370 V352 M227 370 V356 M242 370 V352 M257 370 V356 M272 370 V352 M287 370 V356 M302 370 V352 M318 370 V356"/>
+                <path class="distributor-cap" d="M176 370 H188 M191 370 H203 M206 370 H218 M221 370 H233 M236 370 H248 M251 370 H263 M266 370 H278 M281 370 H293 M296 370 H308 M312 370 H324"/>
                 <g class="shaft-gas-jets">
-                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.2s" repeatCount="indefinite" path="M0 0 H22 V-8 L12 -125 L18 -205"/></circle>
-                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.5s" begin="-1.1s" repeatCount="indefinite" path="M0 0 H54 V-8 L50 -135 L62 -220"/></circle>
-                    <circle cx="166" cy="370" r="3.4"><animateMotion dur="4.8s" begin="-2s" repeatCount="indefinite" path="M0 0 H84 V-8 L84 -150 L78 -230"/></circle>
-                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.4s" begin="-2.7s" repeatCount="indefinite" path="M0 0 H114 V-8 L119 -133 L107 -213"/></circle>
-                    <circle cx="166" cy="370" r="3.1"><animateMotion dur="4.7s" begin="-0.6s" repeatCount="indefinite" path="M0 0 H146 V-8 L156 -120 L150 -200"/></circle>
+                    <circle class="shaft-reducing-gas-jet" cx="166" cy="370" r="3.4"><animateMotion dur="4.1s" begin="0s" repeatCount="indefinite" path="M0 0 H16 V-16 L11 -120 L12 -196"/></circle>
+                    <circle class="shaft-reducing-gas-jet" cx="166" cy="370" r="3.1"><animateMotion dur="4.3s" begin="-0.53s" repeatCount="indefinite" path="M0 0 H31 V-12 L31 -128 L31 -204"/></circle>
+                    <circle class="shaft-reducing-gas-jet" cx="166" cy="370" r="3.1"><animateMotion dur="4.5s" begin="-1.06s" repeatCount="indefinite" path="M0 0 H46 V-12 L51 -136 L50 -212"/></circle>
+                    <circle class="shaft-reducing-gas-jet" cx="166" cy="370" r="3.4"><animateMotion dur="4.7s" begin="-1.59s" repeatCount="indefinite" path="M0 0 H61 V-16 L56 -120 L69 -220"/></circle>
+                    <circle class="shaft-reducing-gas-jet" cx="166" cy="370" r="3.1"><animateMotion dur="4.1s" begin="-2.12s" repeatCount="indefinite" path="M0 0 H76 V-12 L76 -128 L72 -196"/></circle>
+                    <circle class="shaft-reducing-gas-jet" cx="166" cy="370" r="3.1"><animateMotion dur="4.3s" begin="-2.65s" repeatCount="indefinite" path="M0 0 H91 V-12 L96 -136 L91 -204"/></circle>
+                    <circle class="shaft-reducing-gas-jet" cx="166" cy="370" r="3.4"><animateMotion dur="4.5s" begin="-3.18s" repeatCount="indefinite" path="M0 0 H106 V-16 L101 -120 L110 -212"/></circle>
+                    <circle class="shaft-reducing-gas-jet" cx="166" cy="370" r="3.1"><animateMotion dur="4.7s" begin="-3.71s" repeatCount="indefinite" path="M0 0 H121 V-12 L121 -128 L129 -220"/></circle>
+                    <circle class="shaft-reducing-gas-jet" cx="166" cy="370" r="3.1"><animateMotion dur="4.1s" begin="-4.24s" repeatCount="indefinite" path="M0 0 H136 V-12 L141 -136 L132 -196"/></circle>
+                    <circle class="shaft-reducing-gas-jet" cx="166" cy="370" r="3.4"><animateMotion dur="4.3s" begin="-4.77s" repeatCount="indefinite" path="M0 0 H152 V-16 L147 -120 L152 -204"/></circle>
                 </g>
             </g>
-            <g class="shaft-cooling-gas-particles">
-                <circle cx="188" cy="866" r="3.8"/><circle cx="255" cy="830" r="3.2"/>
-                <circle cx="310" cy="802" r="3.8"/><circle cx="225" cy="770" r="3.2"/>
-                <circle cx="285" cy="738" r="3.8"/>
+            <g class="shaft-cooling-gas-particles" aria-label="Ten cooling-gas particle paths rise through the lower cooling zone from the lower inlet toward the upper cooling-gas outlet">
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="4.80s" begin="0s" repeatCount="indefinite" path="M0 0 C-18 -34 -58 -82 -127 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="5.02s" begin="-0.47s" repeatCount="indefinite" path="M0 0 C-28 -28 -76 -72 -127 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="5.24s" begin="-0.94s" repeatCount="indefinite" path="M0 0 C-42 -42 -90 -96 -127 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="5.46s" begin="-1.41s" repeatCount="indefinite" path="M0 0 C-12 -54 -70 -110 -127 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="4.80s" begin="-1.88s" repeatCount="indefinite" path="M0 0 C-34 -16 -95 -62 -127 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="5.02s" begin="-2.35s" repeatCount="indefinite" path="M0 0 C-52 -30 -100 -82 -127 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="5.24s" begin="-2.82s" repeatCount="indefinite" path="M0 0 C-20 -62 -82 -118 -127 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="5.46s" begin="-3.29s" repeatCount="indefinite" path="M0 0 C-60 -44 -105 -92 -127 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.3"><animateMotion dur="4.80s" begin="-3.76s" repeatCount="indefinite" path="M0 0 C-38 -60 -88 -116 -127 -160"/></circle>
+                <circle class="shaft-cooling-gas-particle" cx="294" cy="840" r="3.8"><animateMotion dur="5.02s" begin="-4.23s" repeatCount="indefinite" path="M0 0 C-8 -26 -62 -72 -127 -160"/></circle>
+            </g>
+            <g class="shaft-top-gas-collector" aria-label="Top gas rises from the upper burden into a distributed collection header connected to the top gas outlet">
+                <path class="collector-main" d="M174 176 H334"/>
+                <path class="collector-ports" d="M188 208 V176 M220 208 V176 M250 208 V176 M280 208 V176 M312 208 V176"/>
+                <path class="collector-mouths" d="M181 208 H195 M213 208 H227 M243 208 H257 M273 208 H287 M305 208 H319"/>
+                <text class="collector-label" x="250" y="158" text-anchor="middle">TOP GAS COLLECTOR</text>
             </g>
             <g class="shaft-zone-labels">
                 <g class="shaft-zone-tag">
@@ -110,7 +136,7 @@
                 <text x="18" y="333">REDUCING GAS</text>
                 <text x="18" y="349" class="shaft-label-secondary">H₂ + CO / BUSTLE</text>
             </g>
-            <g class="shaft-process-pipe shaft-pipe-hot" aria-hidden="true">
+            <g class="shaft-process-pipe shaft-pipe-hot" data-shaft-wall-connection="reducing-gas|166,370" aria-hidden="true">
                 <path class="shaft-pipe-shell" d="M134 370 H166"/>
                 <path class="shaft-pipe-shadow" d="M134 370 H166"/>
                 <path class="shaft-pipe-fluid" d="M134 370 H166"/>
@@ -124,13 +150,16 @@
                 <text x="388" y="101">TOP GAS</text>
                 <text x="388" y="117" class="shaft-label-secondary">TO SCRUBBER</text>
             </g>
-            <g class="shaft-process-pipe shaft-pipe-top" aria-hidden="true">
+            <g class="shaft-process-pipe shaft-pipe-top" data-shaft-wall-connection="top-gas|334,176" aria-hidden="true">
                 <path class="shaft-pipe-shell" d="M334 176 H362 V142 H378"/>
                 <path class="shaft-pipe-shadow" d="M334 176 H362 V142 H378"/>
                 <path class="shaft-pipe-fluid" d="M334 176 H362 V142 H378"/>
             </g>
             <circle class="shaft-flow-particle shaft-top-particle" r="4">
-                <animateMotion dur="3s" repeatCount="indefinite" path="M334 176 H362 V142 H378"/>
+                <animateMotion dur="3.2s" repeatCount="indefinite" path="M334 176 H362 V142 H378"/>
+            </circle>
+            <circle class="shaft-flow-particle shaft-top-particle" r="3.6">
+                <animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M334 176 H362 V142 H378"/>
             </circle>
 
             <g class="shaft-flow-label">
@@ -138,13 +167,13 @@
                 <text x="18" y="609">COOLING GAS</text>
                 <text x="18" y="625" class="shaft-label-secondary">OUTLET</text>
             </g>
-            <g class="shaft-process-pipe shaft-pipe-cool" aria-hidden="true">
-                <path class="shaft-pipe-shell" d="M146 680 H130 V650 H126"/>
-                <path class="shaft-pipe-shadow" d="M146 680 H130 V650 H126"/>
-                <path class="shaft-pipe-fluid" d="M146 680 H130 V650 H126"/>
+            <g class="shaft-process-pipe shaft-pipe-cool shaft-cooling-gas-outlet-pipe" data-shaft-wall-connection="cooling-gas-outlet|167,680" aria-hidden="true">
+                <path class="shaft-pipe-shell" d="M167 680 H130 V650 H126"/>
+                <path class="shaft-pipe-shadow" d="M167 680 H130 V650 H126"/>
+                <path class="shaft-pipe-fluid" d="M167 680 H130 V650 H126"/>
             </g>
             <circle class="shaft-flow-particle shaft-cool-particle" r="3.8">
-                <animateMotion dur="2.8s" repeatCount="indefinite" path="M146 680 H130 V650 H126"/>
+                <animateMotion dur="2.8s" repeatCount="indefinite" path="M167 680 H130 V650 H126"/>
             </circle>
 
             <g class="shaft-flow-label">
@@ -152,13 +181,13 @@
                 <text x="386" y="789">COOLING GAS</text>
                 <text x="386" y="805" class="shaft-label-secondary">INLET</text>
             </g>
-            <g class="shaft-process-pipe shaft-pipe-cool" aria-hidden="true">
-                <path class="shaft-pipe-shell" d="M492 840 H354"/>
-                <path class="shaft-pipe-shadow" d="M492 840 H354"/>
-                <path class="shaft-pipe-fluid" d="M492 840 H354"/>
+            <g class="shaft-process-pipe shaft-pipe-cool shaft-cooling-gas-inlet-pipe" data-shaft-wall-connection="cooling-gas-inlet|294,840" aria-hidden="true">
+                <path class="shaft-pipe-shell" d="M492 840 H294"/>
+                <path class="shaft-pipe-shadow" d="M492 840 H294"/>
+                <path class="shaft-pipe-fluid" d="M492 840 H294"/>
             </g>
             <circle class="shaft-flow-particle shaft-cool-particle" r="3.8">
-                <animateMotion dur="2.9s" repeatCount="indefinite" path="M492 840 H354"/>
+                <animateMotion dur="2.9s" repeatCount="indefinite" path="M492 840 H294"/>
             </circle>
 
             <g class="shaft-flow-label shaft-dri-label">
@@ -192,10 +221,13 @@
         </g>
 
         <path d="M230 938 V1000 M270 938 V1000" fill="none" stroke="#7f9db4" stroke-opacity=".5" stroke-width="2"/>
-        <g class="shaft-offgas-traces" fill="#b8eef2" opacity=".78">
-            <circle cx="205" cy="196" r="2.8"><animateMotion dur="4.8s" repeatCount="indefinite" path="M0 0 L-7 -82"/></circle>
-            <circle cx="290" cy="210" r="2.6"><animateMotion dur="4.2s" begin="-1.7s" repeatCount="indefinite" path="M0 0 L8 -92"/></circle>
-            <circle cx="250" cy="176" r="2.4"><animateMotion dur="5.1s" begin="-2.6s" repeatCount="indefinite" path="M0 0 L0 -74"/></circle>
+        <g class="shaft-top-gas-particles" fill="#b8eef2" opacity=".9" aria-label="Spent reducing gas rises at six distributed positions, enters the upper collector and flows to the top gas outlet">
+            <circle class="shaft-top-gas-particle" cx="184" cy="220" r="3.1"><animateMotion dur="4.2s" begin="0s" repeatCount="indefinite" path="M0 0 V-44 H150 H178 V-78 H194"/></circle>
+            <circle class="shaft-top-gas-particle" cx="212" cy="214" r="3.1"><animateMotion dur="4.5s" begin="-0.8s" repeatCount="indefinite" path="M0 0 V-38 H122 H150 V-72 H166"/></circle>
+            <circle class="shaft-top-gas-particle" cx="240" cy="224" r="3.1"><animateMotion dur="4.8s" begin="-1.6s" repeatCount="indefinite" path="M0 0 V-48 H94 H122 V-82 H138"/></circle>
+            <circle class="shaft-top-gas-particle" cx="268" cy="216" r="3.1"><animateMotion dur="4.3s" begin="-2.4s" repeatCount="indefinite" path="M0 0 V-40 H66 H94 V-74 H110"/></circle>
+            <circle class="shaft-top-gas-particle" cx="296" cy="220" r="3.1"><animateMotion dur="4.6s" begin="-3.2s" repeatCount="indefinite" path="M0 0 V-44 H38 H66 V-78 H82"/></circle>
+            <circle class="shaft-top-gas-particle" cx="320" cy="216" r="3.1"><animateMotion dur="4.9s" begin="-4s" repeatCount="indefinite" path="M0 0 V-40 H14 H42 V-74 H58"/></circle>
         </g>
     `;
     stage.insertBefore(shaftGraphic, canvas);
