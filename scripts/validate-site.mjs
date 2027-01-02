@@ -192,6 +192,26 @@ assert.ok(files.hero.includes("hero.classList.toggle('is-abuqir-2d'") && files.h
 assert.ok(files.scenesCss.includes(".hero.is-abuqir-2d .process-scene-abuqir") && files.scenesCss.includes(".hero.is-iicp-2d .process-scene-iicp"), "SVG scene visibility styles are missing");
 assert.ok(files.scenesCss.includes("@media (prefers-reduced-motion:reduce)"), "Reduced-motion support is missing");
 assert.equal((files.hero.match(/class="shaft-cooling-gas-particles"/g) || []).length, 1, "Duplicated cooling particles remain");
+assert.equal((files.hero.match(/class="shaft-material-pellet material-p\\d+"/g) || []).length, 16, "Shaft furnace must show sixteen distributed oxide pellets");
+assert.equal((files.hero.match(/class="shaft-reducing-gas-jet"/g) || []).length, 10, "Bustle distributor must show ten distributed reducing-gas jets");
+assert.equal((files.hero.match(/class="shaft-cooling-gas-particle"/g) || []).length, 10, "Cooling-gas particle count must be doubled and distributed");
+assert.equal((files.hero.match(/class="shaft-top-gas-particle"/g) || []).length, 6, "Top-gas collection must show six distributed extraction paths");
+assert.equal((files.hero.match(/class="shaft-flow-particle shaft-top-particle"/g) || []).length, 2, "Top-gas outlet pipe must show two flow markers");
+const bustleNozzles = files.hero.match(/class="distributor-nozzle" d="([^"]+)"/);
+assert.ok(bustleNozzles && (bustleNozzles[1].match(/M/g) || []).length === 10, "Bustle distributor must have ten nozzle branches");
+const topGasCollector = files.hero.match(/class="collector-ports" d="([^"]+)"/);
+assert.ok(topGasCollector && (topGasCollector[1].match(/M/g) || []).length === 5, "Top-gas collector must have five internal pickup ports");
+assert.ok(files.hero.includes('class="shaft-top-gas-collector"'), "Upper top-gas collection header is missing");
+for (const wallConnection of [
+  'data-shaft-wall-connection="reducing-gas|166,370"',
+  'data-shaft-wall-connection="top-gas|334,176"',
+  'data-shaft-wall-connection="cooling-gas-outlet|167,680"',
+  'data-shaft-wall-connection="cooling-gas-inlet|294,840"'
+]) assert.ok(files.hero.includes(wallConnection), `Shaft-furnace pipe is not connected to the expected wall point: ${wallConnection}`);
+assert.ok(files.hero.includes('d="M167 680 H130 V650 H126"'), "Cooling-gas outlet pipe misses the sloped furnace wall");
+assert.ok(files.hero.includes('d="M492 840 H294"'), "Cooling-gas inlet pipe misses the sloped furnace wall");
+assert.ok(files.scenesCss.includes(".shaft-top-gas-collector .collector-main"), "Top-gas collector styling is missing");
+assert.ok(files.scenesCss.includes(".shaft-cooling-gas-particles .shaft-cooling-gas-particle"), "Cooling-gas particle animation override is missing");
 assert.ok(!files.hero.includes("shaftArrow"), "Obsolete SVG arrow markers remain");
 
 assert.ok(files.sitemap.includes("2027-01-02"), "Sitemap lastmod values are stale");
@@ -209,7 +229,11 @@ const counts = {
   mainSections: requiredSections.length,
   experienceEntries: files.enData.career.items.length,
   certificates: files.enData.certifications.items.length,
-  projects: files.enData.projects.items.length
+  projects: files.enData.projects.items.length,
+  shaftOxidePellets: (files.hero.match(/class="shaft-material-pellet material-p\\d+"/g) || []).length,
+  shaftReducingGasJets: (files.hero.match(/class="shaft-reducing-gas-jet"/g) || []).length,
+  shaftCoolingGasParticles: (files.hero.match(/class="shaft-cooling-gas-particle"/g) || []).length,
+  shaftTopGasCollectionParticles: (files.hero.match(/class="shaft-top-gas-particle"/g) || []).length
 };
 console.log("Portfolio validation passed.");
 console.log(JSON.stringify(counts, null, 2));
