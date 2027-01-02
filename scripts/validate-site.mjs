@@ -204,10 +204,10 @@ assert.ok(files.scenesCss.includes(".hero.is-abuqir-2d .process-scene-abuqir") &
 assert.ok(files.scenesCss.includes("@media (prefers-reduced-motion:reduce)"), "Reduced-motion support is missing");
 assert.equal((files.hero.match(/class="shaft-cooling-gas-system"/g) || []).length, 1, "Cooling-gas distributor and collector system must exist exactly once");
 assert.equal((files.hero.match(/class="shaft-material-pellet material-p\d+"/g) || []).length, 16, "Shaft furnace must show sixteen distributed oxide pellets");
-assert.equal((files.hero.match(/class="shaft-reducing-gas-stream"/g) || []).length, 10, "Bustle distributor must show ten continuous reducing-gas streams");
-assert.equal((files.hero.match(/class="shaft-cooling-gas-stream"/g) || []).length, 5, "Cooling-gas distributor must show five continuous upward streams");
+assert.equal((files.hero.match(/class="shaft-reducing-gas-jet"/g) || []).length, 10, "Bustle distributor must show ten animated reducing-gas particles");
+assert.equal((files.hero.match(/class="shaft-cooling-gas-particle"/g) || []).length, 10, "Cooling-gas distributor must show ten animated cooling-gas particles");
 assert.equal((files.hero.match(/class="shaft-top-gas-particle"/g) || []).length, 6, "Top-gas collection must show six distributed extraction paths");
-assert.equal((files.hero.match(/class="shaft-flow-particle shaft-top-particle"/g) || []).length, 0, "Top-gas outlet must use continuous pipe flow rather than isolated markers");
+assert.equal((files.hero.match(/class="shaft-flow-particle shaft-top-particle"/g) || []).length, 2, "Top-gas outlet must retain its two animated flow particles");
 const bustleNozzles = files.hero.match(/class="distributor-nozzle" d="([^"]+)"/);
 assert.ok(bustleNozzles && (bustleNozzles[1].match(/M/g) || []).length === 10, "Bustle distributor must have ten nozzle branches");
 const topGasCollector = files.hero.match(/class="collector-ports" d="([^"]+)"/);
@@ -230,7 +230,7 @@ const rightConeWallAtCoolingInlet = 354 - (840 - 596) * (84 / 342);
 assert.ok(Math.abs(leftConeWallAtCoolingOutlet - 167) < 1, "Cooling-gas outlet coordinate is not on the sloped left furnace shell");
 assert.ok(Math.abs(rightConeWallAtCoolingInlet - 294) < 1, "Cooling-gas inlet coordinate is not on the sloped right furnace shell");
 assert.ok(files.scenesCss.includes(".shaft-top-gas-collector .collector-main"), "Top-gas collector styling is missing");
-assert.ok(files.scenesCss.includes(".shaft-cooling-gas-stream") && files.scenesCss.includes(".shaft-reducing-gas-stream"), "Continuous cooling- and reducing-gas stream styles are missing");
+assert.ok(files.hero.includes("shaft-cooling-gas-particles") && files.hero.includes("shaft-gas-jets"), "Animated gas-particle groups are missing");
 assert.ok(!files.hero.includes("shaftArrow"), "Obsolete SVG arrow markers remain");
 
 assert.ok(files.hero.includes('data-shaft-feed-bin-open-top="true"'), "Feed bin must be open at the top");
@@ -249,8 +249,8 @@ for (const [index, group] of processPipeGroups.entries()) {
   assert.equal(paths.length, 3, `Process pipe ${index + 1} must have shell, shadow, and fluid paths`);
   for (const path of paths) assert.match(path, /^M-?[\d.]+ -?[\d.]+ [HV]-?[\d.]+$/, `Process pipe ${index + 1} contains a bend or diagonal`);
 }
-assert.ok(!files.hero.includes("shaft-gas-jets"), "Intermittent reducing-gas particle jets remain");
-assert.ok(!files.hero.includes("shaft-cooling-gas-particles"), "Intermittent cooling-gas particles remain");
+assert.ok(files.hero.includes("shaft-gas-jets"), "Animated reducing-gas particles must remain");
+assert.ok(files.hero.includes("shaft-cooling-gas-particles"), "Animated cooling-gas particles must remain");
 
 
 assert.ok(files.sitemap.includes("2027-01-02"), "Sitemap lastmod values are stale");
